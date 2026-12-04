@@ -118,14 +118,14 @@
       width: 100%;
       border-collapse: collapse;
       border: 1.5px solid #1e293b;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.45;
     }
 
     .invoice-bordered-table th,
     .invoice-bordered-table td {
       border: 1.5px solid #1e293b;
-      padding: 10px 12px;
+      padding: 13px 16px;
       vertical-align: top;
     }
 
@@ -135,11 +135,18 @@
       vertical-align: middle;
       color: #0f172a;
       background-color: #ffffff;
+      padding: 12px 16px;
     }
 
     .invoice-bordered-table tr.summary-row td {
-      padding: 9px 12px;
+      padding: 10px 16px;
       vertical-align: middle;
+    }
+
+    .invoice-bordered-table tr.total-row td {
+      padding: 14px 16px;
+      vertical-align: middle;
+      font-size: 15px;
     }
 
     /* Custom Scrollbars */
@@ -1948,10 +1955,10 @@
           maximumFractionDigits: decimals
         });
       }
-      return num.toLocaleString('en-IN', {
+      return '₹' + num.toLocaleString('en-IN', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
-      }) + '/-';
+      });
     }
 
     function escapeHtml(str) {
@@ -1966,6 +1973,19 @@
 
     function nl2brHtml(str) {
       return escapeHtml(str).replace(/\r?\n/g, '<br />');
+    }
+
+    function formatItemDescriptionHtml(desc) {
+      const lines = String(desc ?? '').split(/\r?\n/);
+      if (lines.length === 0) return '';
+      const firstLine = `<div class="font-bold text-slate-900">${escapeHtml(lines[0])}</div>`;
+      if (lines.length === 1) return firstLine;
+      const restLines = lines.slice(1).map(line =>
+        line.trim() === ''
+          ? '<div class="h-2"></div>'
+          : `<div class="font-normal text-slate-600 mt-0.5">${escapeHtml(line)}</div>`
+      ).join('');
+      return firstLine + restLines;
     }
 
     // ============================================================================
@@ -3573,18 +3593,17 @@
       if (tbody) {
         let rowsHtml = inv.items.map((item, idx) => `
           <tr>
-            <td class="text-center font-medium text-slate-900">${idx + 1}</td>
-            <td class="text-slate-900">${nl2brHtml(item.description)}</td>
-            <td class="text-center font-medium text-slate-900 whitespace-nowrap">${formatMoney(totals.lineAmounts[idx], inv.currency)}</td>
+            <td class="text-center font-medium text-slate-900">${idx + 1}.</td>
+            <td class="text-slate-900">${formatItemDescriptionHtml(item.description)}</td>
+            <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.lineAmounts[idx], inv.currency)}</td>
           </tr>
         `).join('');
 
         if (totals.calcOpts.showTaxableRow) {
           rowsHtml += `
             <tr class="summary-row">
-              <td></td>
-              <td class="text-right font-bold text-slate-900">Taxable Amount</td>
-              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.subtotal, inv.currency)}</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">Taxable Amount</td>
+              <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.subtotal, inv.currency)}</td>
             </tr>
           `;
         }
@@ -3592,39 +3611,34 @@
         if (totals.effectiveGstMode === 'IGST') {
           rowsHtml += `
             <tr class="summary-row">
-              <td></td>
-              <td class="text-right font-bold text-slate-900">IGST @ 18%</td>
-              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.igst, inv.currency)}</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">IGST @ 18%</td>
+              <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.igst, inv.currency)}</td>
             </tr>
           `;
         } else if (totals.effectiveGstMode === 'CGST_SGST') {
           rowsHtml += `
             <tr class="summary-row">
-              <td></td>
-              <td class="text-right font-bold text-slate-900">CGST @ 9%</td>
-              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.cgst, inv.currency)}</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">CGST @ 9%</td>
+              <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.cgst, inv.currency)}</td>
             </tr>
             <tr class="summary-row">
-              <td></td>
-              <td class="text-right font-bold text-slate-900">SGST @ 9%</td>
-              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.sgst, inv.currency)}</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">SGST @ 9%</td>
+              <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.sgst, inv.currency)}</td>
             </tr>
           `;
         } else if (totals.calcOpts.showZeroGstRow) {
           rowsHtml += `
             <tr class="summary-row">
-              <td></td>
-              <td class="text-right font-bold text-slate-900">GST @ 0%</td>
-              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(0, inv.currency)}</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">GST @ 0%</td>
+              <td class="text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(0, inv.currency)}</td>
             </tr>
           `;
         }
 
         rowsHtml += `
-          <tr class="summary-row">
-            <td></td>
-            <td class="text-right font-extrabold text-slate-900">Total Amount</td>
-            <td class="text-center font-extrabold text-slate-900 whitespace-nowrap">${formatMoney(totals.grandTotal, inv.currency)}</td>
+          <tr class="total-row">
+            <td colspan="2" class="text-center font-extrabold text-slate-900">Total Amount</td>
+            <td class="text-right font-extrabold text-slate-900 whitespace-nowrap">${formatMoney(totals.grandTotal, inv.currency)}</td>
           </tr>
         `;
 
@@ -5099,37 +5113,56 @@
 
       const amountHeaderLabel = inv.currency === 'USD' ? 'Amount (in USD)' : 'Amount (in Rs)';
 
-      const tableCellXml = (widthDxa, contentXml, alignVal = 'left', vAlign = 'top') => `
+      const tableCellXml = (widthDxa, contentXml, alignVal = 'left', vAlign = 'top', colSpan = 1, padVertDxa = 120) => `
         <w:tc>
           <w:tcPr>
             <w:tcW w:w="${widthDxa}" w:type="dxa"/>
+            ${colSpan > 1 ? `<w:gridSpan w:val="${colSpan}"/>` : ''}
             <w:vAlign w:val="${vAlign}"/>
             <w:tcMar>
-              <w:top w:w="110" w:type="dxa"/>
-              <w:bottom w:w="110" w:type="dxa"/>
-              <w:left w:w="140" w:type="dxa"/>
-              <w:right w:w="140" w:type="dxa"/>
+              <w:top w:w="${padVertDxa}" w:type="dxa"/>
+              <w:bottom w:w="${padVertDxa}" w:type="dxa"/>
+              <w:left w:w="180" w:type="dxa"/>
+              <w:right w:w="180" w:type="dxa"/>
             </w:tcMar>
           </w:tcPr>
           ${contentXml}
         </w:tc>
       `;
 
-      const singleLineCellP = (text, bold = false, alignVal = 'left') => `
+      const singleLineCellP = (text, bold = false, alignVal = 'left', sizeHalfPts = 20) => `
         <w:p>
           <w:pPr><w:jc w:val="${alignVal}"/><w:spacing w:before="0" w:after="0"/></w:pPr>
           <w:r>
-            <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="20"/></w:rPr>
+            <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${sizeHalfPts}"/></w:rPr>
             <w:t xml:space="preserve">${escapeXml(text)}</w:t>
           </w:r>
         </w:p>
       `;
 
+      const descriptionParagraphsXml = (text) => {
+        const lines = String(text ?? '').split(/\r?\n/);
+        return lines.map((line, idx) => `
+          <w:p>
+            <w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+                ${idx === 0 ? '<w:b/>' : ''}
+                ${idx > 0 ? '<w:color w:val="475569"/>' : ''}
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">${escapeXml(line)}</w:t>
+            </w:r>
+          </w:p>
+        `).join('');
+      };
+
       const itemsRowsXml = inv.items.map((item, idx) => `
         <w:tr>
-          ${tableCellXml(1000, singleLineCellP(String(idx + 1), false, 'center'), 'center', 'top')}
-          ${tableCellXml(6400, multilineParagraphsXml(item.description, false, 20), 'left', 'top')}
-          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), false, 'center'), 'center', 'top')}
+          ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', 20), 'center', 'top', 1, 140)}
+          ${tableCellXml(6400, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
+          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'right', 20), 'right', 'top', 1, 140)}
         </w:tr>
       `).join('');
 
@@ -5137,47 +5170,41 @@
       if (totals.calcOpts.showTaxableRow) {
         summaryRowsXml += `
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-            ${tableCellXml(6400, singleLineCellP('Taxable Amount', true, 'right'), 'right', 'center')}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center'), 'center', 'center')}
+            ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', 20), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'right', 20), 'right', 'center', 1, 110)}
           </w:tr>
         `;
       }
       if (totals.effectiveGstMode === 'IGST') {
         summaryRowsXml += `
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-            ${tableCellXml(6400, singleLineCellP('IGST @ 18%', true, 'right'), 'right', 'center')}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center'), 'center', 'center')}
+            ${tableCellXml(7400, singleLineCellP('IGST @ 18%', true, 'center', 20), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'right', 20), 'right', 'center', 1, 110)}
           </w:tr>
         `;
       } else if (totals.effectiveGstMode === 'CGST_SGST') {
         summaryRowsXml += `
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-            ${tableCellXml(6400, singleLineCellP('CGST @ 9%', true, 'right'), 'right', 'center')}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center'), 'center', 'center')}
+            ${tableCellXml(7400, singleLineCellP('CGST @ 9%', true, 'center', 20), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'right', 20), 'right', 'center', 1, 110)}
           </w:tr>
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-            ${tableCellXml(6400, singleLineCellP('SGST @ 9%', true, 'right'), 'right', 'center')}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center'), 'center', 'center')}
+            ${tableCellXml(7400, singleLineCellP('SGST @ 9%', true, 'center', 20), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'right', 20), 'right', 'center', 1, 110)}
           </w:tr>
         `;
       } else if (totals.calcOpts.showZeroGstRow) {
         summaryRowsXml += `
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-            ${tableCellXml(6400, singleLineCellP('GST @ 0%', true, 'right'), 'right', 'center')}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center'), 'center', 'center')}
+            ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', 20), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'right', 20), 'right', 'center', 1, 110)}
           </w:tr>
         `;
       }
       summaryRowsXml += `
         <w:tr>
-          ${tableCellXml(1000, singleLineCellP('', false, 'center'), 'center', 'center')}
-          ${tableCellXml(6400, singleLineCellP('Total Amount', true, 'right'), 'right', 'center')}
-          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center'), 'center', 'center')}
+          ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', 22), 'center', 'center', 2, 150)}
+          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'right', 22), 'right', 'center', 1, 150)}
         </w:tr>
       `;
 
