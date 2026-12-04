@@ -271,12 +271,14 @@
         1. Invoice &amp; Items
       </button>
       <button type="button" id="tab-btn-clients" onclick="switchTab('clients')"
-        class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
-        2. Clients
+        class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition inline-flex items-center gap-1.5">
+        <span>2. Clients</span>
+        <span id="tab-clients-bin-pill" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700"></span>
       </button>
       <button type="button" id="tab-btn-months" onclick="switchTab('months')"
-        class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
-        3. Month-wise Invoices
+        class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition inline-flex items-center gap-1.5">
+        <span>3. Month-wise Invoices</span>
+        <span id="tab-bin-pill" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700"></span>
       </button>
       <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')"
         class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
@@ -469,38 +471,58 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- SECTION 2: CLIENTS DIRECTORY & CLIENT-WISE MONTHLY INVOICES     -->
+        <!-- SECTION 2: CLIENTS DIRECTORY, CLIENT BIN & MONTHLY INVOICES     -->
         <!-- ============================================================== -->
         <section id="panel-clients" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold text-slate-900">Clients &amp; Saved Month-wise Invoices</h2>
-              <p class="text-xs text-slate-500">Copy a client&apos;s monthly invoices and paste to the next month while preserving invoice numbers</p>
+              <p class="text-xs text-slate-500">Manage client presets, copy monthly invoices, or restore deleted clients from the 30-day Bin</p>
             </div>
-            <button type="button" onclick="openClientModal(false)"
-              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-              + Add New Client
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-toggle-clients-bin-view" onclick="toggleClientsBinView()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span id="clients-bin-btn-label">Client Bin (0)</span>
+              </button>
+              <button type="button" onclick="openClientModal(false)"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                + Add New Client
+              </button>
+            </div>
           </div>
           <div id="clients-month-clipboard"></div>
+          <div id="clients-bin-container" class="hidden space-y-3"></div>
           <div id="clients-directory-container" class="space-y-4"></div>
         </section>
 
         <!-- ============================================================== -->
-        <!-- SECTION 3: MONTH-WISE INVOICES CROSS-CLIENT LEDGER             -->
+        <!-- SECTION 3: MONTH-WISE INVOICES CROSS-CLIENT LEDGER & BIN        -->
         <!-- ============================================================== -->
         <section id="panel-months" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold text-slate-900">Month-wise Invoices Ledger</h2>
-              <p class="text-xs text-slate-500">Copy invoices monthly, paste to next month, and inspect monthly revenue</p>
+              <p class="text-xs text-slate-500">Copy invoices monthly, paste to next month, or manage deleted invoices in the 30-day Bin</p>
             </div>
-            <button type="button" onclick="exportLedgerCSV()"
-              class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
-              Export CSV
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-toggle-bin-view" onclick="toggleMonthsBinView()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span id="months-bin-btn-label">Invoice Bin (0)</span>
+              </button>
+              <button type="button" onclick="exportLedgerCSV()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+                Export CSV
+              </button>
+            </div>
           </div>
           <div id="months-month-clipboard"></div>
+          <div id="months-bin-container" class="hidden space-y-3"></div>
           <div id="months-ledger-container" class="space-y-4"></div>
         </section>
 
@@ -692,7 +714,7 @@
                 </div>
                 <div>
                   <h2 class="text-sm font-bold text-slate-900">Google Drive Full Workspace Auto-Sync</h2>
-                  <p class="text-[11px] text-slate-500">Automatically backs up &amp; syncs every invoice, client, draft, letterhead banner, alignment &amp; setting</p>
+                  <p class="text-[11px] text-slate-500">Automatically backs up &amp; syncs every invoice, client, bin item, draft, letterhead banner &amp; setting</p>
                 </div>
               </div>
               <span id="drive-panel-badge"
@@ -704,7 +726,7 @@
             <!-- Live Full-Backup Coverage Bar -->
             <div id="drive-backup-contents-summary"
               class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/90 text-[11px] text-slate-700 flex flex-wrap items-center justify-between gap-2">
-              <span>Full Backup Scope: <strong>0 Saved Invoices</strong> · <strong>0 Clients</strong> · <strong>Active Draft</strong> · <strong>Letterhead &amp; All Settings</strong></span>
+              <span>Full Backup Scope: <strong>0 Saved Invoices</strong> · <strong>0 Clients</strong> · <strong>0 in Bins</strong> · <strong>Letterhead &amp; All Settings</strong></span>
             </div>
 
             <div id="drive-file-origin-warning" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
@@ -1073,6 +1095,36 @@
     </div>
   </div>
 
+  <!-- Global Confirmation Modal (Prevents Accidental Deletes & Data Overwrites) -->
+  <div id="app-confirm-modal" onclick="if (event.target === this) closeConfirmModal();"
+    class="no-print hidden fixed inset-0 z-[60] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="confirm-modal-icon"
+          class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirm-modal-message" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="confirm-modal-cancel-btn" onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+          Cancel
+        </button>
+        <button type="button" id="confirm-modal-ok-btn" onclick="executeConfirmedAction()"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ============================================================================
     // 1. CONSTANTS, SAFE STORAGE HELPERS & BLANK PUBLIC DEFAULTS
@@ -1082,6 +1134,12 @@
     const DRIVE_SESSION_TOKEN_KEY = 'invoice_google_drive_session_v1';
     const DRIVE_WORKSPACE_FILENAME = 'invoice_workspace_cloud.json';
     const EMBEDDED_GOOGLE_CLIENT_ID = '';
+    const BIN_RETENTION_DAYS = 30;
+    const BIN_RETENTION_MS = BIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+
+    let pendingConfirmCallback = null;
+    let monthsBinViewOpen = false;
+    let clientsBinViewOpen = false;
 
     const __memoryStorageFallback = {};
 
@@ -1110,6 +1168,64 @@
         delete __memoryStorageFallback[key];
       }
     }
+
+    // ============================================================================
+    // GLOBAL CONFIRMATION MODAL HELPER
+    // ============================================================================
+    function requestConfirmation({ title = 'Confirm Action', message = 'Are you sure you want to continue?', confirmLabel = 'Confirm', variant = 'danger', onConfirm }) {
+      const modal = document.getElementById('app-confirm-modal');
+      const iconEl = document.getElementById('confirm-modal-icon');
+      const titleEl = document.getElementById('confirm-modal-title');
+      const msgEl = document.getElementById('confirm-modal-message');
+      const okBtn = document.getElementById('confirm-modal-ok-btn');
+
+      if (!modal || !titleEl || !msgEl || !okBtn) {
+        if (typeof onConfirm === 'function') onConfirm();
+        return;
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      okBtn.textContent = confirmLabel;
+
+      if (variant === 'warning') {
+        if (iconEl) iconEl.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+        okBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition';
+      } else if (variant === 'primary') {
+        if (iconEl) iconEl.className = 'w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0';
+        okBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition';
+      } else {
+        if (iconEl) iconEl.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
+        okBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition';
+      }
+
+      pendingConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+      modal.classList.remove('hidden');
+      setTimeout(() => okBtn.focus(), 20);
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('app-confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      pendingConfirmCallback = null;
+    }
+
+    function executeConfirmedAction() {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') {
+        cb();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const confirmModal = document.getElementById('app-confirm-modal');
+        if (confirmModal && !confirmModal.classList.contains('hidden')) {
+          closeConfirmModal();
+        }
+      }
+    });
 
     const DEFAULT_COMPANY = {
       billFrom: '',
@@ -1262,6 +1378,80 @@
       };
     }
 
+    function purgeExpiredBinInvoices(silent = false) {
+      if (!window.workspaceState || !Array.isArray(window.workspaceState.deletedInvoices)) return 0;
+      const now = Date.now();
+      const beforeCount = window.workspaceState.deletedInvoices.length;
+      window.workspaceState.deletedInvoices = window.workspaceState.deletedInvoices.filter(inv => {
+        if (!inv || !inv.deletedAt) return false;
+        const deletedMs = Date.parse(inv.deletedAt);
+        if (isNaN(deletedMs)) return false;
+        return (now - deletedMs) < BIN_RETENTION_MS;
+      });
+      const removedCount = beforeCount - window.workspaceState.deletedInvoices.length;
+      if (removedCount > 0 && !silent) {
+        persistWorkspaceState({ immediateDriveSync: true });
+      }
+      return removedCount;
+    }
+
+    function purgeExpiredBinClients(silent = false) {
+      if (!window.workspaceState || !Array.isArray(window.workspaceState.deletedClients)) return 0;
+      const now = Date.now();
+      const beforeCount = window.workspaceState.deletedClients.length;
+      window.workspaceState.deletedClients = window.workspaceState.deletedClients.filter(cli => {
+        if (!cli || !cli.deletedAt) return false;
+        const deletedMs = Date.parse(cli.deletedAt);
+        if (isNaN(deletedMs)) return false;
+        return (now - deletedMs) < BIN_RETENTION_MS;
+      });
+      const removedCount = beforeCount - window.workspaceState.deletedClients.length;
+      if (removedCount > 0 && !silent) {
+        persistWorkspaceState({ immediateDriveSync: true });
+      }
+      return removedCount;
+    }
+
+    function updateBinCountersUI() {
+      const state = window.workspaceState;
+      const invBinCount = state && Array.isArray(state.deletedInvoices) ? state.deletedInvoices.length : 0;
+      const cliBinCount = state && Array.isArray(state.deletedClients) ? state.deletedClients.length : 0;
+
+      const tabInvPill = document.getElementById('tab-bin-pill');
+      if (tabInvPill) {
+        if (invBinCount > 0) {
+          tabInvPill.textContent = `Bin: ${invBinCount}`;
+          tabInvPill.classList.remove('hidden');
+        } else {
+          tabInvPill.classList.add('hidden');
+        }
+      }
+
+      const tabCliPill = document.getElementById('tab-clients-bin-pill');
+      if (tabCliPill) {
+        if (cliBinCount > 0) {
+          tabCliPill.textContent = `Bin: ${cliBinCount}`;
+          tabCliPill.classList.remove('hidden');
+        } else {
+          tabCliPill.classList.add('hidden');
+        }
+      }
+
+      const monthsBinLabel = document.getElementById('months-bin-btn-label');
+      if (monthsBinLabel) {
+        monthsBinLabel.textContent = monthsBinViewOpen
+          ? `Hide Invoice Bin (${invBinCount})`
+          : `Invoice Bin (${invBinCount})`;
+      }
+
+      const clientsBinLabel = document.getElementById('clients-bin-btn-label');
+      if (clientsBinLabel) {
+        clientsBinLabel.textContent = clientsBinViewOpen
+          ? `Hide Client Bin (${cliBinCount})`
+          : `Client Bin (${cliBinCount})`;
+      }
+    }
+
     function ensureWorkspaceState() {
       if (window.workspaceState) return window.workspaceState;
       let loaded = null;
@@ -1305,13 +1495,20 @@
           footerImg: (loaded && loaded.letterhead && loaded.letterhead.footerImg) || ''
         },
         clients: Array.isArray(loaded && loaded.clients) ? loaded.clients : [],
+        deletedClients: Array.isArray(loaded && loaded.deletedClients) ? loaded.deletedClients : [],
         savedInvoices: Array.isArray(loaded && loaded.savedInvoices) ? loaded.savedInvoices : [],
+        deletedInvoices: Array.isArray(loaded && loaded.deletedInvoices) ? loaded.deletedInvoices : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: (loaded && loaded.monthlyClipboard) || null
       };
 
+      const purgedInv = purgeExpiredBinInvoices(true);
+      const purgedCli = purgeExpiredBinClients(true);
       syncLegacyCompanyObjectFromFields(window.workspaceState);
       syncAutoTaxableOption(window.workspaceState.currentInvoice);
+      if (purgedInv > 0 || purgedCli > 0) {
+        persistWorkspaceState({ skipDriveSync: true });
+      }
       return window.workspaceState;
     }
 
@@ -1325,6 +1522,7 @@
       } catch (e) {
         console.warn('Storage quota or write warning:', e);
       }
+      updateBinCountersUI();
       if (typeof syncDriveUI === 'function') {
         syncDriveUI();
       }
@@ -1651,12 +1849,20 @@
     }
 
     function resetAlignmentDefaults() {
-      const state = ensureWorkspaceState();
-      state.alignment = { ...DEFAULT_ALIGNMENT };
-      persistWorkspaceState({ immediateDriveSync: true });
-      syncLetterheadAndAlignmentUI();
-      renderA4Sheet();
-      showToast('Reset letterhead & content alignment to defaults', 'info');
+      requestConfirmation({
+        title: 'Reset Alignment & Spacing?',
+        message: 'This will reset all Header, Main Content, and Footer position and size offsets back to their default values.',
+        confirmLabel: 'Reset Alignment',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          state.alignment = { ...DEFAULT_ALIGNMENT };
+          persistWorkspaceState({ immediateDriveSync: true });
+          syncLetterheadAndAlignmentUI();
+          renderA4Sheet();
+          showToast('Reset letterhead & content alignment to defaults', 'info');
+        }
+      });
     }
 
     function syncLetterheadAndAlignmentUI() {
@@ -1736,26 +1942,55 @@
     function handleLetterheadUpload(event, targetKey) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function (e) {
-        const optimizedDataUrl = await optimizeLetterheadDataUrl(e.target.result);
-        const state = ensureWorkspaceState();
-        state.letterhead[targetKey] = optimizedDataUrl;
-        persistWorkspaceState({ immediateDriveSync: true });
-        syncLetterheadAndAlignmentUI();
-        renderA4Sheet();
-        showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} letterhead saved & synced`);
+      const state = ensureWorkspaceState();
+      const applyUpload = () => {
+        const reader = new FileReader();
+        reader.onload = async function (e) {
+          const optimizedDataUrl = await optimizeLetterheadDataUrl(e.target.result);
+          const st = ensureWorkspaceState();
+          st.letterhead[targetKey] = optimizedDataUrl;
+          persistWorkspaceState({ immediateDriveSync: true });
+          syncLetterheadAndAlignmentUI();
+          renderA4Sheet();
+          showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} letterhead saved & synced`);
+        };
+        reader.readAsDataURL(file);
       };
-      reader.readAsDataURL(file);
+
+      if (state.letterhead[targetKey]) {
+        requestConfirmation({
+          title: `Replace Existing ${targetKey === 'headerImg' ? 'Header' : 'Footer'} Banner?`,
+          message: `You already have a ${targetKey === 'headerImg' ? 'header' : 'footer'} banner uploaded. Replacing it will overwrite the current banner across your workspace and Google Drive.`,
+          confirmLabel: 'Replace Banner',
+          variant: 'warning',
+          onConfirm: applyUpload
+        });
+      } else {
+        applyUpload();
+      }
+      event.target.value = '';
     }
 
     function clearLetterheadImage(targetKey) {
       const state = ensureWorkspaceState();
-      state.letterhead[targetKey] = '';
-      persistWorkspaceState({ immediateDriveSync: true });
-      syncLetterheadAndAlignmentUI();
-      renderA4Sheet();
-      showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} banner removed`, 'info');
+      if (!state.letterhead[targetKey]) {
+        showToast(`No ${targetKey === 'headerImg' ? 'header' : 'footer'} banner to remove`, 'info');
+        return;
+      }
+      requestConfirmation({
+        title: `Remove ${targetKey === 'headerImg' ? 'Header' : 'Footer'} Banner?`,
+        message: `Are you sure you want to remove the ${targetKey === 'headerImg' ? 'Header' : 'Footer'} letterhead image? This change will also sync to Google Drive.`,
+        confirmLabel: 'Remove Banner',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.letterhead[targetKey] = '';
+          persistWorkspaceState({ immediateDriveSync: true });
+          syncLetterheadAndAlignmentUI();
+          renderA4Sheet();
+          showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} banner removed`, 'info');
+        }
+      });
     }
 
     function renderCompanyFieldsEditor() {
@@ -1871,12 +2106,23 @@
       const state = ensureWorkspaceState();
       if (!Array.isArray(state.companyFields)) return;
       const target = state.companyFields.find(f => f.id === fieldId);
-      state.companyFields = state.companyFields.filter(f => f.id !== fieldId);
-      syncLegacyCompanyObjectFromFields(state);
-      persistWorkspaceState();
-      renderCompanyFieldsEditor();
-      renderA4Sheet();
-      showToast(`Removed "${target ? target.label : 'field'}"`, 'info');
+      const labelName = target ? target.label : 'this field';
+
+      requestConfirmation({
+        title: `Remove "${labelName}" Field?`,
+        message: `Are you sure you want to remove "${labelName}"${target && target.value ? ` (${target.value})` : ''} from the Bill From & Bank Details section?`,
+        confirmLabel: 'Remove Field',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.companyFields = st.companyFields.filter(f => f.id !== fieldId);
+          syncLegacyCompanyObjectFromFields(st);
+          persistWorkspaceState();
+          renderCompanyFieldsEditor();
+          renderA4Sheet();
+          showToast(`Removed "${labelName}"`, 'info');
+        }
+      });
     }
 
     function renameCompanyField(fieldId, newLabel) {
@@ -1926,20 +2172,28 @@
     }
 
     function resetDefaultCompanyFields() {
-      const state = ensureWorkspaceState();
-      const existingValues = {};
-      (state.companyFields || []).forEach(f => {
-        existingValues[f.id] = f.value;
+      requestConfirmation({
+        title: 'Reset Bill From & Bank Fields?',
+        message: 'This will restore the default Bill From, Acc No, Acc Type, Bank, IFSC, and Swift Code fields and remove any extra custom fields.',
+        confirmLabel: 'Reset Fields',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          const existingValues = {};
+          (state.companyFields || []).forEach(f => {
+            existingValues[f.id] = f.value;
+          });
+          state.companyFields = DEFAULT_COMPANY_FIELDS.map(def => ({
+            ...def,
+            value: existingValues[def.id] !== undefined ? existingValues[def.id] : ''
+          }));
+          syncLegacyCompanyObjectFromFields(state);
+          persistWorkspaceState();
+          renderCompanyFieldsEditor();
+          renderA4Sheet();
+          showToast('Restored default Bill From & Bank fields', 'info');
+        }
       });
-      state.companyFields = DEFAULT_COMPANY_FIELDS.map(def => ({
-        ...def,
-        value: existingValues[def.id] !== undefined ? existingValues[def.id] : ''
-      }));
-      syncLegacyCompanyObjectFromFields(state);
-      persistWorkspaceState();
-      renderCompanyFieldsEditor();
-      renderA4Sheet();
-      showToast('Restored default Bill From & Bank fields', 'info');
     }
 
     function syncInlineCompanyFieldLabel(fieldId, inlineText) {
@@ -1957,7 +2211,7 @@
     }
 
     // ============================================================================
-    // 5. CLIENT AUTOCOMPLETE & PRESETS MODAL
+    // 5. CLIENT AUTOCOMPLETE, PRESETS MODAL & 30-DAY CLIENT BIN
     // ============================================================================
     function handleClientNameInput(val) {
       const state = ensureWorkspaceState();
@@ -2239,13 +2493,118 @@
       }
     }
 
+    // Move deleted client to 30-day Client Bin after confirmation
     function deleteClientPreset(clientId) {
       const state = ensureWorkspaceState();
       const target = state.clients.find(c => c.id === clientId);
-      state.clients = state.clients.filter(c => c.id !== clientId);
-      persistWorkspaceState({ immediateDriveSync: true });
-      if (state.activeTab === 'clients') renderClientsDirectory();
-      showToast(`Removed client preset: ${target ? target.name : 'Client'}`, 'info');
+      if (!target) return;
+      const clientName = target.name || 'this client';
+
+      requestConfirmation({
+        title: `Move Client "${clientName}" to Bin?`,
+        message: `Are you sure you want to remove "${clientName}" from your active client presets? It will move to the Client Bin and automatically delete permanently after ${BIN_RETENTION_DAYS} days. Existing invoices remain untouched.`,
+        confirmLabel: 'Move to Client Bin',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          const idx = st.clients.findIndex(c => c.id === clientId);
+          if (idx < 0) return;
+
+          const [removed] = st.clients.splice(idx, 1);
+          removed.deletedAt = new Date().toISOString();
+          if (!Array.isArray(st.deletedClients)) st.deletedClients = [];
+          st.deletedClients.unshift(removed);
+
+          if (st.currentInvoice && st.currentInvoice.clientId === clientId) {
+            st.currentInvoice.clientId = '';
+          }
+
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          showToast(`Moved "${clientName}" to Client Bin (auto-deletes in ${BIN_RETENTION_DAYS} days)`, 'info');
+        }
+      });
+    }
+
+    function restoreClientFromBin(clientId) {
+      const state = ensureWorkspaceState();
+      const target = (state.deletedClients || []).find(c => c.id === clientId);
+      if (!target) return;
+      const clientName = target.name || 'Client';
+
+      requestConfirmation({
+        title: `Restore Client "${clientName}"?`,
+        message: `Restore "${clientName}" and all saved client presets from the Client Bin back to your active Clients list?`,
+        confirmLabel: 'Restore Client',
+        variant: 'primary',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          const idx = (st.deletedClients || []).findIndex(c => c.id === clientId);
+          if (idx < 0) return;
+
+          const [restored] = st.deletedClients.splice(idx, 1);
+          delete restored.deletedAt;
+          restored.updatedAt = new Date().toISOString();
+
+          const existingIdx = st.clients.findIndex(c => c.id === restored.id);
+          if (existingIdx >= 0) {
+            st.clients[existingIdx] = restored;
+          } else {
+            st.clients.push(restored);
+          }
+
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          showToast(`Restored client "${clientName}" from Bin`);
+        }
+      });
+    }
+
+    function permanentlyDeleteClientFromBin(clientId) {
+      const state = ensureWorkspaceState();
+      const target = (state.deletedClients || []).find(c => c.id === clientId);
+      if (!target) return;
+      const clientName = target.name || 'this client';
+
+      requestConfirmation({
+        title: `Permanently Delete "${clientName}"?`,
+        message: `This will permanently erase "${clientName}" and their saved presets from your browser and Google Drive. This action cannot be undone.`,
+        confirmLabel: 'Delete Permanently',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.deletedClients = (st.deletedClients || []).filter(c => c.id !== clientId);
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          showToast(`Permanently deleted client "${clientName}"`, 'info');
+        }
+      });
+    }
+
+    function emptyClientBin() {
+      const state = ensureWorkspaceState();
+      const count = (state.deletedClients || []).length;
+      if (count === 0) return;
+
+      requestConfirmation({
+        title: `Empty Client Bin (${count} Client${count === 1 ? '' : 's'})?`,
+        message: `Are you sure you want to permanently delete all ${count} client${count === 1 ? '' : 's'} in the Client Bin? This action cannot be undone.`,
+        confirmLabel: 'Empty Client Bin Permanently',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.deletedClients = [];
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          showToast('Emptied Client Bin permanently', 'info');
+        }
+      });
+    }
+
+    function toggleClientsBinView() {
+      clientsBinViewOpen = !clientsBinViewOpen;
+      updateBinCountersUI();
+      renderClientsDirectory();
     }
 
     // ============================================================================
@@ -2415,10 +2774,25 @@
         showToast('At least one line item is required', 'info');
         return;
       }
-      inv.items.splice(index, 1);
-      persistWorkspaceState();
-      renderItemsEditor();
-      renderA4Sheet();
+      const item = inv.items[index];
+      const itemLabel = (item && item.description && item.description.trim())
+        ? `"${item.description.trim().slice(0, 45)}${item.description.trim().length > 45 ? '...' : ''}"`
+        : `Item #${index + 1}`;
+
+      requestConfirmation({
+        title: `Remove Line Item #${index + 1}?`,
+        message: `Are you sure you want to remove ${itemLabel} from this invoice?`,
+        confirmLabel: 'Remove Item',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.currentInvoice.items.splice(index, 1);
+          persistWorkspaceState();
+          renderItemsEditor();
+          renderA4Sheet();
+          showToast(`Removed line item #${index + 1}`, 'info');
+        }
+      });
     }
 
     function duplicateLineItem(index) {
@@ -2774,16 +3148,37 @@
     }
 
     // ============================================================================
-    // 8. SAVE TO EXISTING, SAVE AS NEW (RENAME + MONTH), LOAD, COPY & ROLLOVER
+    // 8. SAVE TO EXISTING, SAVE AS NEW, INVOICE BIN (30-DAY), LOAD, COPY & ROLLOVER
     // ============================================================================
     function createBlankInvoice() {
       const state = ensureWorkspaceState();
-      state.currentInvoice = buildBlankInvoiceDraft();
-      persistWorkspaceState();
-      syncInvoiceFormFromState();
-      renderA4Sheet();
-      switchTab('invoice');
-      showToast('Started a new blank invoice draft', 'info');
+      const inv = state.currentInvoice;
+      const hasContent = Boolean(
+        (inv.clientName && inv.clientName.trim()) ||
+        (inv.items && inv.items.some(it => (it.description && it.description.trim()) || Number(it.monthlyRate) > 0 || Number(it.fixedAmount) > 0 || Number(it.hours) > 0))
+      );
+
+      const startFresh = () => {
+        const st = ensureWorkspaceState();
+        st.currentInvoice = buildBlankInvoiceDraft();
+        persistWorkspaceState();
+        syncInvoiceFormFromState();
+        renderA4Sheet();
+        switchTab('invoice');
+        showToast('Started a new blank invoice draft', 'info');
+      };
+
+      if (hasContent) {
+        requestConfirmation({
+          title: 'Start a New Blank Invoice?',
+          message: 'Starting a new draft will clear the current editor fields. Make sure you have saved any changes you want to keep.',
+          confirmLabel: 'Start Blank Draft',
+          variant: 'warning',
+          onConfirm: startFresh
+        });
+      } else {
+        startFresh();
+      }
     }
 
     function cloneInvoicePayload(inv, newId = null, billingMonthKey = null) {
@@ -2791,6 +3186,7 @@
       if (newId) cloned.id = newId;
       cloned.billingMonthKey = billingMonthKey || getBillingMonthInfo(cloned).key;
       cloned.savedAt = new Date().toISOString();
+      delete cloned.deletedAt;
       return cloned;
     }
 
@@ -2802,19 +3198,30 @@
         return;
       }
 
-      upsertClientFromInvoice(inv);
-
       const directIdx = state.savedInvoices.findIndex(s => s.id === inv.id);
       if (directIdx >= 0) {
-        const preservedMonthKey = inv.billingMonthKey || getBillingMonthInfo(state.savedInvoices[directIdx]).key;
-        const savedCopy = cloneInvoicePayload(inv, inv.id, preservedMonthKey);
-        state.savedInvoices[directIdx] = savedCopy;
-        state.currentInvoice = cloneInvoicePayload(savedCopy, savedCopy.id, preservedMonthKey);
-        persistWorkspaceState({ immediateDriveSync: true });
-        renderInvoiceRecordStatusBadge();
-        if (state.activeTab === 'clients') renderClientsDirectory();
-        if (state.activeTab === 'months') renderMonthsLedger();
-        showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+        const target = state.savedInvoices[directIdx];
+        requestConfirmation({
+          title: `Overwrite Existing Invoice ${target.invoiceNumber}?`,
+          message: `This will replace the saved details for ${target.invoiceNumber} (${target.clientName}) with your current editor changes.`,
+          confirmLabel: 'Overwrite & Save',
+          variant: 'warning',
+          onConfirm: () => {
+            const st = ensureWorkspaceState();
+            upsertClientFromInvoice(st.currentInvoice);
+            const idx = st.savedInvoices.findIndex(s => s.id === target.id);
+            if (idx < 0) return;
+            const preservedMonthKey = st.currentInvoice.billingMonthKey || getBillingMonthInfo(st.savedInvoices[idx]).key;
+            const savedCopy = cloneInvoicePayload(st.currentInvoice, st.currentInvoice.id, preservedMonthKey);
+            st.savedInvoices[idx] = savedCopy;
+            st.currentInvoice = cloneInvoicePayload(savedCopy, savedCopy.id, preservedMonthKey);
+            persistWorkspaceState({ immediateDriveSync: true });
+            renderInvoiceRecordStatusBadge();
+            if (st.activeTab === 'clients') renderClientsDirectory();
+            if (st.activeTab === 'months') renderMonthsLedger();
+            showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+          }
+        });
         return;
       }
 
@@ -2827,15 +3234,27 @@
 
       if (sameClientAndNumIdx >= 0) {
         const target = state.savedInvoices[sameClientAndNumIdx];
-        const preservedMonthKey = inv.billingMonthKey || getBillingMonthInfo(target).key;
-        const savedCopy = cloneInvoicePayload(inv, target.id, preservedMonthKey);
-        state.savedInvoices[sameClientAndNumIdx] = savedCopy;
-        state.currentInvoice = cloneInvoicePayload(savedCopy, target.id, preservedMonthKey);
-        persistWorkspaceState({ immediateDriveSync: true });
-        renderInvoiceRecordStatusBadge();
-        if (state.activeTab === 'clients') renderClientsDirectory();
-        if (state.activeTab === 'months') renderMonthsLedger();
-        showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+        requestConfirmation({
+          title: `Overwrite Existing Invoice ${target.invoiceNumber}?`,
+          message: `An invoice numbered ${target.invoiceNumber} already exists for ${target.clientName}. Do you want to overwrite it with your current changes?`,
+          confirmLabel: 'Overwrite & Save',
+          variant: 'warning',
+          onConfirm: () => {
+            const st = ensureWorkspaceState();
+            upsertClientFromInvoice(st.currentInvoice);
+            const idx = st.savedInvoices.findIndex(s => s.id === target.id);
+            if (idx < 0) return;
+            const preservedMonthKey = st.currentInvoice.billingMonthKey || getBillingMonthInfo(st.savedInvoices[idx]).key;
+            const savedCopy = cloneInvoicePayload(st.currentInvoice, target.id, preservedMonthKey);
+            st.savedInvoices[idx] = savedCopy;
+            st.currentInvoice = cloneInvoicePayload(savedCopy, target.id, preservedMonthKey);
+            persistWorkspaceState({ immediateDriveSync: true });
+            renderInvoiceRecordStatusBadge();
+            if (st.activeTab === 'clients') renderClientsDirectory();
+            if (st.activeTab === 'months') renderMonthsLedger();
+            showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+          }
+        });
         return;
       }
 
@@ -2896,20 +3315,31 @@
       const idx = state.savedInvoices.findIndex(s => s.id === targetId);
       if (idx < 0) return;
 
-      upsertClientFromInvoice(state.currentInvoice);
-
       const target = state.savedInvoices[idx];
-      const preservedMonthKey = getBillingMonthInfo(target).key;
-      const savedCopy = cloneInvoicePayload(state.currentInvoice, target.id, preservedMonthKey);
-      state.savedInvoices[idx] = savedCopy;
-      state.currentInvoice = cloneInvoicePayload(savedCopy, target.id, preservedMonthKey);
+      requestConfirmation({
+        title: `Overwrite Invoice ${target.invoiceNumber}?`,
+        message: `Are you sure you want to overwrite ${target.invoiceNumber} (${target.clientName}) with your current invoice data?`,
+        confirmLabel: 'Overwrite Invoice',
+        variant: 'warning',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          const targetIdx = st.savedInvoices.findIndex(s => s.id === targetId);
+          if (targetIdx < 0) return;
+          upsertClientFromInvoice(st.currentInvoice);
+          const tgt = st.savedInvoices[targetIdx];
+          const preservedMonthKey = getBillingMonthInfo(tgt).key;
+          const savedCopy = cloneInvoicePayload(st.currentInvoice, tgt.id, preservedMonthKey);
+          st.savedInvoices[targetIdx] = savedCopy;
+          st.currentInvoice = cloneInvoicePayload(savedCopy, tgt.id, preservedMonthKey);
 
-      persistWorkspaceState({ immediateDriveSync: true });
-      closeExistingInvoicePickerModal();
-      renderInvoiceRecordStatusBadge();
-      if (state.activeTab === 'clients') renderClientsDirectory();
-      if (state.activeTab === 'months') renderMonthsLedger();
-      showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+          persistWorkspaceState({ immediateDriveSync: true });
+          closeExistingInvoicePickerModal();
+          renderInvoiceRecordStatusBadge();
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          if (st.activeTab === 'months') renderMonthsLedger();
+          showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
+        }
+      });
     }
 
     function openSaveAsNewModal() {
@@ -3028,14 +3458,112 @@
       showToast(`Loaded ${found.invoiceNumber} (${found.clientName})`);
     }
 
+    // Move deleted invoice to 30-day Bin after confirmation
     function deleteSavedInvoice(invoiceId) {
       const state = ensureWorkspaceState();
-      state.savedInvoices = state.savedInvoices.filter(s => s.id !== invoiceId);
-      persistWorkspaceState({ immediateDriveSync: true });
-      renderInvoiceRecordStatusBadge();
-      if (state.activeTab === 'clients') renderClientsDirectory();
-      if (state.activeTab === 'months') renderMonthsLedger();
-      showToast('Invoice deleted from saved records', 'info');
+      const target = state.savedInvoices.find(s => s.id === invoiceId);
+      if (!target) return;
+
+      requestConfirmation({
+        title: `Move Invoice ${target.invoiceNumber} to Bin?`,
+        message: `Are you sure you want to delete ${target.invoiceNumber} (${target.clientName})? It will be moved to the Invoice Bin and automatically deleted permanently after ${BIN_RETENTION_DAYS} days.`,
+        confirmLabel: 'Move to Invoice Bin',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          const idx = st.savedInvoices.findIndex(s => s.id === invoiceId);
+          if (idx < 0) return;
+
+          const [removed] = st.savedInvoices.splice(idx, 1);
+          removed.deletedAt = new Date().toISOString();
+          if (!Array.isArray(st.deletedInvoices)) st.deletedInvoices = [];
+          st.deletedInvoices.unshift(removed);
+
+          if (st.currentInvoice && st.currentInvoice.id === invoiceId) {
+            st.currentInvoice.id = 'draft_current';
+            renderInvoiceRecordStatusBadge();
+          }
+
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          if (st.activeTab === 'months') renderMonthsLedger();
+          showToast(`Moved ${removed.invoiceNumber} to Invoice Bin (auto-deletes in ${BIN_RETENTION_DAYS} days)`, 'info');
+        }
+      });
+    }
+
+    function restoreInvoiceFromBin(invoiceId) {
+      const state = ensureWorkspaceState();
+      const target = (state.deletedInvoices || []).find(s => s.id === invoiceId);
+      if (!target) return;
+
+      requestConfirmation({
+        title: `Restore Invoice ${target.invoiceNumber}?`,
+        message: `Restore ${target.invoiceNumber} (${target.clientName}) from the Invoice Bin back into your active saved invoices?`,
+        confirmLabel: 'Restore Invoice',
+        variant: 'primary',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          const idx = (st.deletedInvoices || []).findIndex(s => s.id === invoiceId);
+          if (idx < 0) return;
+
+          const [restored] = st.deletedInvoices.splice(idx, 1);
+          delete restored.deletedAt;
+          restored.savedAt = new Date().toISOString();
+          st.savedInvoices.push(restored);
+
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'clients') renderClientsDirectory();
+          if (st.activeTab === 'months') renderMonthsLedger();
+          showToast(`Restored ${restored.invoiceNumber} from Invoice Bin`);
+        }
+      });
+    }
+
+    function permanentlyDeleteFromBin(invoiceId) {
+      const state = ensureWorkspaceState();
+      const target = (state.deletedInvoices || []).find(s => s.id === invoiceId);
+      if (!target) return;
+
+      requestConfirmation({
+        title: `Permanently Delete ${target.invoiceNumber}?`,
+        message: `This will permanently erase ${target.invoiceNumber} (${target.clientName}) from your browser and Google Drive. This action cannot be undone.`,
+        confirmLabel: 'Delete Permanently',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.deletedInvoices = (st.deletedInvoices || []).filter(s => s.id !== invoiceId);
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'months') renderMonthsLedger();
+          showToast(`Permanently deleted ${target.invoiceNumber}`, 'info');
+        }
+      });
+    }
+
+    function emptyInvoiceBin() {
+      const state = ensureWorkspaceState();
+      const count = (state.deletedInvoices || []).length;
+      if (count === 0) return;
+
+      requestConfirmation({
+        title: `Empty Invoice Bin (${count} Invoice${count === 1 ? '' : 's'})?`,
+        message: `Are you sure you want to permanently delete all ${count} invoice${count === 1 ? '' : 's'} in the Invoice Bin? This action cannot be undone.`,
+        confirmLabel: 'Empty Invoice Bin Permanently',
+        variant: 'danger',
+        onConfirm: () => {
+          const st = ensureWorkspaceState();
+          st.deletedInvoices = [];
+          persistWorkspaceState({ immediateDriveSync: true });
+          if (st.activeTab === 'months') renderMonthsLedger();
+          showToast('Emptied Invoice Bin permanently', 'info');
+        }
+      });
+    }
+
+    function toggleMonthsBinView() {
+      monthsBinViewOpen = !monthsBinViewOpen;
+      updateBinCountersUI();
+      renderMonthsLedger();
     }
 
     function rollInvoiceToTargetMonth(sourceInv, targetMonthKey, preserveExactInvoiceNumber = false) {
@@ -3057,6 +3585,7 @@
       cloned.invoiceDate = newIsoDate;
       cloned.displayDate = formatOrdinalDate(newIsoDate);
       cloned.savedAt = new Date().toISOString();
+      delete cloned.deletedAt;
 
       if (Array.isArray(cloned.items)) {
         cloned.items = cloned.items.map(it => {
@@ -3151,11 +3680,19 @@
     }
 
     function clearMonthlyClipboard() {
-      const state = ensureWorkspaceState();
-      state.monthlyClipboard = null;
-      persistWorkspaceState();
-      if (state.activeTab === 'clients') renderClientsDirectory();
-      if (state.activeTab === 'months') renderMonthsLedger();
+      requestConfirmation({
+        title: 'Clear Monthly Clipboard?',
+        message: 'Remove the copied monthly invoices from your clipboard?',
+        confirmLabel: 'Clear Clipboard',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          state.monthlyClipboard = null;
+          persistWorkspaceState();
+          if (state.activeTab === 'clients') renderClientsDirectory();
+          if (state.activeTab === 'months') renderMonthsLedger();
+        }
+      });
     }
 
     function renderClipboardBannerHtml() {
@@ -3186,15 +3723,107 @@
     }
 
     // ============================================================================
-    // 9. SECTION 2 (CLIENTS DIRECTORY) & SECTION 3 (MONTH-WISE LEDGER)
+    // 9. SECTION 2 (CLIENTS DIRECTORY + CLIENT BIN) & SECTION 3 (MONTH-WISE LEDGER + INVOICE BIN)
     // ============================================================================
+    function renderClientsBinSectionHtml() {
+      const state = ensureWorkspaceState();
+      const binned = Array.isArray(state.deletedClients) ? state.deletedClients : [];
+
+      if (binned.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Client Bin (30-Day Auto-Delete)</h3>
+              <button type="button" onclick="toggleClientsBinView()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close Bin</button>
+            </div>
+            <p class="text-xs text-slate-500">Your Client Bin is empty. Deleted clients stay here for ${BIN_RETENTION_DAYS} days before being permanently erased.</p>
+          </div>
+        `;
+      }
+
+      const rowsHtml = binned.map(cli => {
+        const deletedMs = Date.parse(cli.deletedAt || '') || Date.now();
+        const remainingMs = Math.max(0, BIN_RETENTION_MS - (Date.now() - deletedMs));
+        const daysLeft = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        const deletedDateStr = new Date(deletedMs).toLocaleDateString();
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 px-3 rounded-xl bg-rose-50/40 border border-rose-200/80 text-xs">
+            <div class="space-y-0.5 min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900">${escapeHtml(cli.name)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  ${escapeHtml(cli.currency || 'INR')} · ${escapeHtml(cli.gstMode || 'IGST')}
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  Auto-deletes in ${daysLeft} day${daysLeft === 1 ? '' : 's'}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">
+                ${escapeHtml(cli.address || 'No address saved')} · Deleted on ${escapeHtml(deletedDateStr)}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="restoreClientFromBin('${escapeHtml(cli.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
+                Restore
+              </button>
+              <button type="button" onclick="permanentlyDeleteClientFromBin('${escapeHtml(cli.id)}')"
+                class="px-2.5 py-1 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 font-semibold transition">
+                Delete Permanently
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-rose-900">Client Bin (${binned.length}) — 30-Day Retention</h3>
+              <p class="text-[11px] text-slate-600">Deleted clients and their saved presets are automatically and permanently erased after ${BIN_RETENTION_DAYS} days.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="emptyClientBin()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+                Empty Client Bin
+              </button>
+              <button type="button" onclick="toggleClientsBinView()"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">
+                Close
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2">${rowsHtml}</div>
+        </div>
+      `;
+    }
+
     function renderClientsDirectory() {
       const state = ensureWorkspaceState();
+      purgeExpiredBinClients(false);
+      updateBinCountersUI();
+
       const clipContainer = document.getElementById('clients-month-clipboard');
+      const binContainer = document.getElementById('clients-bin-container');
       const container = document.getElementById('clients-directory-container');
       if (!container) return;
 
       if (clipContainer) clipContainer.innerHTML = renderClipboardBannerHtml();
+
+      if (binContainer) {
+        if (clientsBinViewOpen) {
+          binContainer.innerHTML = renderClientsBinSectionHtml();
+          binContainer.classList.remove('hidden');
+        } else {
+          binContainer.classList.add('hidden');
+        }
+      }
+
+      const binnedNames = new Set(
+        (state.deletedClients || []).map(c => (c.name || '').trim().toLowerCase())
+      );
 
       const clientMap = new Map();
       state.clients.forEach(c => {
@@ -3226,8 +3855,8 @@
       if (clientMap.size === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-            <p class="text-sm font-semibold text-slate-700">No clients saved yet</p>
-            <p class="text-xs text-slate-500">Click "+ Add New Client" above or type a client name in the Invoice tab and save your invoice.</p>
+            <p class="text-sm font-semibold text-slate-700">No active clients saved yet</p>
+            <p class="text-xs text-slate-500">Click "+ Add New Client" above, restore a client from the Client Bin, or type a client name in the Invoice tab and save your invoice.</p>
           </div>
         `;
         return;
@@ -3290,18 +3919,24 @@
               `;
             }).join('');
 
+        const isActiveClient = state.clients.some(c => c.id === group.id);
+        const isInClientBin = !isActiveClient && binnedNames.has(group.name.trim().toLowerCase());
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(group.name)}</h3>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-bold text-slate-900">${escapeHtml(group.name)}</h3>
+                  ${isInClientBin ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Preset in Client Bin</span>` : ''}
+                </div>
                 <p class="text-xs text-slate-500">${escapeHtml(group.address || 'No address saved')}</p>
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
                   ${escapeHtml(group.currency)} · ${escapeHtml(group.gstMode)}
                 </span>
-                ${state.clients.some(c => c.id === group.id) ? `
+                ${isActiveClient ? `
                   <button type="button" onclick="openClientModalById('${escapeHtml(group.id)}')"
                     class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
                     Edit Presets
@@ -3319,18 +3954,107 @@
       }).join('');
     }
 
+    function renderBinSectionHtml() {
+      const state = ensureWorkspaceState();
+      const binned = Array.isArray(state.deletedInvoices) ? state.deletedInvoices : [];
+
+      if (binned.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Invoice Bin (30-Day Auto-Delete)</h3>
+              <button type="button" onclick="toggleMonthsBinView()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Close Bin</button>
+            </div>
+            <p class="text-xs text-slate-500">Your Invoice Bin is empty. Deleted invoices stay here for ${BIN_RETENTION_DAYS} days before being permanently erased.</p>
+          </div>
+        `;
+      }
+
+      const rowsHtml = binned.map(inv => {
+        const totals = computeInvoiceTotals(inv);
+        const mInfo = getBillingMonthInfo(inv);
+        const deletedMs = Date.parse(inv.deletedAt || '') || Date.now();
+        const remainingMs = Math.max(0, BIN_RETENTION_MS - (Date.now() - deletedMs));
+        const daysLeft = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        const deletedDateStr = new Date(deletedMs).toLocaleDateString();
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 px-3 rounded-xl bg-rose-50/40 border border-rose-200/80 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900">${escapeHtml(inv.invoiceNumber)}</span>
+                <span class="font-semibold text-slate-700">— ${escapeHtml(inv.clientName)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  Auto-deletes in ${daysLeft} day${daysLeft === 1 ? '' : 's'}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-500">
+                Billing: ${escapeHtml(mInfo.label)} · Deleted on ${escapeHtml(deletedDateStr)}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900">${formatMoney(totals.grandTotal, inv.currency)}</span>
+              <button type="button" onclick="restoreInvoiceFromBin('${escapeHtml(inv.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
+                Restore
+              </button>
+              <button type="button" onclick="permanentlyDeleteFromBin('${escapeHtml(inv.id)}')"
+                class="px-2.5 py-1 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 font-semibold transition">
+                Delete Permanently
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-rose-900">Invoice Bin (${binned.length}) — 30-Day Retention</h3>
+              <p class="text-[11px] text-slate-600">Deleted invoices are automatically and permanently erased after ${BIN_RETENTION_DAYS} days.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="emptyInvoiceBin()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+                Empty Invoice Bin
+              </button>
+              <button type="button" onclick="toggleMonthsBinView()"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">
+                Close
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2">${rowsHtml}</div>
+        </div>
+      `;
+    }
+
     function renderMonthsLedger() {
       const state = ensureWorkspaceState();
+      purgeExpiredBinInvoices(false);
+      updateBinCountersUI();
+
       const clipContainer = document.getElementById('months-month-clipboard');
+      const binContainer = document.getElementById('months-bin-container');
       const container = document.getElementById('months-ledger-container');
       if (!container) return;
 
       if (clipContainer) clipContainer.innerHTML = renderClipboardBannerHtml();
 
+      if (binContainer) {
+        if (monthsBinViewOpen) {
+          binContainer.innerHTML = renderBinSectionHtml();
+          binContainer.classList.remove('hidden');
+        } else {
+          binContainer.classList.add('hidden');
+        }
+      }
+
       if (state.savedInvoices.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
-            No saved invoices yet. Click "Save as New" in the top bar to record your first invoice.
+            No active saved invoices yet. Click "Save as New" in the top bar to record your first invoice.
           </div>
         `;
         return;
@@ -3966,7 +4690,8 @@
 
     function exportWorkspaceJSON() {
       const state = ensureWorkspaceState();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const payload = buildFullBackupPayload(state);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3986,14 +4711,26 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-          applyRemoteWorkspaceSnapshot(parsed);
-          persistWorkspaceState();
-          showToast('Restored workspace from JSON backup');
+          const invCount = Array.isArray(parsed.savedInvoices) ? parsed.savedInvoices.length : 0;
+          const cliCount = Array.isArray(parsed.clients) ? parsed.clients.length : 0;
+
+          requestConfirmation({
+            title: 'Restore Workspace from JSON Backup?',
+            message: `This will replace your current workspace with the backup file "${file.name}" (${invCount} invoice(s), ${cliCount} client(s), bins, letterhead & settings).`,
+            confirmLabel: 'Restore Backup',
+            variant: 'warning',
+            onConfirm: () => {
+              applyRemoteWorkspaceSnapshot(parsed);
+              persistWorkspaceState({ immediateDriveSync: true });
+              showToast('Restored workspace from JSON backup');
+            }
+          });
         } catch (err) {
           showToast('Invalid backup JSON file', 'error');
         }
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
     function exportLedgerCSV() {
@@ -4192,7 +4929,10 @@
       if (summaryEl && window.workspaceState) {
         const st = window.workspaceState;
         const invCount = Array.isArray(st.savedInvoices) ? st.savedInvoices.length : 0;
+        const invBinCount = Array.isArray(st.deletedInvoices) ? st.deletedInvoices.length : 0;
         const cliCount = Array.isArray(st.clients) ? st.clients.length : 0;
+        const cliBinCount = Array.isArray(st.deletedClients) ? st.deletedClients.length : 0;
+        const totalBinCount = invBinCount + cliBinCount;
         const fieldCount = Array.isArray(st.companyFields) ? st.companyFields.length : 0;
         const hasHeader = Boolean(st.letterhead && st.letterhead.headerImg);
         const hasFooter = Boolean(st.letterhead && st.letterhead.footerImg);
@@ -4200,7 +4940,7 @@
           ? 'Header + Footer'
           : (hasHeader ? 'Header Banner' : (hasFooter ? 'Footer Banner' : 'No Banners'));
         summaryEl.innerHTML = `
-          <span>Full Backup Scope: <strong>${invCount} Saved Invoice${invCount === 1 ? '' : 's'}</strong> · <strong>${cliCount} Client${cliCount === 1 ? '' : 's'}</strong> · <strong>Active Draft</strong> · <strong>${fieldCount} Bank/Meta Fields</strong> · <strong>${bannerText}</strong></span>
+          <span>Full Backup Scope: <strong>${invCount} Invoice${invCount === 1 ? '' : 's'}</strong> · <strong>${cliCount} Client${cliCount === 1 ? '' : 's'}</strong> · <strong>${totalBinCount} in Bins (${invBinCount} Inv, ${cliBinCount} Cli)</strong> · <strong>${fieldCount} Meta Fields</strong> · <strong>${bannerText}</strong></span>
         `;
       }
 
@@ -4294,18 +5034,26 @@
     }
 
     function disconnectGoogleDrive() {
-      try {
-        if (driveAccessToken && window.google && window.google.accounts && window.google.accounts.oauth2) {
-          window.google.accounts.oauth2.revoke(driveAccessToken, () => {});
+      requestConfirmation({
+        title: 'Disconnect Google Drive?',
+        message: 'Are you sure you want to disconnect Google Drive auto-sync on this browser? Your local data and existing Drive backup file will not be deleted.',
+        confirmLabel: 'Disconnect',
+        variant: 'warning',
+        onConfirm: () => {
+          try {
+            if (driveAccessToken && window.google && window.google.accounts && window.google.accounts.oauth2) {
+              window.google.accounts.oauth2.revoke(driveAccessToken, () => {});
+            }
+          } catch (e) {
+            // Ignore revoke errors
+          }
+          clearDriveSessionToken();
+          driveCloudFileId = null;
+          saveDriveConfig({ wasConnected: false });
+          syncDriveUI();
+          showToast('Disconnected from Google Drive', 'info');
         }
-      } catch (e) {
-        // Ignore revoke errors
-      }
-      clearDriveSessionToken();
-      driveCloudFileId = null;
-      saveDriveConfig({ wasConnected: false });
-      syncDriveUI();
-      showToast('Disconnected from Google Drive', 'info');
+      });
     }
 
     function initGoogleTokenClient() {
@@ -4424,9 +5172,11 @@
     }
 
     function buildFullBackupPayload(stateObj) {
+      purgeExpiredBinInvoices(true);
+      purgeExpiredBinClients(true);
       syncLegacyCompanyObjectFromFields(stateObj);
       return {
-        backupVersion: 2,
+        backupVersion: 4,
         exportedAt: new Date().toISOString(),
         updatedAt: stateObj.updatedAt || new Date().toISOString(),
         activeTab: stateObj.activeTab || 'invoice',
@@ -4439,7 +5189,9 @@
           footerImg: (stateObj.letterhead && stateObj.letterhead.footerImg) || ''
         },
         clients: Array.isArray(stateObj.clients) ? stateObj.clients : [],
+        deletedClients: Array.isArray(stateObj.deletedClients) ? stateObj.deletedClients : [],
         savedInvoices: Array.isArray(stateObj.savedInvoices) ? stateObj.savedInvoices : [],
+        deletedInvoices: Array.isArray(stateObj.deletedInvoices) ? stateObj.deletedInvoices : [],
         currentInvoice: stateObj.currentInvoice || buildBlankInvoiceDraft(),
         monthlyClipboard: stateObj.monthlyClipboard || null
       };
@@ -4448,11 +5200,31 @@
     function mergeWorkspaceSnapshots(localState, remoteState) {
       if (!remoteState || typeof remoteState !== 'object') return localState;
 
+      const now = Date.now();
       const localTime = Date.parse(localState.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
       const remoteTime = Date.parse(remoteState.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
       const remoteIsNewer = remoteTime >= localTime;
 
-      // Merge all saved invoices by ID (never drop invoices created on either device)
+      const isValidBinItem = (item) => {
+        if (!item || !item.id || !item.deletedAt) return false;
+        const delMs = Date.parse(item.deletedAt);
+        return !isNaN(delMs) && (now - delMs) < BIN_RETENTION_MS;
+      };
+
+      // Merge binned invoices (filtering out any > 30 days old)
+      const invBinMap = new Map();
+      (Array.isArray(remoteState.deletedInvoices) ? remoteState.deletedInvoices : []).forEach(inv => {
+        if (isValidBinItem(inv)) invBinMap.set(inv.id, inv);
+      });
+      (Array.isArray(localState.deletedInvoices) ? localState.deletedInvoices : []).forEach(inv => {
+        if (!isValidBinItem(inv)) return;
+        const existing = invBinMap.get(inv.id);
+        if (!existing || Date.parse(inv.deletedAt) > Date.parse(existing.deletedAt)) {
+          invBinMap.set(inv.id, inv);
+        }
+      });
+
+      // Merge all saved invoices by ID
       const invoiceMap = new Map();
       (Array.isArray(remoteState.savedInvoices) ? remoteState.savedInvoices : []).forEach(inv => {
         if (inv && inv.id) invoiceMap.set(inv.id, inv);
@@ -4471,7 +5243,34 @@
         }
       });
 
-      // Merge all clients by ID / normalized name (never drop clients from either device)
+      // Reconcile active invoices vs binned invoices
+      invBinMap.forEach((binnedInv, id) => {
+        const activeInv = invoiceMap.get(id);
+        if (activeInv) {
+          const activeTime = Date.parse(activeInv.savedAt || activeInv.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
+          const delTime = Date.parse(binnedInv.deletedAt) || 0;
+          if (delTime >= activeTime) {
+            invoiceMap.delete(id);
+          } else {
+            invBinMap.delete(id);
+          }
+        }
+      });
+
+      // Merge binned clients (filtering out any > 30 days old)
+      const clientBinMap = new Map();
+      (Array.isArray(remoteState.deletedClients) ? remoteState.deletedClients : []).forEach(cli => {
+        if (isValidBinItem(cli)) clientBinMap.set(cli.id, cli);
+      });
+      (Array.isArray(localState.deletedClients) ? localState.deletedClients : []).forEach(cli => {
+        if (!isValidBinItem(cli)) return;
+        const existing = clientBinMap.get(cli.id);
+        if (!existing || Date.parse(cli.deletedAt) > Date.parse(existing.deletedAt)) {
+          clientBinMap.set(cli.id, cli);
+        }
+      });
+
+      // Merge all clients by ID / normalized name
       const clientMap = new Map();
       const getClientKey = (c) => (c.id || (c.name || '').trim().toLowerCase());
       (Array.isArray(remoteState.clients) ? remoteState.clients : []).forEach(cli => {
@@ -4489,6 +5288,21 @@
           const locCliTime = Date.parse(cli.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
           if (locCliTime > exTime) {
             clientMap.set(key, cli);
+          }
+        }
+      });
+
+      // Reconcile active clients vs binned clients
+      clientBinMap.forEach((binnedCli, id) => {
+        const key = getClientKey(binnedCli);
+        const activeCli = clientMap.get(key);
+        if (activeCli) {
+          const activeTime = Date.parse(activeCli.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
+          const delTime = Date.parse(binnedCli.deletedAt) || 0;
+          if (delTime >= activeTime) {
+            clientMap.delete(key);
+          } else {
+            clientBinMap.delete(id);
           }
         }
       });
@@ -4529,7 +5343,9 @@
           footerImg: primaryFooter || secondaryFooter || ''
         },
         clients: Array.from(clientMap.values()),
+        deletedClients: Array.from(clientBinMap.values()),
         savedInvoices: Array.from(invoiceMap.values()),
+        deletedInvoices: Array.from(invBinMap.values()),
         currentInvoice: chosenCurrent,
         monthlyClipboard: primary.monthlyClipboard || secondary.monthlyClipboard || null
       };
@@ -4610,11 +5426,15 @@
           footerImg: (remoteData.letterhead && remoteData.letterhead.footerImg) || ''
         },
         clients: Array.isArray(remoteData.clients) ? remoteData.clients : [],
+        deletedClients: Array.isArray(remoteData.deletedClients) ? remoteData.deletedClients : [],
         savedInvoices: Array.isArray(remoteData.savedInvoices) ? remoteData.savedInvoices : [],
+        deletedInvoices: Array.isArray(remoteData.deletedInvoices) ? remoteData.deletedInvoices : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: remoteData.monthlyClipboard || null
       };
 
+      purgeExpiredBinInvoices(true);
+      purgeExpiredBinClients(true);
       syncLegacyCompanyObjectFromFields(window.workspaceState);
       syncAutoTaxableOption(window.workspaceState.currentInvoice);
       persistWorkspaceState({ skipDriveSync: true });
@@ -4625,7 +5445,7 @@
       if (window.workspaceState.activeTab === 'months') renderMonthsLedger();
     }
 
-    async function syncWorkspaceWithGoogleDrive({ mode = 'smart', interactive = false } = {}) {
+    async function syncWorkspaceWithGoogleDrive({ mode = 'smart', interactive = false, confirmedPull = false } = {}) {
       const cfg = loadDriveConfig();
       if (!cfg.clientId) {
         if (interactive) {
@@ -4635,9 +5455,22 @@
         return;
       }
 
+      if (mode === 'pull' && interactive && !confirmedPull) {
+        requestConfirmation({
+          title: 'Restore Full Backup from Google Drive?',
+          message: 'This will overwrite your current local invoices, clients, bins, letterhead banners, and settings with the snapshot saved on Google Drive.',
+          confirmLabel: 'Restore from Drive',
+          variant: 'warning',
+          onConfirm: () => {
+            syncWorkspaceWithGoogleDrive({ mode: 'pull', interactive: true, confirmedPull: true });
+          }
+        });
+        return;
+      }
+
       if (!hasValidDriveToken()) {
         if (interactive) {
-          pendingDriveAfterAuth = { mode, interactive: true };
+          pendingDriveAfterAuth = { mode, interactive: true, confirmedPull };
           connectGoogleDrive(true);
         } else {
           setDriveStatusBadge('needs_auth', 'Resume Drive Sync');
@@ -4774,6 +5607,7 @@
     function initWorkspaceApp() {
       try {
         const state = ensureWorkspaceState();
+        updateBinCountersUI();
         applyPreviewVisibilityUI();
         syncInvoiceFormFromState();
         syncLetterheadAndAlignmentUI();
