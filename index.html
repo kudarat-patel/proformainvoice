@@ -418,6 +418,21 @@
                 </select>
               </div>
             </div>
+
+            <!-- Per-Client Bill From & Bank Field Show/Hide Bar -->
+            <div id="invoice-company-fields-visibility-box" class="pt-2.5 border-t border-slate-100 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-600">
+                  Show / Hide Bill From &amp; Bank Fields <span class="font-normal text-slate-400">— saved per client</span>
+                </span>
+                <div class="flex items-center gap-2 text-[11px]">
+                  <button type="button" onclick="setAllCompanyFieldsVisibility(true)" class="font-semibold text-indigo-600 hover:underline">Show All</button>
+                  <span class="text-slate-300">|</span>
+                  <button type="button" onclick="setAllCompanyFieldsVisibility(false)" class="font-semibold text-slate-500 hover:underline">Hide All</button>
+                </div>
+              </div>
+              <div id="invoice-company-fields-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
 
           <!-- Line Items Card -->
@@ -784,9 +799,14 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-bold text-slate-800">Bill From &amp; Bank Details (Right Metadata Column)</h2>
-                <p class="text-[11px] text-slate-500">Add, rename, reorder, or remove fields shown in the right metadata column</p>
+                <p class="text-[11px] text-slate-500">Add, rename, show/hide, reorder, or remove fields — hidden fields keep their saved data</p>
               </div>
               <div class="flex items-center gap-1.5">
+                <button type="button" id="btn-show-all-company-fields" onclick="setAllCompanyFieldsVisibility(true)"
+                  title="Unhide all hidden Bill From & Bank fields"
+                  class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+                  Show All
+                </button>
                 <button type="button" onclick="resetDefaultCompanyFields()"
                   title="Restore standard Bill From & Bank fields"
                   class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
@@ -1082,6 +1102,18 @@
           <label class="block font-semibold text-slate-700 mb-1">Default Rate</label>
           <input type="number" step="any" id="modal-client-rate" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
         </div>
+        <div class="sm:col-span-2 pt-2 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block font-semibold text-slate-700">Visible Bill From &amp; Bank Fields for This Client</label>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button type="button" onclick="toggleAllModalClientFieldCheckboxes(true)" class="font-semibold text-indigo-600 hover:underline">Show All</button>
+              <span class="text-slate-300">|</span>
+              <button type="button" onclick="toggleAllModalClientFieldCheckboxes(false)" class="font-semibold text-slate-500 hover:underline">Hide All</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">Checked fields appear on invoices for this client; unchecked fields stay saved in your workspace but remain hidden.</p>
+          <div id="modal-client-visible-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200"></div>
+        </div>
       </div>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1091,29 +1123,30 @@
         </button>
         <button type="button" onclick="saveClientPresetModal()"
           class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
-          Save Client &amp; Presets
+          Save Client Presets
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Select Existing Invoice to Overwrite Modal -->
-  <div id="existing-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
+  <!-- Save to Existing Invoice Picker Modal -->
+  <div id="existing-invoice-modal" onclick="if (event.target === this) closeExistingInvoicePickerModal();"
+    class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-bold text-slate-900">Save to Existing Invoice</h3>
-          <p class="text-xs text-slate-500">Choose which saved invoice you want to update with your current changes</p>
+          <h3 class="text-base font-bold text-slate-900">Overwrite an Existing Invoice</h3>
+          <p class="text-xs text-slate-500">Choose which saved invoice should be updated with your current changes</p>
         </div>
         <button type="button" onclick="closeExistingInvoicePickerModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
       </div>
 
-      <div id="existing-invoice-picker-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+      <div id="existing-invoice-picker-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+      <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-100">
         <button type="button" onclick="closeExistingInvoicePickerModal(); openSaveAsNewModal();"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
-          Save as New Invoice Instead
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">
+          Save as New Instead
         </button>
         <button type="button" onclick="closeExistingInvoicePickerModal()"
           class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">
@@ -1123,59 +1156,63 @@
     </div>
   </div>
 
-  <!-- Save as New Invoice (Rename & Select Invoice Month) Modal -->
-  <div id="save-new-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- Save as New Invoice Modal -->
+  <div id="save-new-invoice-modal" onclick="if (event.target === this) closeSaveAsNewModal();"
+    class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="text-base font-bold text-slate-900">Save as New Invoice</h3>
-          <p class="text-xs text-slate-500">Rename invoice number and set invoice month for accurate month-wise sorting</p>
+          <p class="text-xs text-slate-500">Confirm unique invoice number, billing month, and invoice date</p>
         </div>
         <button type="button" onclick="closeSaveAsNewModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
       </div>
 
       <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="col-span-2">
-            <label for="save-new-invoice-month" class="block font-semibold text-slate-700 mb-1">Invoice Month (Billing)</label>
+        <div>
+          <label for="save-new-invoice-number" class="block font-semibold text-slate-700 mb-1">Unique Invoice Number *</label>
+          <input type="text" id="save-new-invoice-number" oninput="validateSaveNewInvoiceNumberUI()"
+            placeholder="#INV_001"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p id="save-new-number-validation-msg" class="text-[11px] font-semibold text-emerald-600 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="save-new-invoice-month" class="block font-semibold text-slate-700 mb-1">Billing Month</label>
             <select id="save-new-invoice-month" onchange="handleSaveNewMonthYearChange()"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="0">January (Jan)</option>
-              <option value="1">February (Feb)</option>
-              <option value="2">March (Mar)</option>
-              <option value="3">April (Apr)</option>
-              <option value="4">May (May)</option>
-              <option value="5">June (Jun)</option>
-              <option value="6">July (Jul)</option>
-              <option value="7">August (Aug)</option>
-              <option value="8">September (Sep)</option>
-              <option value="9">October (Oct)</option>
-              <option value="10">November (Nov)</option>
-              <option value="11">December (Dec)</option>
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-semibold text-slate-800">
+              <option value="0">January</option>
+              <option value="1">February</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
             </select>
           </div>
           <div>
-            <label for="save-new-invoice-year" class="block font-semibold text-slate-700 mb-1">Year</label>
+            <label for="save-new-invoice-year" class="block font-semibold text-slate-700 mb-1">Billing Year</label>
             <input type="number" id="save-new-invoice-year" min="2000" max="2100" oninput="handleSaveNewMonthYearChange()"
-              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800" />
           </div>
         </div>
 
-        <div>
-          <label for="save-new-invoice-number" class="block font-semibold text-slate-700 mb-1">New Invoice Number *</label>
-          <input type="text" id="save-new-invoice-number" oninput="validateSaveNewInvoiceNumberUI()" placeholder="#DEC_001"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <p id="save-new-number-validation-msg" class="text-[11px] font-semibold mt-1"></p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Changing Invoice Month automatically updates any month code in the number.</p>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+        <div class="grid grid-cols-2 gap-3 items-center">
           <div>
-            <div class="text-[11px] font-semibold text-slate-500">Generated Date (1st of Next Month)</div>
-            <div id="save-new-display-date" class="text-xs font-bold text-slate-900 mt-0.5"></div>
+            <label for="save-new-invoice-date" class="block font-semibold text-slate-700 mb-1">Invoice Date</label>
+            <input type="date" id="save-new-invoice-date" onchange="handleSaveNewDateChange(this.value)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800" />
           </div>
-          <input type="date" id="save-new-invoice-date" onchange="handleSaveNewDateChange(this.value)"
-            class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800" />
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[10px] font-semibold uppercase text-slate-400">Formatted Sheet Date</span>
+            <span id="save-new-display-date" class="text-sm font-bold text-slate-900"></span>
+          </div>
         </div>
       </div>
 
@@ -1334,12 +1371,12 @@
     };
 
     const DEFAULT_COMPANY_FIELDS = [
-      { id: 'billFrom', label: 'Bill From', value: '', boldValue: true },
-      { id: 'accNo', label: 'Acc No', value: '', boldValue: false },
-      { id: 'accType', label: 'Acc Type', value: '', boldValue: false },
-      { id: 'bank', label: 'Bank', value: '', boldValue: false },
-      { id: 'ifsc', label: 'IFSC', value: '', boldValue: false },
-      { id: 'swiftCode', label: 'Swift Code', value: '', boldValue: false }
+      { id: 'billFrom', label: 'Bill From', value: '', boldValue: true, hidden: false },
+      { id: 'accNo', label: 'Acc No', value: '', boldValue: false, hidden: false },
+      { id: 'accType', label: 'Acc Type', value: '', boldValue: false, hidden: false },
+      { id: 'bank', label: 'Bank', value: '', boldValue: false, hidden: false },
+      { id: 'ifsc', label: 'IFSC', value: '', boldValue: false, hidden: false },
+      { id: 'swiftCode', label: 'Swift Code', value: '', boldValue: false, hidden: false }
     ];
 
     function normalizeCompanyFields(rawFields, legacyCompany = {}, legacyLabels = {}) {
@@ -1348,7 +1385,8 @@
           id: (f && f.id) || `field_${Date.now()}_${idx}`,
           label: f && f.label !== undefined ? String(f.label) : `Field ${idx + 1}`,
           value: f && f.value !== undefined ? String(f.value) : '',
-          boldValue: Boolean(f && f.boldValue)
+          boldValue: Boolean(f && f.boldValue),
+          hidden: Boolean(f && f.hidden)
         }));
       }
 
@@ -1368,7 +1406,8 @@
           id: def.id,
           label: cleanLbl || def.label,
           value: legacyCompany && legacyCompany[def.id] !== undefined ? String(legacyCompany[def.id]) : '',
-          boldValue: def.boldValue
+          boldValue: def.boldValue,
+          hidden: false
         };
       });
     }
@@ -1751,8 +1790,6 @@
       const excludeId = existingDirect ? existingDirect.id : null;
       const dup = findDuplicateInvoice(rawNum, excludeId);
 
-      // If unsaved draft matches same client + same invoice number, Save to Existing can overwrite it;
-      // otherwise flag duplicate immediately so user knows it already exists.
       if (dup) {
         const sameClient = (dup.clientName || '').trim().toLowerCase() === (inv.clientName || '').trim().toLowerCase();
         inp.className = errorClasses;
@@ -2114,15 +2151,17 @@
       }
 
       renderCompanyFieldsEditor();
+      renderInvoiceCompanyVisibilityBar();
 
       const headerThumb = document.getElementById('header-thumb-preview');
       const headerStatus = document.getElementById('header-upload-status');
       if (headerThumb && headerStatus) {
-        if (state.letterhead.headerImg) {
+        if (state.letterhead && state.letterhead.headerImg) {
           headerThumb.src = state.letterhead.headerImg;
           headerThumb.classList.remove('hidden');
-          headerStatus.textContent = 'Header banner active & synced';
+          headerStatus.textContent = 'Header banner active (included in Drive & Word exports)';
         } else {
+          headerThumb.removeAttribute('src');
           headerThumb.classList.add('hidden');
           headerStatus.textContent = 'No header image uploaded';
         }
@@ -2131,98 +2170,185 @@
       const footerThumb = document.getElementById('footer-thumb-preview');
       const footerStatus = document.getElementById('footer-upload-status');
       if (footerThumb && footerStatus) {
-        if (state.letterhead.footerImg) {
+        if (state.letterhead && state.letterhead.footerImg) {
           footerThumb.src = state.letterhead.footerImg;
           footerThumb.classList.remove('hidden');
-          footerStatus.textContent = 'Footer banner active & synced';
+          footerStatus.textContent = 'Footer banner active (included in Drive & Word exports)';
         } else {
+          footerThumb.removeAttribute('src');
           footerThumb.classList.add('hidden');
           footerStatus.textContent = 'No footer image uploaded';
         }
       }
     }
 
-    function optimizeLetterheadDataUrl(dataUrl) {
-      return new Promise(resolve => {
-        if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
-          return resolve(dataUrl || '');
-        }
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 1800;
-          const origW = img.naturalWidth || 0;
-          const origH = img.naturalHeight || 0;
-          if (!origW || !origH || (origW <= maxW && dataUrl.length < 450000)) {
-            return resolve(dataUrl);
-          }
-          const scale = Math.min(1, maxW / origW);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(origW * scale);
-          canvas.height = Math.round(origH * scale);
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return resolve(dataUrl);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const isPng = dataUrl.startsWith('data:image/png');
-          const optimized = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.92);
-          resolve(optimized.length < dataUrl.length ? optimized : dataUrl);
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
     function handleLetterheadUpload(event, targetKey) {
-      const file = event.target.files && event.target.files[0];
+      const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
-      const state = ensureWorkspaceState();
-      const applyUpload = () => {
-        const reader = new FileReader();
-        reader.onload = async function (e) {
-          const optimizedDataUrl = await optimizeLetterheadDataUrl(e.target.result);
-          const st = ensureWorkspaceState();
-          st.letterhead[targetKey] = optimizedDataUrl;
-          persistWorkspaceState({ immediateDriveSync: true });
-          syncLetterheadAndAlignmentUI();
-          renderA4Sheet();
-          showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} letterhead saved & synced`);
-        };
-        reader.readAsDataURL(file);
-      };
-
-      if (state.letterhead[targetKey]) {
-        requestConfirmation({
-          title: `Replace Existing ${targetKey === 'headerImg' ? 'Header' : 'Footer'} Banner?`,
-          message: `You already have a ${targetKey === 'headerImg' ? 'header' : 'footer'} banner uploaded. Replacing it will overwrite the current banner across your workspace and Google Drive.`,
-          confirmLabel: 'Replace Banner',
-          variant: 'warning',
-          onConfirm: applyUpload
-        });
-      } else {
-        applyUpload();
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG, JPG, WebP)', 'error');
+        event.target.value = '';
+        return;
       }
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Image is larger than 4MB — consider compressing for faster Drive sync', 'info');
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const state = ensureWorkspaceState();
+        if (!state.letterhead) state.letterhead = { headerImg: '', footerImg: '' };
+        state.letterhead[targetKey] = e.target.result || '';
+        persistWorkspaceState({ immediateDriveSync: true });
+        syncLetterheadAndAlignmentUI();
+        renderA4Sheet();
+        showToast(targetKey === 'headerImg' ? 'Updated Header letterhead banner' : 'Updated Footer letterhead banner');
+      };
+      reader.onerror = function () {
+        showToast('Could not read the selected image file', 'error');
+      };
+      reader.readAsDataURL(file);
       event.target.value = '';
     }
 
     function clearLetterheadImage(targetKey) {
       const state = ensureWorkspaceState();
-      if (!state.letterhead[targetKey]) {
-        showToast(`No ${targetKey === 'headerImg' ? 'header' : 'footer'} banner to remove`, 'info');
+      if (!state.letterhead || !state.letterhead[targetKey]) {
+        showToast('No banner image is currently set', 'info');
         return;
       }
+      const label = targetKey === 'headerImg' ? 'Header Banner' : 'Footer Banner';
       requestConfirmation({
-        title: `Remove ${targetKey === 'headerImg' ? 'Header' : 'Footer'} Banner?`,
-        message: `Are you sure you want to remove the ${targetKey === 'headerImg' ? 'Header' : 'Footer'} letterhead image? This change will also sync to Google Drive.`,
+        title: `Remove ${label}?`,
+        message: `Are you sure you want to remove the uploaded ${label} from your letterhead and Google Drive backup?`,
         confirmLabel: 'Remove Banner',
         variant: 'danger',
         onConfirm: () => {
           const st = ensureWorkspaceState();
+          if (!st.letterhead) st.letterhead = { headerImg: '', footerImg: '' };
           st.letterhead[targetKey] = '';
           persistWorkspaceState({ immediateDriveSync: true });
           syncLetterheadAndAlignmentUI();
           renderA4Sheet();
-          showToast(`${targetKey === 'headerImg' ? 'Header' : 'Footer'} banner removed`, 'info');
+          showToast(`Removed ${label}`, 'info');
         }
       });
+    }
+
+    function getHiddenCompanyFieldIds(stateObj = null) {
+      const st = stateObj || ensureWorkspaceState();
+      return (st.companyFields || []).filter(f => Boolean(f.hidden)).map(f => f.id);
+    }
+
+    function applyHiddenCompanyFieldIds(hiddenIds, options = {}) {
+      const st = ensureWorkspaceState();
+      const hiddenSet = new Set(Array.isArray(hiddenIds) ? hiddenIds : []);
+      (st.companyFields || []).forEach(f => {
+        f.hidden = hiddenSet.has(f.id);
+      });
+      const currentHidden = getHiddenCompanyFieldIds(st);
+      if (st.currentInvoice) {
+        st.currentInvoice.hiddenCompanyFieldIds = [...currentHidden];
+      }
+      if (!options.skipClientSync && st.currentInvoice) {
+        syncHiddenFieldsToActiveClient(st, currentHidden);
+      }
+    }
+
+    function syncHiddenFieldsToActiveClient(stateObj, hiddenIds) {
+      const inv = stateObj.currentInvoice;
+      if (!inv) return;
+      const normName = (inv.clientName || '').trim().toLowerCase();
+      const client = (stateObj.clients || []).find(c => c.id === inv.clientId) ||
+        (normName ? (stateObj.clients || []).find(c => (c.name || '').trim().toLowerCase() === normName) : null);
+      if (client) {
+        client.hiddenCompanyFieldIds = [...hiddenIds];
+        client.updatedAt = new Date().toISOString();
+      }
+    }
+
+    function toggleCompanyFieldVisibility(fieldId) {
+      const state = ensureWorkspaceState();
+      if (!Array.isArray(state.companyFields)) return;
+      const field = state.companyFields.find(f => f.id === fieldId);
+      if (!field) return;
+
+      field.hidden = !field.hidden;
+      const hiddenIds = getHiddenCompanyFieldIds(state);
+      if (state.currentInvoice) {
+        state.currentInvoice.hiddenCompanyFieldIds = [...hiddenIds];
+      }
+      syncHiddenFieldsToActiveClient(state, hiddenIds);
+
+      persistWorkspaceState();
+      renderCompanyFieldsEditor();
+      renderInvoiceCompanyVisibilityBar();
+      renderA4Sheet();
+      showToast(
+        field.hidden
+          ? `Hidden "${field.label}" from invoice (saved value kept)`
+          : `Showing "${field.label}" on invoice`,
+        'info'
+      );
+    }
+
+    function setAllCompanyFieldsVisibility(showAll) {
+      const state = ensureWorkspaceState();
+      if (!Array.isArray(state.companyFields)) return;
+      state.companyFields.forEach(f => {
+        f.hidden = !showAll;
+      });
+      const hiddenIds = getHiddenCompanyFieldIds(state);
+      if (state.currentInvoice) {
+        state.currentInvoice.hiddenCompanyFieldIds = [...hiddenIds];
+      }
+      syncHiddenFieldsToActiveClient(state, hiddenIds);
+
+      persistWorkspaceState();
+      renderCompanyFieldsEditor();
+      renderInvoiceCompanyVisibilityBar();
+      renderA4Sheet();
+      showToast(
+        showAll
+          ? 'All Bill From & Bank fields are now visible'
+          : 'All Bill From & Bank fields hidden (saved values kept)',
+        'info'
+      );
+    }
+
+    function renderInvoiceCompanyVisibilityBar() {
+      const state = ensureWorkspaceState();
+      const pillsContainer = document.getElementById('invoice-company-fields-pills');
+      if (!pillsContainer) return;
+
+      const fields = Array.isArray(state.companyFields) ? state.companyFields : [];
+      if (fields.length === 0) {
+        pillsContainer.innerHTML = `<span class="text-[11px] text-slate-400 italic">No fields configured in Section 4.</span>`;
+        return;
+      }
+
+      pillsContainer.innerHTML = fields.map(field => {
+        const safeId = escapeHtml(field.id);
+        const isHidden = Boolean(field.hidden);
+        const hasVal = Boolean(field.value && String(field.value).trim());
+        const pillClasses = isHidden
+          ? 'border-slate-200 bg-slate-100/80 text-slate-400 hover:border-slate-300 hover:text-slate-600'
+          : 'border-indigo-200 bg-indigo-50/80 text-indigo-800 hover:bg-indigo-100';
+        const eyeSvg = isHidden
+          ? `<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>`
+          : `<svg class="w-3 h-3 shrink-0 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
+
+        return `
+          <button type="button"
+            data-field-id="${safeId}"
+            onclick="toggleCompanyFieldVisibility(this.dataset.fieldId)"
+            title="${isHidden ? 'Click to show' : 'Click to hide'} ${escapeHtml(field.label)}${hasVal ? ': ' + escapeHtml(field.value) : ''}"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${pillClasses}">
+            ${eyeSvg}
+            <span class="${isHidden ? 'line-through' : ''}">${escapeHtml(field.label || 'Field')}</span>
+          </button>
+        `;
+      }).join('');
     }
 
     function renderCompanyFieldsEditor() {
@@ -2231,6 +2357,13 @@
       if (!container) return;
 
       const fields = Array.isArray(state.companyFields) ? state.companyFields : [];
+      const showAllBtn = document.getElementById('btn-show-all-company-fields');
+      if (showAllBtn) {
+        const anyHidden = fields.some(f => Boolean(f.hidden));
+        if (anyHidden) showAllBtn.classList.remove('hidden');
+        else showAllBtn.classList.add('hidden');
+      }
+
       if (fields.length === 0) {
         container.innerHTML = `
           <div class="sm:col-span-2 p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 text-center space-y-2">
@@ -2246,8 +2379,19 @@
 
       container.innerHTML = fields.map((field, idx) => {
         const safeId = escapeHtml(field.id);
+        const isHidden = Boolean(field.hidden);
+        const cardStyle = isHidden
+          ? 'p-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-100/75 opacity-80 transition space-y-1.5'
+          : 'p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-slate-300 transition space-y-1.5';
+        const eyeBtnStyle = isHidden
+          ? 'px-1.5 py-0.5 rounded text-amber-700 bg-amber-100/90 hover:bg-amber-200/80 transition inline-flex items-center'
+          : 'px-1.5 py-0.5 rounded text-indigo-600 hover:bg-indigo-50 transition inline-flex items-center';
+        const eyeIcon = isHidden
+          ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>`
+          : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
+
         return `
-        <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-slate-300 transition space-y-1.5">
+        <div class="${cardStyle}">
           <div class="flex items-center justify-between gap-1.5">
             <div class="flex items-center gap-1 flex-1 min-w-0">
               <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2260,9 +2404,17 @@
                 placeholder="Field label (e.g. GSTIN)"
                 title="Click to rename this field label"
                 oninput="renameCompanyField(this.dataset.fieldId, this.value)"
-                class="w-full min-w-0 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded px-1 py-0.5 text-xs font-bold text-slate-700 focus:outline-none" />
+                class="w-full min-w-0 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded px-1 py-0.5 text-xs font-bold ${isHidden ? 'text-slate-500' : 'text-slate-700'} focus:outline-none" />
+              ${isHidden ? `<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800">Hidden</span>` : ''}
             </div>
             <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button"
+                data-field-id="${safeId}"
+                onclick="toggleCompanyFieldVisibility(this.dataset.fieldId)"
+                title="${isHidden ? 'Show field on invoice' : 'Hide field from invoice (keeps saved value)'}"
+                class="${eyeBtnStyle}">
+                ${eyeIcon}
+              </button>
               <button type="button"
                 data-field-id="${safeId}"
                 onclick="toggleCompanyFieldBold(this.dataset.fieldId)"
@@ -2291,7 +2443,7 @@
               <button type="button"
                 data-field-id="${safeId}"
                 onclick="removeCompanyField(this.dataset.fieldId)"
-                title="Remove field"
+                title="Remove field permanently"
                 class="px-1.5 py-0.5 rounded text-xs font-bold text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition">
                 &times;
               </button>
@@ -2303,7 +2455,7 @@
             value="${escapeHtml(field.value)}"
             placeholder="Enter ${escapeHtml(field.label || 'value')}..."
             oninput="updateCompanyFieldValue(this.dataset.fieldId, this.value)"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm ${field.boldValue ? 'font-semibold' : 'font-normal'} text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            class="w-full rounded-xl border border-slate-300 ${isHidden ? 'bg-white/70 text-slate-500' : 'bg-white text-slate-900'} px-3 py-1.5 text-sm ${field.boldValue ? 'font-semibold' : 'font-normal'} focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
       `;
       }).join('');
@@ -2317,11 +2469,13 @@
         id: newId,
         label: 'New Field',
         value: '',
-        boldValue: false
+        boldValue: false,
+        hidden: false
       });
       syncLegacyCompanyObjectFromFields(state);
       persistWorkspaceState();
       renderCompanyFieldsEditor();
+      renderInvoiceCompanyVisibilityBar();
       renderA4Sheet();
       showToast('Added new field — rename its label or enter a value');
 
@@ -2342,15 +2496,21 @@
 
       requestConfirmation({
         title: `Remove "${labelName}" Field?`,
-        message: `Are you sure you want to remove "${labelName}"${target && target.value ? ` (${target.value})` : ''} from the Bill From & Bank Details section?`,
+        message: `Are you sure you want to permanently remove "${labelName}"${target && target.value ? ` (${target.value})` : ''}? Tip: You can use the Eye icon instead to hide it while keeping its saved value.`,
         confirmLabel: 'Remove Field',
         variant: 'danger',
         onConfirm: () => {
           const st = ensureWorkspaceState();
           st.companyFields = st.companyFields.filter(f => f.id !== fieldId);
+          (st.clients || []).forEach(c => {
+            if (Array.isArray(c.hiddenCompanyFieldIds)) {
+              c.hiddenCompanyFieldIds = c.hiddenCompanyFieldIds.filter(id => id !== fieldId);
+            }
+          });
           syncLegacyCompanyObjectFromFields(st);
           persistWorkspaceState();
           renderCompanyFieldsEditor();
+          renderInvoiceCompanyVisibilityBar();
           renderA4Sheet();
           showToast(`Removed "${labelName}"`, 'info');
         }
@@ -2364,6 +2524,7 @@
       if (!field) return;
       field.label = String(newLabel ?? '').replace(/:\s*$/, '');
       persistWorkspaceState();
+      renderInvoiceCompanyVisibilityBar();
       renderA4Sheet();
     }
 
@@ -2375,6 +2536,7 @@
       field.value = newVal;
       syncLegacyCompanyObjectFromFields(state);
       persistWorkspaceState();
+      renderInvoiceCompanyVisibilityBar();
       renderA4Sheet();
     }
 
@@ -2400,6 +2562,7 @@
       state.companyFields[targetIdx] = temp;
       persistWorkspaceState();
       renderCompanyFieldsEditor();
+      renderInvoiceCompanyVisibilityBar();
       renderA4Sheet();
     }
 
@@ -2411,17 +2574,19 @@
         variant: 'warning',
         onConfirm: () => {
           const state = ensureWorkspaceState();
-          const existingValues = {};
+          const existingMap = {};
           (state.companyFields || []).forEach(f => {
-            existingValues[f.id] = f.value;
+            existingMap[f.id] = { value: f.value, hidden: Boolean(f.hidden) };
           });
           state.companyFields = DEFAULT_COMPANY_FIELDS.map(def => ({
             ...def,
-            value: existingValues[def.id] !== undefined ? existingValues[def.id] : ''
+            value: existingMap[def.id] ? existingMap[def.id].value : '',
+            hidden: existingMap[def.id] ? existingMap[def.id].hidden : false
           }));
           syncLegacyCompanyObjectFromFields(state);
           persistWorkspaceState();
           renderCompanyFieldsEditor();
+          renderInvoiceCompanyVisibilityBar();
           renderA4Sheet();
           showToast('Restored default Bill From & Bank fields', 'info');
         }
@@ -2438,6 +2603,7 @@
         field.label = cleaned;
         persistWorkspaceState();
         renderCompanyFieldsEditor();
+        renderInvoiceCompanyVisibilityBar();
         renderA4Sheet();
       }
     }
@@ -2538,8 +2704,13 @@
         }
       }
 
+      if (Array.isArray(client.hiddenCompanyFieldIds)) {
+        applyHiddenCompanyFieldIds(client.hiddenCompanyFieldIds, { skipClientSync: true });
+      }
+
       persistWorkspaceState();
       syncInvoiceFormFromState();
+      renderCompanyFieldsEditor();
       renderA4Sheet();
       const dropdown = document.getElementById('client-dropdown');
       if (dropdown) dropdown.classList.add('hidden');
@@ -2565,6 +2736,7 @@
         defaultLutNote: inv.lutNote || '',
         defaultDescription: (inv.items[0] && inv.items[0].description) || '',
         defaultRate: (inv.items[0] && (inv.items[0].monthlyRate || inv.items[0].fixedAmount)) || 0,
+        hiddenCompanyFieldIds: getHiddenCompanyFieldIds(state),
         updatedAt: new Date().toISOString()
       };
       state.clients.push(newClient);
@@ -2573,6 +2745,43 @@
       const dropdown = document.getElementById('client-dropdown');
       if (dropdown) dropdown.classList.add('hidden');
       showToast(`Created client preset: ${name}`);
+    }
+
+    function renderModalClientVisibleFields(hiddenIds = []) {
+      const state = ensureWorkspaceState();
+      const container = document.getElementById('modal-client-visible-fields');
+      if (!container) return;
+
+      const hiddenSet = new Set(Array.isArray(hiddenIds) ? hiddenIds : []);
+      const fields = Array.isArray(state.companyFields) ? state.companyFields : [];
+      if (fields.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-400 italic sm:col-span-2">No Bill From &amp; Bank fields configured yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = fields.map(f => {
+        const checked = !hiddenSet.has(f.id);
+        const valPreview = f.value && String(f.value).trim() ? ` (${escapeHtml(String(f.value).trim())})` : '';
+        return `
+          <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-white border border-slate-200/80 hover:border-indigo-300 cursor-pointer select-none">
+            <input type="checkbox"
+              data-modal-field-id="${escapeHtml(f.id)}"
+              ${checked ? 'checked' : ''}
+              class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 accent-indigo-600 cursor-pointer shrink-0" />
+            <span class="text-[11px] text-slate-800 truncate">
+              <strong>${escapeHtml(f.label || 'Field')}</strong><span class="text-slate-400">${valPreview}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleAllModalClientFieldCheckboxes(checked) {
+      const container = document.getElementById('modal-client-visible-fields');
+      if (!container) return;
+      container.querySelectorAll('input[type="checkbox"][data-modal-field-id]').forEach(cb => {
+        cb.checked = Boolean(checked);
+      });
     }
 
     function openClientModal(editCurrent = false) {
@@ -2606,6 +2815,11 @@
       document.getElementById('modal-client-lut').value = existing ? existing.defaultLutNote : (editCurrent ? inv.lutNote : '');
       document.getElementById('modal-client-desc').value = existing ? existing.defaultDescription : '';
       document.getElementById('modal-client-rate').value = existing ? existing.defaultRate : '';
+
+      const initialHiddenIds = existing && Array.isArray(existing.hiddenCompanyFieldIds)
+        ? existing.hiddenCompanyFieldIds
+        : (editCurrent ? getHiddenCompanyFieldIds(state) : []);
+      renderModalClientVisibleFields(initialHiddenIds);
 
       modal.classList.remove('hidden');
     }
@@ -2648,6 +2862,16 @@
         return;
       }
 
+      const hiddenFieldIds = [];
+      const visContainer = document.getElementById('modal-client-visible-fields');
+      if (visContainer) {
+        visContainer.querySelectorAll('input[type="checkbox"][data-modal-field-id]').forEach(cb => {
+          if (!cb.checked && cb.dataset.modalFieldId) {
+            hiddenFieldIds.push(cb.dataset.modalFieldId);
+          }
+        });
+      }
+
       const selectedCurrency = document.getElementById('modal-client-currency').value;
       const payload = {
         id: id || ('cli_' + Date.now()),
@@ -2662,6 +2886,7 @@
         defaultLutNote: document.getElementById('modal-client-lut').value.trim(),
         defaultDescription: document.getElementById('modal-client-desc').value.trim(),
         defaultRate: parseFloat(document.getElementById('modal-client-rate').value) || 0,
+        hiddenCompanyFieldIds: hiddenFieldIds,
         updatedAt: new Date().toISOString()
       };
 
@@ -2692,6 +2917,7 @@
       const inferredRate = firstItem
         ? (Number(firstItem.monthlyRate) || Number(firstItem.fixedAmount) || Number(firstItem.hourlyRate) || 0)
         : 0;
+      const currentHiddenIds = getHiddenCompanyFieldIds(state);
 
       if (existing) {
         existing.name = cleanName;
@@ -2704,6 +2930,7 @@
         if (inv.labels && inv.labels.heading) existing.defaultHeading = inv.labels.heading;
         if (firstItem && firstItem.description) existing.defaultDescription = firstItem.description;
         if (inferredRate > 0) existing.defaultRate = inferredRate;
+        existing.hiddenCompanyFieldIds = [...currentHiddenIds];
         existing.updatedAt = new Date().toISOString();
         inv.clientId = existing.id;
       } else {
@@ -2720,6 +2947,7 @@
           defaultLutNote: inv.lutNote || '',
           defaultDescription: (firstItem && firstItem.description) || '',
           defaultRate: inferredRate,
+          hiddenCompanyFieldIds: [...currentHiddenIds],
           updatedAt: new Date().toISOString()
         };
         state.clients.push(newClient);
@@ -2901,6 +3129,7 @@
 
       renderInvoiceRecordStatusBadge();
       validateCurrentInvoiceNumberUI();
+      renderInvoiceCompanyVisibilityBar();
       renderItemsEditor();
     }
 
@@ -3311,7 +3540,8 @@
 
       const rightMetaTbody = document.getElementById('sheet-right-meta-tbody');
       if (rightMetaTbody) {
-        const companyRowsHtml = (state.companyFields || []).map(field => {
+        const visibleCompanyFields = (state.companyFields || []).filter(field => !field.hidden);
+        const companyRowsHtml = visibleCompanyFields.map(field => {
           const safeId = escapeHtml(field.id);
           return `
           <tr>
@@ -3452,6 +3682,7 @@
       const cloned = JSON.parse(JSON.stringify(inv));
       if (newId) cloned.id = newId;
       cloned.billingMonthKey = billingMonthKey || getBillingMonthInfo(cloned).key;
+      cloned.hiddenCompanyFieldIds = getHiddenCompanyFieldIds();
       cloned.savedAt = new Date().toISOString();
       delete cloned.deletedAt;
       return cloned;
@@ -3783,9 +4014,13 @@
       const found = state.savedInvoices.find(s => s.id === invoiceId);
       if (!found) return;
       state.currentInvoice = cloneInvoicePayload(found, found.id, getBillingMonthInfo(found).key);
+      if (Array.isArray(found.hiddenCompanyFieldIds)) {
+        applyHiddenCompanyFieldIds(found.hiddenCompanyFieldIds, { skipClientSync: true });
+      }
       syncAutoTaxableOption(state.currentInvoice);
       persistWorkspaceState();
       syncInvoiceFormFromState();
+      renderCompanyFieldsEditor();
       renderA4Sheet();
       switchTab('invoice');
       showToast(`Loaded ${found.invoiceNumber} (${found.clientName})`);
@@ -4053,7 +4288,7 @@
           <div class="text-xs">
             <div class="font-bold">Monthly Clipboard Ready (${clip.invoices.length} invoice${clip.invoices.length > 1 ? 's' : ''})</div>
             <div class="text-indigo-100">
-              Copied from <strong>${escapeHtml(clip.sourceLabel)}</strong> → Paste to <strong>${escapeHtml(formatMonthKeyLabel(clip.targetMonthKey))}</strong> (keeps exact invoice numbers)
+              Copied from <strong>${escapeHtml(clip.sourceLabel)}</strong> → Paste to <strong>${escapeHtml(formatMonthKeyLabel(clip.targetMonthKey))}</strong> (assigns unique invoice numbers)
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -4801,7 +5036,7 @@
 
       const bankRows = [
         { lbl: labels.dateLabel, val: inv.displayDate || formatOrdinalDate(inv.invoiceDate), boldVal: false, isDate: true },
-        ...(state.companyFields || []).map(f => ({
+        ...(state.companyFields || []).filter(f => !f.hidden).map(f => ({
           lbl: formatMetadataLabelWithColon(f.label),
           val: f.value || '',
           boldVal: Boolean(f.boldValue),
@@ -5213,7 +5448,6 @@
       const cfg = loadDriveConfig();
       if (!cfg.autoSync || !cfg.wasConnected || !cfg.clientId) return;
 
-      // Renew silently 4 minutes before the 60-minute Google token expires
       const delayMs = Math.max(15000, (driveTokenExpiresAt - Date.now()) - 4 * 60 * 1000);
       driveTokenRenewalTimer = setTimeout(() => {
         const latestCfg = loadDriveConfig();
