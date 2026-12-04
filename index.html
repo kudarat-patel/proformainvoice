@@ -6,10 +6,10 @@
   <title>Invoice Generator Workspace</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
+  <!-- Calibri Metric-Compatible Web Fallback (Carlito) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
   <!-- html2pdf.js for direct A4 PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <!-- Safe early callback bridge for Google Identity Services -->
@@ -31,10 +31,19 @@
   <style>
     * {
       box-sizing: border-box;
+      font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif;
+    }
+
+    body,
+    button,
+    input,
+    select,
+    textarea,
+    .font-mono {
+      font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
       margin: 0;
@@ -49,6 +58,7 @@
     #a4-sheet {
       width: 210mm;
       min-height: 297mm;
+      font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
       background: #ffffff;
       color: #0f172a;
       margin: 0 auto;
@@ -75,6 +85,16 @@
       flex: 1 1 auto;
       position: relative;
       width: 100%;
+    }
+
+    /* Uplifted Small Ordinal Suffixes (st, nd, rd, th) in Dates */
+    .ord-sup {
+      font-size: 0.68em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.42em;
+      font-weight: inherit;
     }
 
     /* Inline Editable Sheet Labels */
@@ -358,10 +378,11 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div>
-                <label for="input-invoice-number" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Number</label>
+                <label for="input-invoice-number" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Number <span class="text-rose-500">*</span></label>
                 <input type="text" id="input-invoice-number" oninput="handleInvoiceFieldChange('invoiceNumber', this.value)"
                   placeholder="#INV_001"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <p id="invoice-number-validation-msg" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
               </div>
               <div>
                 <label for="input-invoice-date" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Date</label>
@@ -681,6 +702,81 @@
                 </div>
               </div>
             </div>
+
+            <!-- Left Column Alignment: Invoice Number & Bill To -->
+            <div class="p-3 rounded-xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-700 uppercase tracking-wide">Invoice No &amp; Bill To (Left Column)</span>
+                <div class="flex gap-1">
+                  <button type="button" onclick="nudgeAlignment('leftMetaX', -5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaX', 5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaY', -5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaY', 5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">↓</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div>
+                  <label class="block text-[11px] text-slate-500">Left/Right X (px)</label>
+                  <input type="number" id="align-leftMetaX" oninput="updateAlignmentVal('leftMetaX', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Top/Bottom Y (px)</label>
+                  <input type="number" id="align-leftMetaY" oninput="updateAlignmentVal('leftMetaY', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Inv No → Bill To Gap</label>
+                  <input type="number" id="align-invNoToBillToGap" min="0" max="120" oninput="updateAlignmentVal('invNoToBillToGap', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Column Width (%)</label>
+                  <input type="number" id="align-leftMetaWidth" min="25" max="80" oninput="updateAlignmentVal('leftMetaWidth', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column Alignment: Date, Bill From & Bank Details -->
+            <div class="p-3 rounded-xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-indigo-700 uppercase tracking-wide">Date, Bill From &amp; Bank (Right Column)</span>
+                <div class="flex gap-1">
+                  <button type="button" onclick="nudgeAlignment('rightMetaX', -5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaX', 5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaY', -5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaY', 5)" class="px-2 py-0.5 text-xs rounded bg-slate-100 hover:bg-slate-200">↓</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                <div>
+                  <label class="block text-[11px] text-slate-500">Left/Right X (px)</label>
+                  <input type="number" id="align-rightMetaX" oninput="updateAlignmentVal('rightMetaX', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Top/Bottom Y (px)</label>
+                  <input type="number" id="align-rightMetaY" oninput="updateAlignmentVal('rightMetaY', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Label → Value Gap</label>
+                  <input type="number" id="align-rightMetaColGap" min="0" max="120" oninput="updateAlignmentVal('rightMetaColGap', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Row Gap (px)</label>
+                  <input type="number" id="align-rightMetaRowGap" min="0" max="24" oninput="updateAlignmentVal('rightMetaRowGap', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-500">Value Width (px)</label>
+                  <input type="number" id="align-rightMetaValWidth" min="60" max="320" oninput="updateAlignmentVal('rightMetaValWidth', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Bill From & Bank Details Card -->
@@ -859,8 +955,8 @@
               <!-- Two-Column Metadata & Bank Grid -->
               <div class="flex justify-between items-start gap-6 mb-5 text-[13px] leading-normal">
                 <!-- Left Column: Invoice Number & Bill To -->
-                <div class="flex-1 min-w-0 space-y-3">
-                  <div>
+                <div id="sheet-left-meta-col" class="flex-1 min-w-0">
+                  <div id="sheet-inv-no-block">
                     <span id="sheet-lbl-invNo" contenteditable="true"
                       oninput="syncInlineLabel('invoiceNumberLabel', this.innerText)"
                       onblur="syncInlineLabel('invoiceNumberLabel', this.innerText)"
@@ -868,7 +964,7 @@
                     <span id="sheet-val-invNo" class="font-bold text-slate-900 ml-1.5"></span>
                   </div>
 
-                  <div class="space-y-0.5">
+                  <div id="sheet-bill-to-block" class="space-y-0.5 mt-3">
                     <div id="sheet-lbl-billTo" contenteditable="true"
                       oninput="syncInlineLabel('billToLabel', this.innerText)"
                       onblur="syncInlineLabel('billToLabel', this.innerText)"
@@ -880,7 +976,7 @@
                 </div>
 
                 <!-- Right Column: Date, Bill From & Bank Details -->
-                <div class="shrink-0 ml-auto max-w-[48%]">
+                <div id="sheet-right-meta-col" class="shrink-0 ml-auto">
                   <table class="w-auto ml-auto text-[13px] leading-normal border-collapse">
                     <tbody id="sheet-right-meta-tbody">
                       <tr>
@@ -1067,9 +1163,10 @@
 
         <div>
           <label for="save-new-invoice-number" class="block font-semibold text-slate-700 mb-1">New Invoice Number *</label>
-          <input type="text" id="save-new-invoice-number" placeholder="#DEC_001"
+          <input type="text" id="save-new-invoice-number" oninput="validateSaveNewInvoiceNumberUI()" placeholder="#DEC_001"
             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <p class="text-[11px] text-slate-400 mt-1">Changing Invoice Month automatically updates any month code in the number.</p>
+          <p id="save-new-number-validation-msg" class="text-[11px] font-semibold mt-1"></p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Changing Invoice Month automatically updates any month code in the number.</p>
         </div>
 
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
@@ -1305,7 +1402,16 @@
       footerX: 0,
       footerY: 0,
       footerWidth: 100,
-      footerHeight: 90
+      footerHeight: 90,
+      leftMetaX: 0,
+      leftMetaY: 0,
+      invNoToBillToGap: 12,
+      leftMetaWidth: 52,
+      rightMetaX: 0,
+      rightMetaY: 0,
+      rightMetaColGap: 10,
+      rightMetaRowGap: 2,
+      rightMetaValWidth: 135
     };
 
     const DEFAULT_LABELS = {
@@ -1564,6 +1670,132 @@
         else if (day % 10 === 3) suffix = 'rd';
       }
       return `${day}${suffix} ${MONTH_NAMES_SHORT[dt.getMonth()]}, ${dt.getFullYear()}`;
+    }
+
+    function formatDisplayDateWithSuperscriptHtml(dateStr) {
+      const escaped = escapeHtml(dateStr || '');
+      return escaped.replace(/\b(\d{1,2})(st|nd|rd|th)\b/gi, '$1<sup class="ord-sup">$2</sup>');
+    }
+
+    function isInvoiceNumberBlank(numStr) {
+      return !numStr || !String(numStr).trim();
+    }
+
+    function findDuplicateInvoice(numStr, excludeInvoiceId = null) {
+      const clean = String(numStr || '').trim().toLowerCase();
+      if (!clean) return null;
+      const state = ensureWorkspaceState();
+      return state.savedInvoices.find(s =>
+        s &&
+        s.id !== excludeInvoiceId &&
+        String(s.invoiceNumber || '').trim().toLowerCase() === clean
+      ) || null;
+    }
+
+    function ensureUniqueInvoiceNumber(proposedNumber, excludeInvoiceId = null, extraTakenSet = null) {
+      let candidate = String(proposedNumber || '').trim();
+      if (!candidate) {
+        candidate = '#INV_001';
+      }
+      const isTaken = (val) => {
+        const norm = val.trim().toLowerCase();
+        if (extraTakenSet && extraTakenSet.has(norm)) return true;
+        return Boolean(findDuplicateInvoice(val, excludeInvoiceId));
+      };
+
+      if (!isTaken(candidate)) {
+        return candidate;
+      }
+
+      const trailingDigitsMatch = candidate.match(/^(.*?)(\d+)$/);
+      if (trailingDigitsMatch) {
+        const prefix = trailingDigitsMatch[1];
+        const numStr = trailingDigitsMatch[2];
+        const padLen = numStr.length;
+        let nextNum = parseInt(numStr, 10) + 1;
+        for (let attempt = 0; attempt < 500; attempt++) {
+          const nextCandidate = `${prefix}${String(nextNum).padStart(padLen, '0')}`;
+          if (!isTaken(nextCandidate)) {
+            return nextCandidate;
+          }
+          nextNum++;
+        }
+      }
+
+      let suffix = 2;
+      while (isTaken(`${candidate}_${suffix}`)) {
+        suffix++;
+      }
+      return `${candidate}_${suffix}`;
+    }
+
+    function validateCurrentInvoiceNumberUI() {
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      const inp = document.getElementById('input-invoice-number');
+      const msgEl = document.getElementById('invoice-number-validation-msg');
+      if (!inp || !msgEl) return true;
+
+      const rawNum = inv.invoiceNumber || '';
+      const validClasses = 'w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+      const errorClasses = 'w-full rounded-xl border border-rose-500 bg-rose-50/40 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500';
+
+      if (isInvoiceNumberBlank(rawNum)) {
+        inp.className = errorClasses;
+        msgEl.textContent = 'Invoice Number cannot be blank.';
+        msgEl.classList.remove('hidden');
+        return false;
+      }
+
+      const existingDirect = state.savedInvoices.find(s => s.id === inv.id);
+      const excludeId = existingDirect ? existingDirect.id : null;
+      const dup = findDuplicateInvoice(rawNum, excludeId);
+
+      // If unsaved draft matches same client + same invoice number, Save to Existing can overwrite it;
+      // otherwise flag duplicate immediately so user knows it already exists.
+      if (dup) {
+        const sameClient = (dup.clientName || '').trim().toLowerCase() === (inv.clientName || '').trim().toLowerCase();
+        inp.className = errorClasses;
+        msgEl.textContent = sameClient
+          ? `Already exists for ${dup.clientName} (${getBillingMonthInfo(dup).label}) — use "Save to Existing" or enter a unique number.`
+          : `Duplicate Invoice Number: already used by ${dup.clientName} (${getBillingMonthInfo(dup).label}).`;
+        msgEl.classList.remove('hidden');
+        return false;
+      }
+
+      inp.className = validClasses;
+      msgEl.classList.add('hidden');
+      return true;
+    }
+
+    function validateSaveNewInvoiceNumberUI() {
+      const numInp = document.getElementById('save-new-invoice-number');
+      const msgEl = document.getElementById('save-new-number-validation-msg');
+      if (!numInp || !msgEl) return true;
+
+      const val = (numInp.value || '').trim();
+      const validClasses = 'w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+      const errorClasses = 'w-full rounded-xl border border-rose-500 bg-rose-50/40 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500';
+
+      if (isInvoiceNumberBlank(val)) {
+        numInp.className = errorClasses;
+        msgEl.textContent = 'Invoice Number cannot be blank.';
+        msgEl.className = 'text-[11px] font-semibold text-rose-600 mt-1';
+        return false;
+      }
+
+      const dup = findDuplicateInvoice(val, null);
+      if (dup) {
+        numInp.className = errorClasses;
+        msgEl.textContent = `Duplicate: "${val}" is already used by ${dup.clientName} (${getBillingMonthInfo(dup).label}).`;
+        msgEl.className = 'text-[11px] font-semibold text-rose-600 mt-1';
+        return false;
+      }
+
+      numInp.className = validClasses;
+      msgEl.textContent = 'Unique invoice number available.';
+      msgEl.className = 'text-[11px] font-semibold text-emerald-600 mt-1';
+      return true;
     }
 
     function getBillingMonthInfo(inv) {
@@ -1851,7 +2083,7 @@
     function resetAlignmentDefaults() {
       requestConfirmation({
         title: 'Reset Alignment & Spacing?',
-        message: 'This will reset all Header, Main Content, and Footer position and size offsets back to their default values.',
+        message: 'This will reset all Header, Main Content, Metadata, and Footer position and size offsets back to their default values.',
         confirmLabel: 'Reset Alignment',
         variant: 'warning',
         onConfirm: () => {
@@ -2293,7 +2525,9 @@
         const now = new Date();
         const billingDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
         const monthShort = MONTH_NAMES_SHORT[billingDate.getMonth()].toUpperCase();
-        inv.invoiceNumber = `${client.invoicePrefix}${monthShort}_001`;
+        const proposedNum = `${client.invoicePrefix}${monthShort}_001`;
+        const excludeId = state.savedInvoices.some(s => s.id === inv.id) ? inv.id : null;
+        inv.invoiceNumber = ensureUniqueInvoiceNumber(proposedNum, excludeId);
       }
 
       if (inv.items.length > 0 && client.defaultDescription) {
@@ -2666,6 +2900,7 @@
       }
 
       renderInvoiceRecordStatusBadge();
+      validateCurrentInvoiceNumberUI();
       renderItemsEditor();
     }
 
@@ -2714,6 +2949,7 @@
       persistWorkspaceState();
       if (field === 'invoiceNumber') {
         renderInvoiceRecordStatusBadge();
+        validateCurrentInvoiceNumberUI();
       }
       renderA4Sheet();
     }
@@ -3040,7 +3276,38 @@
       }
 
       setTextIfNotFocused('sheet-lbl-date', labels.dateLabel);
-      setTextIfNotFocused('sheet-val-date', inv.displayDate || formatOrdinalDate(inv.invoiceDate));
+      const valDateEl = document.getElementById('sheet-val-date');
+      if (valDateEl) {
+        valDateEl.innerHTML = formatDisplayDateWithSuperscriptHtml(inv.displayDate || formatOrdinalDate(inv.invoiceDate));
+      }
+
+      // Apply manual alignment & spacing to Left Metadata Column (Invoice Number & Bill To)
+      const leftMetaCol = document.getElementById('sheet-left-meta-col');
+      const billToBlock = document.getElementById('sheet-bill-to-block');
+      if (leftMetaCol) {
+        const leftX = Number(align.leftMetaX) || 0;
+        const leftY = Number(align.leftMetaY) || 0;
+        const leftW = Number(align.leftMetaWidth) || 52;
+        leftMetaCol.style.transform = `translate(${leftX}px, ${leftY}px)`;
+        leftMetaCol.style.flex = `0 1 ${leftW}%`;
+        leftMetaCol.style.maxWidth = `${leftW}%`;
+      }
+      if (billToBlock) {
+        const invToBillGap = align.invNoToBillToGap !== undefined ? Number(align.invNoToBillToGap) : 12;
+        billToBlock.style.marginTop = `${invToBillGap}px`;
+      }
+
+      // Apply manual alignment & spacing to Right Metadata Column (Date, Bill From & Bank Details)
+      const rightMetaCol = document.getElementById('sheet-right-meta-col');
+      if (rightMetaCol) {
+        const rightX = Number(align.rightMetaX) || 0;
+        const rightY = Number(align.rightMetaY) || 0;
+        rightMetaCol.style.transform = `translate(${rightX}px, ${rightY}px)`;
+      }
+
+      const rightColGapPx = align.rightMetaColGap !== undefined ? Number(align.rightMetaColGap) : 10;
+      const rightRowGapPx = align.rightMetaRowGap !== undefined ? Number(align.rightMetaRowGap) : 2;
+      const rightValMinW = align.rightMetaValWidth !== undefined ? Number(align.rightMetaValWidth) : 135;
 
       const rightMetaTbody = document.getElementById('sheet-right-meta-tbody');
       if (rightMetaTbody) {
@@ -3048,20 +3315,20 @@
           const safeId = escapeHtml(field.id);
           return `
           <tr>
-            <td class="py-[2px] pr-2.5 font-bold text-slate-900 align-top whitespace-nowrap text-left">
+            <td style="padding-top: ${rightRowGapPx}px; padding-bottom: ${rightRowGapPx}px; padding-right: ${rightColGapPx}px;" class="font-bold text-slate-900 align-top whitespace-nowrap text-left">
               <span contenteditable="true" data-field-id="${safeId}" onblur="syncInlineCompanyFieldLabel(this.dataset.fieldId, this.innerText)">${escapeHtml(formatMetadataLabelWithColon(field.label))}</span>
             </td>
-            <td class="py-[2px] ${field.boldValue ? 'font-bold' : ''} text-slate-900 align-top text-left min-w-[135px]">${escapeHtml(field.value || '')}</td>
+            <td style="padding-top: ${rightRowGapPx}px; padding-bottom: ${rightRowGapPx}px; min-width: ${rightValMinW}px;" class="${field.boldValue ? 'font-bold' : ''} text-slate-900 align-top text-left">${escapeHtml(field.value || '')}</td>
           </tr>
         `;
         }).join('');
 
         rightMetaTbody.innerHTML = `
           <tr>
-            <td class="pb-[2px] pr-2.5 font-bold text-slate-900 align-top whitespace-nowrap text-left">
+            <td style="padding-bottom: ${rightRowGapPx}px; padding-right: ${rightColGapPx}px;" class="font-bold text-slate-900 align-top whitespace-nowrap text-left">
               <span id="sheet-lbl-date" contenteditable="true" oninput="syncInlineLabel('dateLabel', this.innerText)" onblur="syncInlineLabel('dateLabel', this.innerText)">${escapeHtml(labels.dateLabel)}</span>
             </td>
-            <td id="sheet-val-date" class="pb-[2px] text-slate-900 align-top text-left min-w-[135px]">${escapeHtml(inv.displayDate || formatOrdinalDate(inv.invoiceDate))}</td>
+            <td id="sheet-val-date" style="padding-bottom: ${rightRowGapPx}px; min-width: ${rightValMinW}px;" class="text-slate-900 align-top text-left">${formatDisplayDateWithSuperscriptHtml(inv.displayDate || formatOrdinalDate(inv.invoiceDate))}</td>
           </tr>
           ${companyRowsHtml}
         `;
@@ -3198,9 +3465,25 @@
         return;
       }
 
+      if (isInvoiceNumberBlank(inv.invoiceNumber)) {
+        validateCurrentInvoiceNumberUI();
+        const numInp = document.getElementById('input-invoice-number');
+        if (numInp) numInp.focus();
+        showToast('Invoice Number cannot be blank', 'error');
+        return;
+      }
+
       const directIdx = state.savedInvoices.findIndex(s => s.id === inv.id);
       if (directIdx >= 0) {
         const target = state.savedInvoices[directIdx];
+        const dup = findDuplicateInvoice(inv.invoiceNumber, target.id);
+        if (dup) {
+          validateCurrentInvoiceNumberUI();
+          const numInp = document.getElementById('input-invoice-number');
+          if (numInp) numInp.focus();
+          showToast(`Invoice Number "${inv.invoiceNumber.trim()}" already exists for ${dup.clientName}`, 'error');
+          return;
+        }
         requestConfirmation({
           title: `Overwrite Existing Invoice ${target.invoiceNumber}?`,
           message: `This will replace the saved details for ${target.invoiceNumber} (${target.clientName}) with your current editor changes.`,
@@ -3213,10 +3496,12 @@
             if (idx < 0) return;
             const preservedMonthKey = st.currentInvoice.billingMonthKey || getBillingMonthInfo(st.savedInvoices[idx]).key;
             const savedCopy = cloneInvoicePayload(st.currentInvoice, st.currentInvoice.id, preservedMonthKey);
+            savedCopy.invoiceNumber = savedCopy.invoiceNumber.trim();
             st.savedInvoices[idx] = savedCopy;
             st.currentInvoice = cloneInvoicePayload(savedCopy, savedCopy.id, preservedMonthKey);
             persistWorkspaceState({ immediateDriveSync: true });
             renderInvoiceRecordStatusBadge();
+            validateCurrentInvoiceNumberUI();
             if (st.activeTab === 'clients') renderClientsDirectory();
             if (st.activeTab === 'months') renderMonthsLedger();
             showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
@@ -3226,7 +3511,7 @@
       }
 
       const normClient = inv.clientName.trim().toLowerCase();
-      const normNum = (inv.invoiceNumber || '').trim().toLowerCase();
+      const normNum = inv.invoiceNumber.trim().toLowerCase();
       const sameClientAndNumIdx = state.savedInvoices.findIndex(
         s => (s.clientName || '').trim().toLowerCase() === normClient &&
              (s.invoiceNumber || '').trim().toLowerCase() === normNum
@@ -3246,15 +3531,26 @@
             if (idx < 0) return;
             const preservedMonthKey = st.currentInvoice.billingMonthKey || getBillingMonthInfo(st.savedInvoices[idx]).key;
             const savedCopy = cloneInvoicePayload(st.currentInvoice, target.id, preservedMonthKey);
+            savedCopy.invoiceNumber = savedCopy.invoiceNumber.trim();
             st.savedInvoices[idx] = savedCopy;
             st.currentInvoice = cloneInvoicePayload(savedCopy, target.id, preservedMonthKey);
             persistWorkspaceState({ immediateDriveSync: true });
             renderInvoiceRecordStatusBadge();
+            validateCurrentInvoiceNumberUI();
             if (st.activeTab === 'clients') renderClientsDirectory();
             if (st.activeTab === 'months') renderMonthsLedger();
             showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
           }
         });
+        return;
+      }
+
+      const otherClientDup = findDuplicateInvoice(inv.invoiceNumber, null);
+      if (otherClientDup) {
+        validateCurrentInvoiceNumberUI();
+        const numInp = document.getElementById('input-invoice-number');
+        if (numInp) numInp.focus();
+        showToast(`Invoice Number "${inv.invoiceNumber.trim()}" already exists for ${otherClientDup.clientName}`, 'error');
         return;
       }
 
@@ -3315,6 +3611,25 @@
       const idx = state.savedInvoices.findIndex(s => s.id === targetId);
       if (idx < 0) return;
 
+      if (isInvoiceNumberBlank(state.currentInvoice.invoiceNumber)) {
+        closeExistingInvoicePickerModal();
+        validateCurrentInvoiceNumberUI();
+        const numInp = document.getElementById('input-invoice-number');
+        if (numInp) numInp.focus();
+        showToast('Invoice Number cannot be blank', 'error');
+        return;
+      }
+
+      const dup = findDuplicateInvoice(state.currentInvoice.invoiceNumber, targetId);
+      if (dup) {
+        closeExistingInvoicePickerModal();
+        validateCurrentInvoiceNumberUI();
+        const numInp = document.getElementById('input-invoice-number');
+        if (numInp) numInp.focus();
+        showToast(`Invoice Number "${state.currentInvoice.invoiceNumber.trim()}" already exists for ${dup.clientName}`, 'error');
+        return;
+      }
+
       const target = state.savedInvoices[idx];
       requestConfirmation({
         title: `Overwrite Invoice ${target.invoiceNumber}?`,
@@ -3329,12 +3644,14 @@
           const tgt = st.savedInvoices[targetIdx];
           const preservedMonthKey = getBillingMonthInfo(tgt).key;
           const savedCopy = cloneInvoicePayload(st.currentInvoice, tgt.id, preservedMonthKey);
+          savedCopy.invoiceNumber = savedCopy.invoiceNumber.trim();
           st.savedInvoices[targetIdx] = savedCopy;
           st.currentInvoice = cloneInvoicePayload(savedCopy, tgt.id, preservedMonthKey);
 
           persistWorkspaceState({ immediateDriveSync: true });
           closeExistingInvoicePickerModal();
           renderInvoiceRecordStatusBadge();
+          validateCurrentInvoiceNumberUI();
           if (st.activeTab === 'clients') renderClientsDirectory();
           if (st.activeTab === 'months') renderMonthsLedger();
           showToast(`Updated existing invoice ${savedCopy.invoiceNumber} & synced to Drive`);
@@ -3365,10 +3682,11 @@
 
       if (monthSel) monthSel.value = String(defaultMonth);
       if (yearInp) yearInp.value = String(defaultYear);
-      if (numInp) numInp.value = inv.invoiceNumber || '#INV_001';
+      if (numInp) numInp.value = ensureUniqueInvoiceNumber(inv.invoiceNumber || '#INV_001', null);
       if (dateInp) dateInp.value = inv.invoiceDate || formatLocalISO(new Date());
-      if (dispEl) dispEl.textContent = inv.displayDate || formatOrdinalDate(dateInp.value);
+      if (dispEl) dispEl.innerHTML = formatDisplayDateWithSuperscriptHtml(inv.displayDate || formatOrdinalDate(dateInp.value));
 
+      validateSaveNewInvoiceNumberUI();
       modal.classList.remove('hidden');
       setTimeout(() => {
         if (numInp) {
@@ -3393,17 +3711,19 @@
 
       const mIdx = parseInt(monthSel.value, 10);
       const yr = parseInt(yearInp.value, 10) || new Date().getFullYear();
-      numInp.value = shiftInvoiceNumberToMonth(numInp.value, mIdx);
+      const shifted = shiftInvoiceNumberToMonth(numInp.value, mIdx);
+      numInp.value = ensureUniqueInvoiceNumber(shifted, null);
 
       const generatedDate = new Date(yr, mIdx + 1, 1);
       const iso = formatLocalISO(generatedDate);
       dateInp.value = iso;
-      dispEl.textContent = formatOrdinalDate(iso);
+      dispEl.innerHTML = formatDisplayDateWithSuperscriptHtml(formatOrdinalDate(iso));
+      validateSaveNewInvoiceNumberUI();
     }
 
     function handleSaveNewDateChange(isoVal) {
       const dispEl = document.getElementById('save-new-display-date');
-      if (dispEl) dispEl.textContent = formatOrdinalDate(isoVal);
+      if (dispEl) dispEl.innerHTML = formatDisplayDateWithSuperscriptHtml(formatOrdinalDate(isoVal));
     }
 
     function confirmSaveInvoiceAsNew() {
@@ -3415,8 +3735,21 @@
       const dateInp = document.getElementById('save-new-invoice-date');
 
       const newNumber = (numInp && numInp.value.trim()) || '';
-      if (!newNumber) {
-        showToast('Please enter a new Invoice Number', 'error');
+      if (isInvoiceNumberBlank(newNumber)) {
+        validateSaveNewInvoiceNumberUI();
+        if (numInp) numInp.focus();
+        showToast('Invoice Number cannot be blank', 'error');
+        return;
+      }
+
+      const dup = findDuplicateInvoice(newNumber, null);
+      if (dup) {
+        validateSaveNewInvoiceNumberUI();
+        if (numInp) {
+          numInp.focus();
+          numInp.select();
+        }
+        showToast(`Invoice Number "${newNumber}" already exists for ${dup.clientName} (${getBillingMonthInfo(dup).label})`, 'error');
         return;
       }
 
@@ -3497,9 +3830,17 @@
       const target = (state.deletedInvoices || []).find(s => s.id === invoiceId);
       if (!target) return;
 
+      const dup = findDuplicateInvoice(target.invoiceNumber, target.id);
+      const safeRestoredNumber = dup
+        ? ensureUniqueInvoiceNumber(target.invoiceNumber, target.id)
+        : (isInvoiceNumberBlank(target.invoiceNumber) ? ensureUniqueInvoiceNumber('#INV_001', target.id) : target.invoiceNumber.trim());
+      const renumberNotice = safeRestoredNumber !== target.invoiceNumber
+        ? ` Note: "${target.invoiceNumber}" is already in use, so it will be restored as "${safeRestoredNumber}".`
+        : '';
+
       requestConfirmation({
         title: `Restore Invoice ${target.invoiceNumber}?`,
-        message: `Restore ${target.invoiceNumber} (${target.clientName}) from the Invoice Bin back into your active saved invoices?`,
+        message: `Restore ${target.invoiceNumber} (${target.clientName}) from the Invoice Bin back into your active saved invoices?${renumberNotice}`,
         confirmLabel: 'Restore Invoice',
         variant: 'primary',
         onConfirm: () => {
@@ -3509,6 +3850,7 @@
 
           const [restored] = st.deletedInvoices.splice(idx, 1);
           delete restored.deletedAt;
+          restored.invoiceNumber = ensureUniqueInvoiceNumber(restored.invoiceNumber, restored.id);
           restored.savedAt = new Date().toISOString();
           st.savedInvoices.push(restored);
 
@@ -3610,6 +3952,7 @@
       const srcInfo = getBillingMonthInfo(current);
       const targetKey = getNextMonthKey(srcInfo.key);
       const rolled = rollInvoiceToTargetMonth(current, targetKey, false);
+      rolled.invoiceNumber = ensureUniqueInvoiceNumber(rolled.invoiceNumber, null);
 
       state.currentInvoice = rolled;
       persistWorkspaceState();
@@ -3659,9 +4002,14 @@
         return;
       }
 
-      const created = clip.invoices.map(src =>
-        rollInvoiceToTargetMonth(src, clip.targetMonthKey, true)
-      );
+      const batchTakenNumbers = new Set();
+      const created = clip.invoices.map(src => {
+        const rolled = rollInvoiceToTargetMonth(src, clip.targetMonthKey, true);
+        const uniqueNum = ensureUniqueInvoiceNumber(rolled.invoiceNumber, null, batchTakenNumbers);
+        rolled.invoiceNumber = uniqueNum;
+        batchTakenNumbers.add(uniqueNum.trim().toLowerCase());
+        return rolled;
+      });
 
       state.savedInvoices.push(...created);
       if (created.length > 0) {
@@ -3676,7 +4024,7 @@
 
       if (state.activeTab === 'clients') renderClientsDirectory();
       if (state.activeTab === 'months') renderMonthsLedger();
-      showToast(`Pasted ${created.length} invoice(s) into ${targetLabel} with exact invoice numbers preserved`);
+      showToast(`Pasted ${created.length} invoice(s) into ${targetLabel} with unique invoice numbers`);
     }
 
     function clearMonthlyClipboard() {
@@ -4133,11 +4481,27 @@
     // ============================================================================
     // 10. EXPORT ENGINE: NATIVE WORD (.DOCX), DIRECT A4 PDF, PRINT, JSON & CSV
     // ============================================================================
+    function ensureExportableInvoiceNumber() {
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      if (isInvoiceNumberBlank(inv.invoiceNumber)) {
+        switchTab('invoice');
+        validateCurrentInvoiceNumberUI();
+        const inp = document.getElementById('input-invoice-number');
+        if (inp) inp.focus();
+        showToast('Please enter an Invoice Number before exporting or printing', 'error');
+        return false;
+      }
+      return true;
+    }
+
     function triggerPrintA4() {
+      if (!ensureExportableInvoiceNumber()) return;
       window.print();
     }
 
     function exportInvoiceAsPDF() {
+      if (!ensureExportableInvoiceNumber()) return;
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       const element = document.getElementById('a4-sheet');
@@ -4323,6 +4687,7 @@
     }
 
     async function exportInvoiceAsDOC() {
+      if (!ensureExportableInvoiceNumber()) return;
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       const labels = { ...DEFAULT_LABELS, ...(inv.labels || {}) };
@@ -4435,30 +4800,63 @@
       };
 
       const bankRows = [
-        { lbl: labels.dateLabel, val: inv.displayDate || formatOrdinalDate(inv.invoiceDate), boldVal: false },
+        { lbl: labels.dateLabel, val: inv.displayDate || formatOrdinalDate(inv.invoiceDate), boldVal: false, isDate: true },
         ...(state.companyFields || []).map(f => ({
           lbl: formatMetadataLabelWithColon(f.label),
           val: f.value || '',
-          boldVal: Boolean(f.boldValue)
+          boldVal: Boolean(f.boldValue),
+          isDate: false
         }))
       ];
+
+      function buildOrdinalDateRunsXml(dateStr, bold = false, sizeHalfPts = 20) {
+        const str = String(dateStr ?? '');
+        const regex = /\b(\d{1,2})(st|nd|rd|th)\b/gi;
+        let lastIndex = 0;
+        let match;
+        let runsXml = '';
+        const boldTag = bold ? '<w:b/>' : '';
+
+        while ((match = regex.exec(str)) !== null) {
+          const beforeText = str.slice(lastIndex, match.index) + match[1];
+          if (beforeText) {
+            runsXml += `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${boldTag}<w:sz w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(beforeText)}</w:t></w:r>`;
+          }
+          runsXml += `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${boldTag}<w:vertAlign w:val="superscript"/><w:sz w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(match[2])}</w:t></w:r>`;
+          lastIndex = regex.lastIndex;
+        }
+
+        const remainingText = str.slice(lastIndex);
+        if (remainingText || !runsXml) {
+          runsXml += `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${boldTag}<w:sz w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(remainingText)}</w:t></w:r>`;
+        }
+        return runsXml;
+      }
+
+      const leftPct = Math.min(75, Math.max(30, Number(align.leftMetaWidth) || 52));
+      const docLeftColW = Math.round(9800 * (leftPct / 100));
+      const docRightColW = 9800 - docLeftColW;
+      const docInvToBillAfterTwips = Math.max(0, Math.round((Number(align.invNoToBillToGap) || 12) * 15));
+      const docRightLabelW = Math.max(900, 1200 + Math.round(((Number(align.rightMetaColGap) || 10) - 10) * 15));
+      const docRightValW = Math.max(1400, Math.round((Number(align.rightMetaValWidth) || 135) * 18));
+      const docRightRowAfterTwips = Math.max(0, Math.round((Number(align.rightMetaRowGap) || 2) * 15));
 
       const bankRowsXml = bankRows.map(r => `
         <w:tr>
           <w:tc>
-            <w:tcPr><w:tcW w:w="1350" w:type="dxa"/></w:tcPr>
-            <w:p><w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
+            <w:tcPr><w:tcW w:w="${docRightLabelW}" w:type="dxa"/></w:tcPr>
+            <w:p><w:pPr><w:spacing w:before="0" w:after="${docRightRowAfterTwips}"/></w:pPr>
               <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="20"/></w:rPr>
                 <w:t xml:space="preserve">${escapeXml(r.lbl)}</w:t>
               </w:r>
             </w:p>
           </w:tc>
           <w:tc>
-            <w:tcPr><w:tcW w:w="2550" w:type="dxa"/></w:tcPr>
-            <w:p><w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
-              <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${r.boldVal ? '<w:b/>' : ''}<w:sz w:val="20"/></w:rPr>
-                <w:t xml:space="preserve">${escapeXml(r.val)}</w:t>
-              </w:r>
+            <w:tcPr><w:tcW w:w="${docRightValW}" w:type="dxa"/></w:tcPr>
+            <w:p><w:pPr><w:spacing w:before="0" w:after="${docRightRowAfterTwips}"/></w:pPr>
+              ${r.isDate
+                ? buildOrdinalDateRunsXml(r.val, r.boldVal, 20)
+                : `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${r.boldVal ? '<w:b/>' : ''}<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">${escapeXml(r.val)}</w:t></w:r>`}
             </w:p>
           </w:tc>
         </w:tr>
@@ -4573,8 +4971,8 @@
               </w:tblPr>
               <w:tr>
                 <w:tc>
-                  <w:tcPr><w:tcW w:w="5600" w:type="dxa"/></w:tcPr>
-                  <w:p><w:pPr><w:spacing w:before="0" w:after="160"/></w:pPr>
+                  <w:tcPr><w:tcW w:w="${docLeftColW}" w:type="dxa"/></w:tcPr>
+                  <w:p><w:pPr><w:spacing w:before="0" w:after="${docInvToBillAfterTwips}"/></w:pPr>
                     <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="20"/></w:rPr>
                       <w:t xml:space="preserve">${escapeXml(labels.invoiceNumberLabel)} ${escapeXml(inv.invoiceNumber)}</w:t>
                     </w:r>
@@ -4589,10 +4987,10 @@
                   ${inv.clientTaxId ? multilineParagraphsXml(`GSTIN / Tax ID: ${inv.clientTaxId}`, false, 18) : ''}
                 </w:tc>
                 <w:tc>
-                  <w:tcPr><w:tcW w:w="4200" w:type="dxa"/></w:tcPr>
+                  <w:tcPr><w:tcW w:w="${docRightColW}" w:type="dxa"/></w:tcPr>
                   <w:tbl>
                     <w:tblPr>
-                      <w:tblW w:w="3900" w:type="dxa"/>
+                      <w:tblW w:w="${docRightLabelW + docRightValW}" w:type="dxa"/>
                       <w:jc w:val="right"/>
                       <w:tblBorders>
                         <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>
