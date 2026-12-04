@@ -12,8 +12,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- html2pdf.js for direct A4 PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <!-- Google Identity Services for OAuth 2.0 & Google Drive Auto-Sync -->
-  <script src="https://accounts.google.com/gsi/client" async defer onload="onGoogleGisScriptLoaded()"></script>
+  <!-- Safe early callback bridge for Google Identity Services -->
+  <script>
+    window.__googleGisReady = false;
+    window.handleGoogleGisLoad = function () {
+      window.__googleGisReady = true;
+      if (typeof window.onGoogleGisScriptLoaded === 'function') {
+        window.onGoogleGisScriptLoaded();
+      }
+    };
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="window.handleGoogleGisLoad()"></script>
 
   <style>
     * {
@@ -80,7 +89,7 @@
       box-shadow: 0 0 0 1.5px #6366f1;
     }
 
-    /* Full-Bordered Invoice Table Matching Reference */
+    /* Full-Bordered Invoice Table */
     .invoice-bordered-table {
       width: 100%;
       border-collapse: collapse;
@@ -183,7 +192,7 @@
       <!-- Brand -->
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
-          Q
+          I
         </div>
         <div>
           <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Invoice Generator Workspace</h1>
@@ -330,7 +339,7 @@
               <div>
                 <label for="input-client-tax" class="block text-xs font-semibold text-slate-600 mb-1">GSTIN / Tax ID (Optional)</label>
                 <input type="text" id="input-client-tax" oninput="handleInvoiceFieldChange('clientTaxId', this.value)"
-                  placeholder="e.g. 24AAFCQ1234F1Z5"
+                  placeholder="e.g. 22AAAAA0000A1Z5"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
@@ -345,7 +354,7 @@
               <div>
                 <label for="input-invoice-number" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Number</label>
                 <input type="text" id="input-invoice-number" oninput="handleInvoiceFieldChange('invoiceNumber', this.value)"
-                  placeholder="#NOV_001"
+                  placeholder="#INV_001"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
@@ -356,7 +365,7 @@
               <div>
                 <label for="input-display-date" class="block text-xs font-semibold text-slate-600 mb-1">Formatted Sheet Date</label>
                 <input type="text" id="input-display-date" oninput="handleInvoiceFieldChange('displayDate', this.value)"
-                  placeholder="30th Nov, 2026"
+                  placeholder="1st Jan, 2027"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
@@ -654,32 +663,32 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">Bill From</label>
-                <input type="text" id="comp-billFrom" oninput="updateCompanyField('billFrom', this.value)"
+                <input type="text" id="comp-billFrom" placeholder="Your Company / LLP Name" oninput="updateCompanyField('billFrom', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">Account Number</label>
-                <input type="text" id="comp-accNo" oninput="updateCompanyField('accNo', this.value)"
+                <input type="text" id="comp-accNo" placeholder="Bank Account Number" oninput="updateCompanyField('accNo', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">Account Type</label>
-                <input type="text" id="comp-accType" oninput="updateCompanyField('accType', this.value)"
+                <input type="text" id="comp-accType" placeholder="e.g. Current" oninput="updateCompanyField('accType', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">Bank Name</label>
-                <input type="text" id="comp-bank" oninput="updateCompanyField('bank', this.value)"
+                <input type="text" id="comp-bank" placeholder="Bank Name" oninput="updateCompanyField('bank', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">IFSC Code</label>
-                <input type="text" id="comp-ifsc" oninput="updateCompanyField('ifsc', this.value)"
+                <input type="text" id="comp-ifsc" placeholder="IFSC Code" oninput="updateCompanyField('ifsc', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
               </div>
               <div>
                 <label class="block font-semibold text-slate-600 mb-1">Swift Code</label>
-                <input type="text" id="comp-swiftCode" oninput="updateCompanyField('swiftCode', this.value)"
+                <input type="text" id="comp-swiftCode" placeholder="Swift / BIC Code" oninput="updateCompanyField('swiftCode', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
               </div>
             </div>
@@ -745,7 +754,7 @@
                 Pull Latest from Drive
               </button>
               <button type="button" onclick="downloadPortableConfiguredHtml()"
-                title="Downloads this HTML file with your Google Client ID pre-embedded so any device auto-connects immediately"
+                title="Downloads a clean index.html with your Google Client ID pre-embedded so any device auto-connects immediately"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
                 Download Portable HTML (Multi-Device)
               </button>
@@ -763,7 +772,7 @@
                 <li>Open <strong>Google Cloud Console → APIs &amp; Services → Library</strong> and enable <strong>Google Drive API</strong>.</li>
                 <li>Go to <strong>Credentials → Create Credentials → OAuth client ID → Web application</strong>.</li>
                 <li>Add your current origin <code id="drive-current-origin-display" class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-slate-800"></code> under <strong>Authorized JavaScript origins</strong>.</li>
-                <li>Paste the generated <strong>Client ID</strong> above and click <strong>Connect Google Drive</strong>. Your workspace is stored as <code>qrious_invoice_workspace.json</code> in your Drive.</li>
+                <li>Paste the generated <strong>Client ID</strong> above and click <strong>Connect Google Drive</strong>. Your workspace is stored as <code>invoice_workspace_cloud.json</code> in your Drive.</li>
               </ol>
             </details>
           </div>
@@ -829,7 +838,7 @@
                 </h1>
               </div>
 
-              <!-- Two-Column Metadata & Bank Grid Matching Reference -->
+              <!-- Two-Column Metadata & Bank Grid -->
               <div class="flex justify-between items-start gap-6 mb-5 text-[13px] leading-snug">
                 <!-- Left Column: Invoice Number & Bill To -->
                 <div class="w-[54%] space-y-3">
@@ -837,15 +846,15 @@
                     <span id="sheet-lbl-invNo" contenteditable="true"
                       onblur="syncInlineLabel('invoiceNumberLabel', this.innerText)"
                       class="font-bold text-slate-900">Invoice Number:</span>
-                    <span id="sheet-val-invNo" class="font-bold text-slate-900 ml-1.5">#NOV_001</span>
+                    <span id="sheet-val-invNo" class="font-bold text-slate-900 ml-1.5"></span>
                   </div>
 
                   <div class="space-y-0.5">
                     <div id="sheet-lbl-billTo" contenteditable="true"
                       onblur="syncInlineLabel('billToLabel', this.innerText)"
                       class="font-bold text-slate-900">Bill To:</div>
-                    <div id="sheet-client-name" class="font-bold text-slate-900 uppercase">ITEMPERENCE SOLUTIONS</div>
-                    <div id="sheet-client-address" class="text-slate-700 whitespace-pre-line">SG Highway, Ahmedabad, Gujarat, India</div>
+                    <div id="sheet-client-name" class="font-bold text-slate-900 uppercase"></div>
+                    <div id="sheet-client-address" class="text-slate-700 whitespace-pre-line"></div>
                     <div id="sheet-client-meta" class="text-[12px] text-slate-600 pt-0.5"></div>
                   </div>
                 </div>
@@ -858,43 +867,43 @@
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-date" contenteditable="true" onblur="syncInlineLabel('dateLabel', this.innerText)">Date:</span>
                         </td>
-                        <td id="sheet-val-date" class="py-0.5 text-slate-900 align-top">30th Nov, 2026</td>
+                        <td id="sheet-val-date" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-billFrom" contenteditable="true" onblur="syncInlineLabel('billFromLabel', this.innerText)">Bill From:</span>
                         </td>
-                        <td id="sheet-val-billFrom" class="py-0.5 font-bold text-slate-900 align-top">QRIOUS TECH TEAM LLP</td>
+                        <td id="sheet-val-billFrom" class="py-0.5 font-bold text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-accNo" contenteditable="true" onblur="syncInlineLabel('accNoLabel', this.innerText)">Acc No:</span>
                         </td>
-                        <td id="sheet-val-accNo" class="py-0.5 text-slate-900 align-top">59209662345645</td>
+                        <td id="sheet-val-accNo" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-accType" contenteditable="true" onblur="syncInlineLabel('accTypeLabel', this.innerText)">Acc Type:</span>
                         </td>
-                        <td id="sheet-val-accType" class="py-0.5 text-slate-900 align-top">Current</td>
+                        <td id="sheet-val-accType" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-bank" contenteditable="true" onblur="syncInlineLabel('bankLabel', this.innerText)">Bank:</span>
                         </td>
-                        <td id="sheet-val-bank" class="py-0.5 text-slate-900 align-top">HDFC</td>
+                        <td id="sheet-val-bank" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-ifsc" contenteditable="true" onblur="syncInlineLabel('ifscLabel', this.innerText)">IFSC:</span>
                         </td>
-                        <td id="sheet-val-ifsc" class="py-0.5 text-slate-900 align-top">HDFC0001678</td>
+                        <td id="sheet-val-ifsc" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                       <tr>
                         <td class="py-0.5 pr-3 font-bold text-slate-900 align-top whitespace-nowrap">
                           <span id="sheet-lbl-swift" contenteditable="true" onblur="syncInlineLabel('swiftLabel', this.innerText)">Swift Code:</span>
                         </td>
-                        <td id="sheet-val-swift" class="py-0.5 text-slate-900 align-top">HDFCINBBXXX</td>
+                        <td id="sheet-val-swift" class="py-0.5 text-slate-900 align-top"></td>
                       </tr>
                     </tbody>
                   </table>
@@ -930,7 +939,7 @@
   </main>
 
   <!-- Client Create / Edit Presets Modal -->
-  <div id="client-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="client-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 id="client-modal-title" class="text-base font-bold text-slate-900">Client &amp; Auto-Load Presets</h3>
@@ -975,7 +984,7 @@
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Invoice Prefix</label>
-          <input type="text" id="modal-client-prefix" placeholder="#NOV_" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input type="text" id="modal-client-prefix" placeholder="#INV_" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Invoice Heading</label>
@@ -1009,7 +1018,7 @@
   </div>
 
   <!-- Select Existing Invoice to Overwrite Modal -->
-  <div id="existing-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="existing-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
@@ -1035,7 +1044,7 @@
   </div>
 
   <!-- Save as New Invoice (Rename & Select Invoice Month) Modal -->
-  <div id="save-new-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="save-new-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
@@ -1082,7 +1091,7 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-semibold text-slate-500">Generated Date (1st of Next Month)</div>
-            <div id="save-new-display-date" class="text-xs font-bold text-slate-900 mt-0.5">1st Jan, 2027</div>
+            <div id="save-new-display-date" class="text-xs font-bold text-slate-900 mt-0.5"></div>
           </div>
           <input type="date" id="save-new-invoice-date" onchange="handleSaveNewDateChange(this.value)"
             class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800" />
@@ -1104,20 +1113,21 @@
 
   <script>
     // ============================================================================
-    // 1. CONSTANTS, DEFAULT STATE & LOCALSTORAGE PERSISTENCE
+    // 1. CONSTANTS, BLANK PUBLIC DEFAULTS & LOCALSTORAGE PERSISTENCE
     // ============================================================================
-    const WORKSPACE_STORAGE_KEY = 'qrious_invoice_workspace_v4';
-    const DRIVE_CONFIG_STORAGE_KEY = 'qrious_google_drive_config_v1';
-    const DRIVE_WORKSPACE_FILENAME = 'qrious_invoice_workspace.json';
+    const WORKSPACE_STORAGE_KEY = 'invoice_workspace_public_v1';
+    const DRIVE_CONFIG_STORAGE_KEY = 'invoice_google_drive_config_v1';
+    const DRIVE_SESSION_TOKEN_KEY = 'invoice_google_drive_session_v1';
+    const DRIVE_WORKSPACE_FILENAME = 'invoice_workspace_cloud.json';
     const EMBEDDED_GOOGLE_CLIENT_ID = '';
 
     const DEFAULT_COMPANY = {
-      billFrom: 'QRIOUS TECH TEAM LLP',
-      accNo: '59209662345645',
-      accType: 'Current',
-      bank: 'HDFC',
-      ifsc: 'HDFC0001678',
-      swiftCode: 'HDFCINBBXXX'
+      billFrom: '',
+      accNo: '',
+      accType: '',
+      bank: '',
+      ifsc: '',
+      swiftCode: ''
     };
 
     const DEFAULT_ALIGNMENT = {
@@ -1173,50 +1183,25 @@
     }
 
     function buildDefaultClients() {
-      return [
-        {
-          id: 'cli_itemperence',
-          name: 'ITEMPERENCE SOLUTIONS',
-          address: 'SG Highway, Ahmedabad, Gujarat, India',
-          taxId: '24AAECI4829K1Z2',
-          email: 'accounts@itemperence.com',
-          currency: 'INR',
-          gstMode: 'IGST',
-          prefix: '#NOV_',
-          heading: 'BUSINESS SERVICES INVOICE',
-          lutNote: '',
-          defaultDesc: 'Himanshi: Dedicated Power BI developer for Nov month',
-          defaultRate: 145000
-        },
-        {
-          id: 'cli_northstar',
-          name: 'NORTHSTAR DIGITAL LABS INC.',
-          address: '548 Market St, Suite 41200, San Francisco, CA 94104, USA',
-          taxId: 'EIN 84-3920194',
-          email: 'finance@northstarlabs.io',
-          currency: 'USD',
-          gstMode: 'NONE',
-          prefix: 'EXP-NS-',
-          heading: 'BUSINESS SERVICES INVOICE',
-          lutNote: 'Supply meant for export under LUT (ARN: AD240426019842K) without payment of IGST.',
-          defaultDesc: 'Full-Stack UI/UX & Platform Development Services\nMonthly dedicated engineering sprint',
-          defaultRate: 4200
-        }
-      ];
+      return [];
     }
 
     function buildDefaultInvoiceState() {
+      const now = new Date();
+      const monthIdx = now.getMonth();
+      const year = now.getFullYear();
+      const nextFirstIso = computeNextMonthFirstIsoDate(monthIdx, year);
       return {
-        id: 'inv_seed_nov_001',
-        clientId: 'cli_itemperence',
-        clientName: 'ITEMPERENCE SOLUTIONS',
-        clientAddress: 'SG Highway, Ahmedabad, Gujarat, India',
+        id: `inv_draft_${Date.now()}`,
+        clientId: '',
+        clientName: '',
+        clientAddress: '',
         clientTaxId: '',
         clientEmail: '',
-        invoiceNumber: '#NOV_001',
-        billingMonth: '2026-11',
-        invoiceDate: '2026-12-01',
-        displayDate: '1st Dec, 2026',
+        invoiceNumber: `#${MONTH_NAMES_SHORT[monthIdx].toUpperCase()}_001`,
+        billingMonth: `${year}-${String(monthIdx + 1).padStart(2, '0')}`,
+        invoiceDate: nextFirstIso,
+        displayDate: formatOrdinalDate(nextFirstIso),
         currency: 'INR',
         gstMode: 'IGST',
         lutNote: '',
@@ -1230,63 +1215,24 @@
         },
         items: [
           {
-            id: 'item_seed_1',
-            calcMode: 'proration',
-            description: 'Himanshi: Dedicated Power BI developer for Nov month',
-            formulaNote: '2 leaves on 12th, 13th Nov : 145000/30*28',
-            monthlyAmt: 145000,
+            id: `item_${Date.now()}`,
+            calcMode: 'fixed',
+            description: '',
+            formulaNote: '',
+            monthlyAmt: 0,
             monthDays: 30,
-            billableDays: 28,
+            billableDays: 30,
             hourlyRate: 0,
             billableHours: 0,
             qty: 1,
-            rate: 135333.33
+            rate: 0
           }
         ]
       };
     }
 
     function buildDefaultInvoices() {
-      const nov1 = buildDefaultInvoiceState();
-      const usdSample = {
-        id: 'inv_seed_ns_008',
-        clientId: 'cli_northstar',
-        clientName: 'NORTHSTAR DIGITAL LABS INC.',
-        clientAddress: '548 Market St, Suite 41200, San Francisco, CA 94104, USA',
-        clientTaxId: 'EIN 84-3920194',
-        clientEmail: 'finance@northstarlabs.io',
-        invoiceNumber: 'EXP-NOV-008',
-        billingMonth: '2026-11',
-        invoiceDate: '2026-12-01',
-        displayDate: '1st Dec, 2026',
-        currency: 'USD',
-        gstMode: 'NONE',
-        lutNote: 'Supply meant for export under LUT (ARN: AD240426019842K) without payment of IGST.',
-        notes: '',
-        labels: { ...DEFAULT_LABELS },
-        options: {
-          roundLineItemsFloor: false,
-          roundGrandTotalNearest: false,
-          showTaxableRow: false,
-          showZeroGstRow: false
-        },
-        items: [
-          {
-            id: 'item_seed_ns_1',
-            calcMode: 'fixed',
-            description: 'Full-Stack UI/UX & Platform Development Services\nMonthly dedicated engineering sprint',
-            formulaNote: '',
-            monthlyAmt: 4200,
-            monthDays: 30,
-            billableDays: 30,
-            hourlyRate: 0,
-            billableHours: 0,
-            qty: 1,
-            rate: 4200
-          }
-        ]
-      };
-      return [nov1, usdSample];
+      return [];
     }
 
     function ensureWorkspaceState() {
@@ -1329,10 +1275,10 @@
           headerImg: (loaded && loaded.letterhead && loaded.letterhead.headerImg) || '',
           footerImg: (loaded && loaded.letterhead && loaded.letterhead.footerImg) || ''
         },
-        clients: Array.isArray(loaded && loaded.clients) && loaded.clients.length
+        clients: Array.isArray(loaded && loaded.clients)
           ? loaded.clients
           : buildDefaultClients(),
-        invoices: Array.isArray(loaded && loaded.invoices) && loaded.invoices.length
+        invoices: Array.isArray(loaded && loaded.invoices)
           ? loaded.invoices
           : buildDefaultInvoices(),
         currentInvoice: mergedCurrent,
@@ -1454,7 +1400,6 @@
       const detected = detectMonthInInvoiceNumber(inv && inv.invoiceNumber);
       if (detected && parsedDate) {
         let year = parsedDate.year;
-        // If invoice number says DEC_001 and generated date is Jan 1st 2027, billing month is Dec 2026
         if (detected.monthIdx === 11 && parsedDate.monthIdx === 0) {
           year -= 1;
         }
@@ -1525,7 +1470,7 @@
         .split('\n')
         .map(l => l.trim())
         .filter(Boolean);
-      const primaryTitle = lines[0] || 'Service Item';
+      const primaryTitle = lines[0] || '';
       const subLines = lines.slice(1);
       if (item.formulaNote && item.formulaNote.trim()) {
         const note = item.formulaNote.trim();
@@ -1866,7 +1811,7 @@
         email: inv.clientEmail || '',
         currency: inv.currency || 'INR',
         gstMode: inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST'),
-        prefix: '#NOV_',
+        prefix: '#INV_',
         heading: (inv.labels && inv.labels.heading) || 'BUSINESS SERVICES INVOICE',
         lutNote: inv.lutNote || '',
         defaultDesc: '',
@@ -1948,7 +1893,7 @@
         : (targetClient ? (targetClient.gstMode || 'IGST') : 'IGST');
       handleModalClientCurrencyChange(initialClientCurrency);
 
-      document.getElementById('modal-client-prefix').value = targetClient ? (targetClient.prefix || '#NOV_') : '#NOV_';
+      document.getElementById('modal-client-prefix').value = targetClient ? (targetClient.prefix || '#INV_') : '#INV_';
       document.getElementById('modal-client-heading').value = targetClient ? (targetClient.heading || 'BUSINESS SERVICES INVOICE') : 'BUSINESS SERVICES INVOICE';
       document.getElementById('modal-client-lut').value = targetClient ? (targetClient.lutNote || '') : '';
       document.getElementById('modal-client-desc').value = targetClient ? (targetClient.defaultDesc || '') : '';
@@ -2243,7 +2188,7 @@
 
             <div>
               <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Description (First line bold on invoice)</label>
-              <textarea rows="2" oninput="updateLineItemField(${idx}, 'description', this.value)"
+              <textarea rows="2" placeholder="Enter service or project description..." oninput="updateLineItemField(${idx}, 'description', this.value)"
                 class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900">${escapeHtml(item.description)}</textarea>
             </div>
 
@@ -2251,7 +2196,7 @@
               <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Formula / Leave Note (Shown in parentheses)</label>
               <input type="text" value="${escapeHtml(item.formulaNote)}"
                 oninput="updateLineItemField(${idx}, 'formulaNote', this.value)"
-                placeholder="e.g. 2 leaves on 12th, 13th Nov : 145000/30*28"
+                placeholder="Optional leave or proration breakdown note"
                 class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800" />
             </div>
 
@@ -2343,7 +2288,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function syncInlineLabel(labelKey, text) {
@@ -2538,7 +2484,7 @@
           email: inv.clientEmail || '',
           currency: inv.currency || 'INR',
           gstMode: inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST'),
-          prefix: '#NOV_',
+          prefix: '#INV_',
           heading: (inv.labels && inv.labels.heading) || 'BUSINESS SERVICES INVOICE',
           lutNote: inv.lutNote || '',
           defaultDesc: '',
@@ -2582,7 +2528,6 @@
         return;
       }
 
-      // Open target picker modal for unlinked drafts
       const listEl = document.getElementById('existing-invoice-picker-list');
       if (listEl) {
         listEl.innerHTML = state.invoices.map(item => {
@@ -2591,7 +2536,7 @@
             <div onclick="overwriteExistingInvoiceById('${item.id}')"
               class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/60 cursor-pointer flex items-center justify-between gap-2 transition">
               <div>
-                <div class="text-xs font-bold text-slate-900">${escapeHtml(item.invoiceNumber)} — ${escapeHtml(item.clientName)}</div>
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(item.invoiceNumber)} — ${escapeHtml(item.clientName || 'Unnamed Client')}</div>
                 <div class="text-[11px] text-slate-500">${escapeHtml(item.displayDate || item.invoiceDate)} · For ${escapeHtml(formatBillingMonthLabel(inferBillingMonthKey(item)))}</div>
               </div>
               <span class="text-xs font-extrabold text-indigo-700">${escapeHtml(formatCurrencyAmount(fin.grandTotal, item.currency))}</span>
@@ -2694,35 +2639,7 @@
 
     function createBlankInvoice() {
       const state = ensureWorkspaceState();
-      const now = new Date();
-      const monthIdx = now.getMonth();
-      const year = now.getFullYear();
-      const nextFirst = computeNextMonthFirstIsoDate(monthIdx, year);
-
-      state.currentInvoice = {
-        id: `inv_draft_${Date.now()}`,
-        clientId: '',
-        clientName: '',
-        clientAddress: '',
-        clientTaxId: '',
-        clientEmail: '',
-        invoiceNumber: `#${MONTH_NAMES_SHORT[monthIdx].toUpperCase()}_001`,
-        billingMonth: `${year}-${String(monthIdx + 1).padStart(2, '0')}`,
-        invoiceDate: nextFirst,
-        displayDate: formatOrdinalDate(nextFirst),
-        currency: 'INR',
-        gstMode: 'IGST',
-        lutNote: '',
-        notes: '',
-        labels: { ...DEFAULT_LABELS },
-        options: {
-          roundLineItemsFloor: false,
-          roundGrandTotalNearest: false,
-          showTaxableRow: true,
-          showZeroGstRow: false
-        },
-        items: [normalizeLineItem({ calcMode: 'fixed', description: '', qty: 1, rate: 0 }, 0)]
-      };
+      state.currentInvoice = buildDefaultInvoiceState();
 
       persistWorkspaceState();
       populateInvoiceFormUI();
@@ -2746,7 +2663,7 @@
       const cur = state.currentInvoice;
       const curKey = inferBillingMonthKey(cur);
       const [yStr, mStr] = curKey.split('-');
-      let nextMonthIdx = parseInt(mStr, 10); // 1-based current month === 0-based next month!
+      let nextMonthIdx = parseInt(mStr, 10);
       let nextYear = parseInt(yStr, 10);
       if (nextMonthIdx > 11) {
         nextMonthIdx = 0;
@@ -2911,6 +2828,16 @@
       if (clipContainer) clipContainer.innerHTML = renderMonthlyClipboardBanner();
       if (!container) return;
 
+      if (state.clients.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-800">No clients saved yet</p>
+            <p class="text-xs text-slate-500">Type a client name in the Invoice editor or click <strong>+ Add New Client</strong> to save presets.</p>
+          </div>
+        `;
+        return;
+      }
+
       container.innerHTML = state.clients.map(client => {
         const clientInvoices = sortInvoicesChronologically(
           state.invoices.filter(inv =>
@@ -2933,6 +2860,7 @@
           : sortedMonthKeys.map(mk => {
               const group = byMonth[mk];
               const idsJson = JSON.stringify(group.map(i => i.id)).replace(/"/g, '&quot;');
+              const sourceLabelAttr = escapeHtml(`${client.name} - ${formatBillingMonthLabel(mk)}`);
               const [yStr, mStr] = mk.split('-');
               let nextM = parseInt(mStr, 10);
               let nextY = parseInt(yStr, 10);
@@ -2943,7 +2871,8 @@
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-800">${escapeHtml(formatBillingMonthLabel(mk))} (${group.length})</span>
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <button type="button" onclick="copyInvoicesGroupToClipboard(${idsJson}, '${escapeHtml(client.name)} - ${escapeHtml(formatBillingMonthLabel(mk))}')"
+                      <button type="button" data-source-label="${sourceLabelAttr}"
+                        onclick="copyInvoicesGroupToClipboard(${idsJson}, this.dataset.sourceLabel)"
                         class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700">
                         Copy Month
                       </button>
@@ -3024,6 +2953,7 @@
       container.innerHTML = monthKeys.map(mk => {
         const group = byMonth[mk];
         const idsJson = JSON.stringify(group.map(i => i.id)).replace(/"/g, '&quot;');
+        const sourceLabelAttr = escapeHtml(formatBillingMonthLabel(mk));
         const [yStr, mStr] = mk.split('-');
         let nextM = parseInt(mStr, 10);
         let nextY = parseInt(yStr, 10);
@@ -3050,7 +2980,8 @@
                 <p class="text-xs text-slate-500">${group.length} invoice(s) · Total: <strong class="text-slate-900">${escapeHtml(totalsBadge)}</strong></p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="copyInvoicesGroupToClipboard(${idsJson}, '${escapeHtml(formatBillingMonthLabel(mk))}')"
+                <button type="button" data-source-label="${sourceLabelAttr}"
+                  onclick="copyInvoicesGroupToClipboard(${idsJson}, this.dataset.sourceLabel)"
                   class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700">
                   Copy Month
                 </button>
@@ -3069,7 +3000,7 @@
                     <div>
                       <span class="font-bold text-slate-900">${escapeHtml(inv.invoiceNumber)}</span>
                       <span class="mx-1.5 text-slate-300">|</span>
-                      <span class="font-semibold text-slate-800">${escapeHtml(inv.clientName)}</span>
+                      <span class="font-semibold text-slate-800">${escapeHtml(inv.clientName || 'Unnamed Client')}</span>
                       <span class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Generated: ${escapeHtml(inv.displayDate || inv.invoiceDate)}</span>
                     </div>
                     <div class="flex items-center gap-2">
@@ -3313,7 +3244,6 @@
       const headerPng = await dataUrlToPngPayload(state.letterhead.headerImg, 720);
       const footerPng = await dataUrlToPngPayload(state.letterhead.footerImg, 720);
 
-      // A4 width = 11906 dxa, height = 16838 dxa; printable width with 720 dxa left/right margins = 10466 dxa (~6642870 EMU)
       const basePrintableEmu = 6642870;
       let headerCx = 0;
       let headerCy = 0;
@@ -3343,6 +3273,11 @@
       if (inv.clientEmail) clientMetaParts.push(`Email: ${inv.clientEmail}`);
 
       const addressLines = (inv.clientAddress || '')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const noteLines = (inv.notes || '')
         .split('\n')
         .map(l => l.trim())
         .filter(Boolean);
@@ -3557,11 +3492,11 @@
         <w:r><w:rPr><w:sz w:val="19"/></w:rPr><w:t>${xmlEscape(inv.lutNote)}</w:t></w:r>
       </w:p>
     ` : ''}
-    ${inv.notes ? `
-      <w:p><w:pPr><w:spacing w:before="60" w:after="60"/></w:pPr>
-        <w:r><w:rPr><w:sz w:val="19"/></w:rPr><w:t>${xmlEscape(inv.notes)}</w:t></w:r>
+    ${noteLines.map(nl => `
+      <w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>
+        <w:r><w:rPr><w:sz w:val="19"/></w:rPr><w:t>${xmlEscape(nl)}</w:t></w:r>
       </w:p>
-    ` : ''}
+    `).join('')}
 
     <w:sectPr>
       ${sectPrRefs}
@@ -3732,6 +3667,8 @@
           showToast('Restored workspace backup');
         } catch (err) {
           showToast('Invalid JSON backup file', 'error');
+        } finally {
+          event.target.value = '';
         }
       };
       reader.readAsText(file);
@@ -3779,6 +3716,31 @@
       pendingPostAuthAction: null,
       gisInitializedForClientId: ''
     };
+
+    function restoreCachedDriveSessionToken() {
+      try {
+        const raw = sessionStorage.getItem(DRIVE_SESSION_TOKEN_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.accessToken && Number(parsed.expiresAt) > Date.now() + 30000) {
+          driveRuntime.accessToken = parsed.accessToken;
+          driveRuntime.tokenExpiresAt = Number(parsed.expiresAt);
+          driveRuntime.syncState = 'synced';
+          return true;
+        }
+      } catch (err) {}
+      return false;
+    }
+
+    function saveCachedDriveSessionToken(accessToken, expiresAt) {
+      try {
+        if (!accessToken) {
+          sessionStorage.removeItem(DRIVE_SESSION_TOKEN_KEY);
+        } else {
+          sessionStorage.setItem(DRIVE_SESSION_TOKEN_KEY, JSON.stringify({ accessToken, expiresAt }));
+        }
+      } catch (err) {}
+    }
 
     function getDriveConfig() {
       let saved = {};
@@ -3862,6 +3824,10 @@
           headerDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
           headerLabel.textContent = 'Drive Auto-Synced';
           headerBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition';
+        } else if (cfg.clientId && cfg.wasConnected) {
+          headerDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          headerLabel.textContent = 'Resume Drive Sync';
+          headerBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 transition';
         } else if (cfg.clientId) {
           headerDot.className = 'w-2 h-2 rounded-full bg-indigo-500';
           headerLabel.textContent = 'Connect Drive';
@@ -3913,7 +3879,7 @@
       }
       const isConnected = Boolean(driveRuntime.accessToken && Date.now() < driveRuntime.tokenExpiresAt);
       if (!isConnected) {
-        connectGoogleDrive(true);
+        connectGoogleDrive(true, 'smart');
       } else {
         syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true });
       }
@@ -3944,6 +3910,7 @@
           const expiresInSec = Number(tokenResponse.expires_in) || 3500;
           driveRuntime.accessToken = tokenResponse.access_token;
           driveRuntime.tokenExpiresAt = Date.now() + expiresInSec * 1000;
+          saveCachedDriveSessionToken(driveRuntime.accessToken, driveRuntime.tokenExpiresAt);
           driveRuntime.syncState = 'synced';
           saveDriveConfig({ wasConnected: true });
           updateGoogleDriveUI();
@@ -3976,6 +3943,13 @@
         return;
       }
 
+      if (window.location.protocol === 'file:') {
+        if (interactive) {
+          showToast('Open via http:// or https:// (e.g. GitHub Pages) to sign in with Google Drive.', 'error');
+        }
+        return;
+      }
+
       const tc = ensureGoogleTokenClient(cfg.clientId);
       if (!tc) {
         if (interactive) {
@@ -3989,7 +3963,8 @@
       updateGoogleDriveUI();
 
       try {
-        tc.requestAccessToken({ prompt: interactive ? '' : 'none' });
+        // GIS Token Model supports prompt: '' (auto-approve if previously consented) or 'consent'
+        tc.requestAccessToken({ prompt: '' });
       } catch (err) {
         driveRuntime.syncState = 'disconnected';
         updateGoogleDriveUI();
@@ -4006,6 +3981,7 @@
       driveRuntime.accessToken = '';
       driveRuntime.tokenExpiresAt = 0;
       driveRuntime.syncState = 'disconnected';
+      saveCachedDriveSessionToken('', 0);
       saveDriveConfig({ wasConnected: false, fileId: '' });
       updateGoogleDriveUI();
       showToast('Disconnected Google Drive', 'info');
@@ -4041,7 +4017,7 @@
     }
 
     async function uploadWorkspaceToDrive(token, existingFileId, stateObj) {
-      const boundary = 'qrious_drive_sync_boundary_' + Date.now();
+      const boundary = 'invoice_drive_sync_boundary_' + Date.now();
       const metadata = existingFileId
         ? { name: DRIVE_WORKSPACE_FILENAME, mimeType: 'application/json' }
         : { name: DRIVE_WORKSPACE_FILENAME, mimeType: 'application/json', description: 'Invoice Generator Workspace Multi-Device Auto-Sync Data' };
@@ -4088,8 +4064,8 @@
           headerImg: (remoteData.letterhead && remoteData.letterhead.headerImg) || '',
           footerImg: (remoteData.letterhead && remoteData.letterhead.footerImg) || ''
         },
-        clients: Array.isArray(remoteData.clients) && remoteData.clients.length ? remoteData.clients : buildDefaultClients(),
-        invoices: Array.isArray(remoteData.invoices) && remoteData.invoices.length ? remoteData.invoices : buildDefaultInvoices(),
+        clients: Array.isArray(remoteData.clients) ? remoteData.clients : [],
+        invoices: Array.isArray(remoteData.invoices) ? remoteData.invoices : [],
         currentInvoice: {
           ...defaultCurrent,
           ...rawCurrent,
@@ -4121,7 +4097,6 @@
       const token = driveRuntime.accessToken;
       if (!token) return;
 
-      const cfg = getDriveConfig();
       const localState = ensureWorkspaceState();
 
       driveRuntime.syncState = 'syncing';
@@ -4173,6 +4148,11 @@
         }
       } catch (err) {
         console.error('Google Drive sync error:', err);
+        if (String(err.message || '').includes('401')) {
+          driveRuntime.accessToken = '';
+          driveRuntime.tokenExpiresAt = 0;
+          saveCachedDriveSessionToken('', 0);
+        }
         driveRuntime.syncState = 'error';
         updateGoogleDriveUI();
         if (interactive) {
@@ -4193,7 +4173,12 @@
 
       const hasValidToken = Boolean(driveRuntime.accessToken && Date.now() < driveRuntime.tokenExpiresAt - 60000);
       if (!hasValidToken) {
-        connectGoogleDrive(interactive, mode);
+        if (interactive) {
+          connectGoogleDrive(true, mode);
+        } else {
+          driveRuntime.syncState = 'disconnected';
+          updateGoogleDriveUI();
+        }
         return;
       }
 
@@ -4205,7 +4190,10 @@
       if (!cfg.clientId || !cfg.autoSync) return;
 
       const isConnected = Boolean(driveRuntime.accessToken && Date.now() < driveRuntime.tokenExpiresAt);
-      if (!isConnected && !cfg.wasConnected) return;
+      if (!isConnected) {
+        updateGoogleDriveUI();
+        return;
+      }
 
       if (driveRuntime.autoSaveTimer) {
         clearTimeout(driveRuntime.autoSaveTimer);
@@ -4215,35 +4203,62 @@
       }, 1800);
     }
 
-    function onGoogleGisScriptLoaded() {
+    window.onGoogleGisScriptLoaded = function () {
       const cfg = getDriveConfig();
-      updateGoogleDriveUI();
-      if (cfg.clientId && cfg.autoSync && cfg.wasConnected && window.location.protocol !== 'file:') {
-        connectGoogleDrive(false, 'smart');
+      if (cfg.clientId) {
+        ensureGoogleTokenClient(cfg.clientId);
       }
-    }
+      updateGoogleDriveUI();
+      if (restoreCachedDriveSessionToken() && cfg.autoSync) {
+        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
+      }
+    };
 
-    function downloadPortableConfiguredHtml() {
+    async function downloadPortableConfiguredHtml() {
       const cfg = getDriveConfig();
       if (!cfg.clientId) {
         showToast('Enter and save your Google OAuth Client ID first.', 'error');
         return;
       }
-      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      docHtml = docHtml.replace(
+
+      let rawSource = '';
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          const res = await fetch(window.location.href, { cache: 'no-store' });
+          if (res.ok) rawSource = await res.text();
+        }
+      } catch (err) {}
+
+      if (!rawSource) {
+        const clonedDoc = document.documentElement.cloneNode(true);
+        clonedDoc.querySelectorAll('iframe, #credential_picker_container, script[src*="accounts.google.com/gsi/client"]').forEach((el, i) => {
+          if (el.tagName === 'SCRIPT' && i === 0) return;
+          if (el.tagName !== 'SCRIPT') el.remove();
+        });
+        const itemsList = clonedDoc.querySelector('#items-editor-list');
+        if (itemsList) itemsList.innerHTML = '';
+        const tbody = clonedDoc.querySelector('#sheet-items-tbody');
+        if (tbody) tbody.innerHTML = '';
+        const toasts = clonedDoc.querySelector('#toast-container');
+        if (toasts) toasts.innerHTML = '';
+        rawSource = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      }
+
+      const configuredHtml = rawSource.replace(
         /const EMBEDDED_GOOGLE_CLIENT_ID = '[^']*';/,
         `const EMBEDDED_GOOGLE_CLIENT_ID = '${cfg.clientId.replace(/'/g, "\\'")}';`
       );
-      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+
+      const blob = new Blob([configuredHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Invoice_Generator_Workspace_Cloud.html';
+      a.download = 'index.html';
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Downloaded portable HTML with your Google Client ID pre-configured');
+      showToast('Downloaded clean index.html with your Google Client ID pre-configured');
     }
 
     // ============================================================================
@@ -4255,11 +4270,17 @@
       populateInvoiceFormUI();
       renderA4Sheet();
       switchTab(state.activeTab || 'invoice');
+
+      const hasSession = restoreCachedDriveSessionToken();
       updateGoogleDriveUI();
 
-      const cfg = getDriveConfig();
-      if (cfg.clientId && cfg.autoSync && cfg.wasConnected && window.google && window.google.accounts && window.location.protocol !== 'file:') {
-        connectGoogleDrive(false, 'smart');
+      if (window.__googleGisReady) {
+        window.onGoogleGisScriptLoaded();
+      } else if (hasSession) {
+        const cfg = getDriveConfig();
+        if (cfg.autoSync) {
+          syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
+        }
       }
     });
   </script>
