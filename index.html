@@ -4776,6 +4776,8 @@
     let driveTokenExpiresAt = 0;
     let driveCloudFileId = null;
     let driveAutoSyncTimer = null;
+    let driveTokenRenewalTimer = null;
+    let driveSilentReconnectAttempted = false;
     let driveSyncInFlight = false;
     let driveSyncQueued = false;
     let pendingDriveAfterAuth = null;
@@ -4807,27 +4809,49 @@
       return updated;
     }
 
+    function scheduleDriveTokenRenewal() {
+      clearTimeout(driveTokenRenewalTimer);
+      if (!driveAccessToken || !driveTokenExpiresAt) return;
+      const cfg = loadDriveConfig();
+      if (!cfg.autoSync || !cfg.wasConnected || !cfg.clientId) return;
+
+      // Renew silently 4 minutes before the 60-minute Google token expires
+      const delayMs = Math.max(15000, (driveTokenExpiresAt - Date.now()) - 4 * 60 * 1000);
+      driveTokenRenewalTimer = setTimeout(() => {
+        const latestCfg = loadDriveConfig();
+        if (!latestCfg.autoSync || !latestCfg.wasConnected || !driveTokenClient) return;
+        try {
+          pendingDriveAfterAuth = { mode: 'push', interactive: false };
+          driveTokenClient.requestAccessToken({ prompt: '' });
+        } catch (e) {
+          // Will fall back to Resume Drive Sync button if browser blocks background renewal
+        }
+      }, delayMs);
+    }
+
     function saveDriveSessionToken(token, expiresInSec) {
       driveAccessToken = token;
       driveTokenExpiresAt = Date.now() + Math.max(60, (Number(expiresInSec) || 3500) - 60) * 1000;
       try {
-        safeStorageSet(window.sessionStorage, DRIVE_SESSION_TOKEN_KEY, JSON.stringify({
+        safeStorageSet(window.localStorage, DRIVE_SESSION_TOKEN_KEY, JSON.stringify({
           accessToken: driveAccessToken,
           expiresAt: driveTokenExpiresAt
         }));
       } catch (e) {
         // Ignore storage restrictions
       }
+      scheduleDriveTokenRenewal();
     }
 
     function loadDriveSessionToken() {
       try {
-        const raw = safeStorageGet(window.sessionStorage, DRIVE_SESSION_TOKEN_KEY);
+        const raw = safeStorageGet(window.localStorage, DRIVE_SESSION_TOKEN_KEY);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (parsed && parsed.accessToken && parsed.expiresAt > Date.now()) {
           driveAccessToken = parsed.accessToken;
           driveTokenExpiresAt = parsed.expiresAt;
+          scheduleDriveTokenRenewal();
           return true;
         }
       } catch (e) {
@@ -4837,10 +4861,11 @@
     }
 
     function clearDriveSessionToken() {
+      clearTimeout(driveTokenRenewalTimer);
       driveAccessToken = null;
       driveTokenExpiresAt = 0;
       try {
-        safeStorageRemove(window.sessionStorage, DRIVE_SESSION_TOKEN_KEY);
+        safeStorageRemove(window.localStorage, DRIVE_SESSION_TOKEN_KEY);
       } catch (e) {
         // Ignore
       }
@@ -5090,12 +5115,30 @@
       }
     }
 
+    function attemptSilentDriveAutoReconnect() {
+      if (driveSilentReconnectAttempted || hasValidDriveToken()) return;
+      if (window.location.protocol === 'file:') return;
+      const cfg = loadDriveConfig();
+      if (!cfg.clientId || !cfg.autoSync || !cfg.wasConnected) return;
+      if (!driveTokenClient && !initGoogleTokenClient()) return;
+
+      driveSilentReconnectAttempted = true;
+      pendingDriveAfterAuth = { mode: 'smart', interactive: false };
+      try {
+        driveTokenClient.requestAccessToken({ prompt: '' });
+      } catch (e) {
+        pendingDriveAfterAuth = null;
+      }
+    }
+
     window.onGoogleGisScriptLoaded = function () {
       const cfg = loadDriveConfig();
       if (!cfg.clientId) return;
       const ok = initGoogleTokenClient();
       if (ok && hasValidDriveToken() && cfg.autoSync) {
         syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
+      } else if (ok && cfg.wasConnected && cfg.autoSync) {
+        attemptSilentDriveAutoReconnect();
       }
     };
 
@@ -5119,8 +5162,18 @@
 
       if (gisInitialized && hasValidDriveToken() && cfg.autoSync && !isFileOrigin) {
         syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
+      } else if (gisInitialized && cfg.wasConnected && cfg.autoSync && !isFileOrigin) {
+        attemptSilentDriveAutoReconnect();
       }
     }
+
+    // Re-sync across tabs if another tab updates the token or workspace
+    window.addEventListener('storage', (e) => {
+      if (e.key === DRIVE_SESSION_TOKEN_KEY) {
+        loadDriveSessionToken();
+        syncDriveUI();
+      }
+    });
 
     async function findOrGetCloudDriveFile() {
       if (driveCloudFileId) {
