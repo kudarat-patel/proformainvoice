@@ -12,21 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
   <!-- html2pdf.js for direct A4 PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <!-- Safe early callback bridge for Google Identity Services -->
+  <!-- Safe bridge for on-demand Google Identity Services loading & third-party Event rejection guard -->
   <script>
     window.__googleGisReady = false;
-    window.handleGoogleGisLoad = function () {
-      window.__googleGisReady = true;
-      if (typeof window.onGoogleGisScriptLoaded === 'function') {
-        try {
-          window.onGoogleGisScriptLoaded();
-        } catch (err) {
-          console.warn('Google GIS callback deferred:', err);
-        }
+    window.addEventListener('unhandledrejection', function (event) {
+      if (event && event.reason && event.reason.isTrusted === true) {
+        event.preventDefault();
       }
-    };
+    });
   </script>
-  <script src="https://accounts.google.com/gsi/client" async defer onload="window.handleGoogleGisLoad()"></script>
 
   <style>
     * {
@@ -52,7 +46,12 @@
     /* A4 Sheet Canvas Dimensions & Styling */
     .a4-preview-wrapper {
       overflow-x: auto;
-      padding-bottom: 1rem;
+      padding-bottom: 1.5rem;
+      overscroll-behavior: contain;
+    }
+
+    #left-editor-column {
+      overscroll-behavior: contain;
     }
 
     #a4-sheet {
@@ -172,22 +171,32 @@
         margin: 0;
       }
 
+      html,
       body {
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
-      .no-print {
+      .no-print,
+      header,
+      #toast-container,
+      #left-editor-column {
         display: none !important;
       }
 
+      html,
+      body,
       #main-workspace-container,
       #workspace-grid,
       #preview-column,
       .a4-preview-wrapper {
         display: block !important;
         width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
         max-width: none !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -196,12 +205,13 @@
 
       #a4-sheet {
         width: 210mm !important;
-        min-height: 297mm !important;
+        min-height: 296mm !important;
         margin: 0 !important;
         padding: 12mm 14mm !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         page-break-after: avoid;
+        break-after: avoid;
       }
 
       [contenteditable="true"]:hover,
@@ -212,13 +222,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
 
   <!-- Toast Container -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Navigation & Action Bar -->
-  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+  <header class="no-print shrink-0 sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <!-- Brand -->
       <div class="flex items-center gap-2.5">
@@ -314,12 +324,12 @@
     </div>
   </header>
 
-  <!-- Main Workspace Container -->
-  <main id="main-workspace-container" class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4">
-    <div id="workspace-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+  <!-- Main Workspace Container (Locked to Viewport on Desktop for 2 Independent Scroll Panes) -->
+  <main id="main-workspace-container" class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-3 flex flex-col lg:overflow-hidden">
+    <div id="workspace-grid" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:h-full items-stretch">
 
-      <!-- LEFT COLUMN: Active Tab Controls -->
-      <div id="left-editor-column" class="no-print xl:col-span-5 space-y-4">
+      <!-- LEFT SCROLL PANE: Active Tab Controls (Independent Scroll #2) -->
+      <div id="left-editor-column" class="no-print lg:col-span-5 lg:h-full lg:overflow-y-auto lg:pr-2 space-y-4 pb-6">
 
         <!-- ============================================================== -->
         <!-- SECTION 1: INVOICE & ITEMS EDITOR                              -->
@@ -439,6 +449,157 @@
                 </div>
               </div>
               <div id="invoice-company-fields-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Line Items & Calculation Options Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-800">Line Items &amp; Proration</h2>
+                <p class="text-[11px] text-slate-500">Monthly proration, hourly billing, or fixed amounts</p>
+              </div>
+              <button type="button" onclick="addLineItem()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                + Add Line Item
+              </button>
+            </div>
+
+            <div id="items-editor-list" class="space-y-3"></div>
+
+            <!-- Calculation & Display Options -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer select-none p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                <input type="checkbox" id="opt-round-line-items"
+                  onchange="handleCalculationOptionChange('roundLineItemsFloor', this.checked)"
+                  class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 accent-indigo-600" />
+                <span class="font-medium text-slate-700">Floor-round line items</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                <input type="checkbox" id="opt-round-grand-total"
+                  onchange="handleCalculationOptionChange('roundGrandTotalNearest', this.checked)"
+                  class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 accent-indigo-600" />
+                <span class="font-medium text-slate-700">Round grand total to nearest integer</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer select-none p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-flex items-center gap-2">
+                  <input type="checkbox" id="opt-show-taxable" checked
+                    onchange="handleCalculationOptionChange('showTaxableRow', this.checked)"
+                    class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 accent-indigo-600" />
+                  <span class="font-medium text-slate-700">Show Taxable Amount row</span>
+                </span>
+                <span id="opt-taxable-auto-badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white text-slate-500 border border-slate-200">Auto</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                <input type="checkbox" id="opt-show-zero-gst"
+                  onchange="handleCalculationOptionChange('showZeroGstRow', this.checked)"
+                  class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 accent-indigo-600" />
+                <span class="font-medium text-slate-700">Show GST @ 0% row when No GST</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- LUT & Additional Notes Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h2 class="text-sm font-bold text-slate-800">LUT / Export Declaration &amp; Notes</h2>
+            <div>
+              <label for="input-lut-note" class="block text-xs font-semibold text-slate-600 mb-1">LUT / Export Note (Optional)</label>
+              <input type="text" id="input-lut-note" oninput="handleInvoiceFieldChange('lutNote', this.value)"
+                placeholder="e.g. Supply meant for export under LUT without payment of IGST"
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="input-notes" class="block text-xs font-semibold text-slate-600 mb-1">Additional Notes / Payment Terms</label>
+              <textarea id="input-notes" rows="2" oninput="handleInvoiceFieldChange('notes', this.value)"
+                placeholder="Thank you for your business..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 2: CLIENTS DIRECTORY & 30-DAY CLIENT BIN               -->
+        <!-- ============================================================== -->
+        <section id="panel-clients" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Saved Clients &amp; Presets</h2>
+              <p class="text-xs text-slate-500">Click any client to auto-load billing presets &amp; bank field visibility</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleClientsBinView()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                <span id="clients-bin-btn-label">Client Bin (0)</span>
+              </button>
+              <button type="button" onclick="openClientModal(false)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                + Add New Client
+              </button>
+            </div>
+          </div>
+
+          <div id="clients-month-clipboard"></div>
+          <div id="clients-directory-container" class="space-y-3"></div>
+          <div id="clients-bin-container" class="hidden space-y-3"></div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 3: MONTH-WISE INVOICES LEDGER & 30-DAY INVOICE BIN     -->
+        <!-- ============================================================== -->
+        <section id="panel-months" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Month-wise Invoices Ledger</h2>
+              <p class="text-xs text-slate-500">Grouped automatically by billing month with 1-click Copy Month → Next</p>
+            </div>
+            <button type="button" onclick="toggleMonthsBinView()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+              <span id="months-bin-btn-label">Invoice Bin (0)</span>
+            </button>
+          </div>
+
+          <div id="months-month-clipboard"></div>
+          <div id="months-ledger-container" class="space-y-3"></div>
+          <div id="months-bin-container" class="hidden space-y-3"></div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 4: LETTERHEAD, FONT RESIZER, ALIGNMENT & GOOGLE DRIVE  -->
+        <!-- ============================================================== -->
+        <section id="panel-letterhead" class="hidden space-y-4">
+          <!-- Header & Footer Letterhead Banner Upload Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-800">Header &amp; Footer Letterhead Banners</h2>
+              <p class="text-xs text-slate-500">Upload PNG/JPG letterhead banners — synced across PDF, Print, Word (.docx) &amp; Google Drive</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Header Banner</span>
+                  <button type="button" onclick="clearLetterheadImage('headerImg')"
+                    class="text-[11px] font-semibold text-rose-600 hover:underline">Remove</button>
+                </div>
+                <p id="header-upload-status" class="text-[11px] text-slate-500">No header image uploaded</p>
+                <img id="header-thumb-preview" alt="Header Thumbnail" class="hidden max-h-14 w-auto rounded border border-slate-200 bg-white p-1" />
+                <label class="inline-block px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer transition">
+                  Upload Header Image
+                  <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'headerImg')" class="hidden" />
+                </label>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Footer Banner</span>
+                  <button type="button" onclick="clearLetterheadImage('footerImg')"
+                    class="text-[11px] font-semibold text-rose-600 hover:underline">Remove</button>
+                </div>
+                <p id="footer-upload-status" class="text-[11px] text-slate-500">No footer image uploaded</p>
+                <img id="footer-thumb-preview" alt="Footer Thumbnail" class="hidden max-h-14 w-auto rounded border border-slate-200 bg-white p-1" />
+                <label class="inline-block px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer transition">
+                  Upload Footer Image
+                  <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'footerImg')" class="hidden" />
+                </label>
+              </div>
             </div>
           </div>
 
@@ -847,11 +1008,11 @@
       </div>
 
       <!-- ============================================================== -->
-      <!-- RIGHT COLUMN: LIVE A4 PREVIEW SHEET                            -->
+      <!-- RIGHT SCROLL PANE: LIVE A4 PREVIEW SHEET (Independent Scroll #1) -->
       <!-- ============================================================== -->
-      <div id="preview-column" class="xl:col-span-7 space-y-3">
-        <!-- Preview Quick Controls Bar -->
-        <div class="no-print bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div id="preview-column" class="lg:col-span-7 lg:h-full flex flex-col min-h-0 space-y-3">
+        <!-- Preview Quick Controls Bar (Pinned Above Preview Scroll Area) -->
+        <div class="no-print shrink-0 bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span class="text-xs font-bold text-slate-800">Live A4 Sheet Preview (210mm × 297mm)</span>
@@ -886,8 +1047,8 @@
           </div>
         </div>
 
-        <!-- A4 Sheet Container -->
-        <div class="a4-preview-wrapper">
+        <!-- Independent Scrollable A4 Sheet Container -->
+        <div class="a4-preview-wrapper flex-1 min-h-0 lg:overflow-y-auto pr-1">
           <div id="a4-sheet">
             <!-- 1. Borderless Header Banner Zone -->
             <div id="sheet-header-zone">
@@ -1939,11 +2100,11 @@
 
       if (state.previewVisible) {
         previewCol.classList.remove('hidden');
-        leftCol.className = 'no-print xl:col-span-5 space-y-4';
+        leftCol.className = 'no-print lg:col-span-5 lg:h-full lg:overflow-y-auto lg:pr-2 space-y-4 pb-6';
         if (toggleLabel) toggleLabel.textContent = 'Hide Preview';
       } else {
         previewCol.classList.add('hidden');
-        leftCol.className = 'no-print xl:col-span-12 space-y-4';
+        leftCol.className = 'no-print lg:col-span-12 lg:h-full lg:overflow-y-auto lg:pr-2 space-y-4 pb-6';
         if (toggleLabel) toggleLabel.textContent = 'Show Preview';
       }
     }
@@ -4969,6 +5130,69 @@
     let driveSyncInFlight = false;
     let driveSyncQueued = false;
     let pendingDriveAfterAuth = null;
+    let googleGisLoadPromise = null;
+
+    function isSupportedDriveOrigin() {
+      try {
+        const proto = window.location.protocol;
+        const origin = window.location.origin;
+        return (proto === 'https:' || proto === 'http:') && Boolean(origin) && origin !== 'null';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function ensureGoogleGisLoaded() {
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+        window.__googleGisReady = true;
+        return Promise.resolve(true);
+      }
+      if (!isSupportedDriveOrigin()) {
+        return Promise.resolve(false);
+      }
+      if (googleGisLoadPromise) {
+        return googleGisLoadPromise;
+      }
+      googleGisLoadPromise = new Promise((resolve) => {
+        try {
+          const existing = document.getElementById('google-gis-client-script');
+          if (existing) {
+            if (window.__googleGisReady) {
+              resolve(true);
+              return;
+            }
+            existing.addEventListener('load', () => {
+              window.__googleGisReady = true;
+              resolve(true);
+            }, { once: true });
+            existing.addEventListener('error', () => {
+              googleGisLoadPromise = null;
+              resolve(false);
+            }, { once: true });
+            return;
+          }
+
+          const script = document.createElement('script');
+          script.id = 'google-gis-client-script';
+          script.src = 'https://accounts.google.com/gsi/client';
+          script.async = true;
+          script.defer = true;
+          script.onload = () => {
+            window.__googleGisReady = true;
+            resolve(true);
+          };
+          script.onerror = () => {
+            googleGisLoadPromise = null;
+            resolve(false);
+          };
+          document.head.appendChild(script);
+        } catch (err) {
+          googleGisLoadPromise = null;
+          resolve(false);
+        }
+      });
+      return googleGisLoadPromise;
+    }
 
     function loadDriveConfig() {
       let saved = {};
@@ -5172,11 +5396,11 @@
 
       clearTimeout(driveAutoSyncTimer);
       if (immediate) {
-        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false });
+        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false }).catch(() => {});
         return;
       }
       driveAutoSyncTimer = setTimeout(() => {
-        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false });
+        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false }).catch(() => {});
       }, 900);
     }
 
@@ -5185,8 +5409,10 @@
       saveDriveConfig({ clientId: cleaned });
       driveTokenClient = null;
       driveCloudFileId = null;
-      if (cleaned) {
-        initGoogleTokenClient();
+      if (cleaned && isSupportedDriveOrigin()) {
+        ensureGoogleGisLoaded().then((loaded) => {
+          if (loaded) initGoogleTokenClient();
+        }).catch(() => {});
       }
       syncDriveUI();
     }
@@ -5199,7 +5425,7 @@
     function handleHeaderDriveButtonClick() {
       const cfg = loadDriveConfig();
       if (hasValidDriveToken()) {
-        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true });
+        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true }).catch(() => {});
         return;
       }
       if (!cfg.clientId) {
@@ -5220,14 +5446,17 @@
         return;
       }
 
-      if (window.location.protocol === 'file:') {
+      if (!isSupportedDriveOrigin()) {
         switchTab('letterhead');
         showToast('Google Drive sign-in requires http:// or https:// (such as GitHub Pages)', 'error');
         return;
       }
 
       if (!driveTokenClient && !initGoogleTokenClient()) {
-        showToast('Google Sign-In script is still loading — please try again in 1 second', 'info');
+        showToast('Loading Google Sign-In... please click Connect again in 1 second', 'info');
+        ensureGoogleGisLoaded().then((loaded) => {
+          if (loaded) initGoogleTokenClient();
+        }).catch(() => {});
         return;
       }
 
@@ -5279,20 +5508,25 @@
           client_id: cfg.clientId,
           scope: DRIVE_SCOPE,
           callback: async (tokenResponse) => {
-            if (!tokenResponse || tokenResponse.error) {
-              setDriveStatusBadge('needs_auth', 'Resume Drive Sync');
-              if (pendingDriveAfterAuth && pendingDriveAfterAuth.interactive) {
-                showToast(`Google sign-in not completed (${tokenResponse ? tokenResponse.error : 'cancelled'})`, 'info');
+            try {
+              if (!tokenResponse || tokenResponse.error) {
+                setDriveStatusBadge('needs_auth', 'Resume Drive Sync');
+                if (pendingDriveAfterAuth && pendingDriveAfterAuth.interactive) {
+                  showToast(`Google sign-in not completed (${tokenResponse ? tokenResponse.error : 'cancelled'})`, 'info');
+                }
+                pendingDriveAfterAuth = null;
+                return;
               }
+              saveDriveSessionToken(tokenResponse.access_token, tokenResponse.expires_in);
+              saveDriveConfig({ wasConnected: true });
+              syncDriveUI();
+              const nextAction = pendingDriveAfterAuth || { mode: 'smart', interactive: false };
               pendingDriveAfterAuth = null;
-              return;
+              await syncWorkspaceWithGoogleDrive(nextAction);
+            } catch (cbErr) {
+              console.warn('Drive auth callback error:', cbErr);
+              pendingDriveAfterAuth = null;
             }
-            saveDriveSessionToken(tokenResponse.access_token, tokenResponse.expires_in);
-            saveDriveConfig({ wasConnected: true });
-            syncDriveUI();
-            const nextAction = pendingDriveAfterAuth || { mode: 'smart', interactive: false };
-            pendingDriveAfterAuth = null;
-            await syncWorkspaceWithGoogleDrive(nextAction);
           }
         });
         return true;
@@ -5304,7 +5538,7 @@
 
     function attemptSilentDriveAutoReconnect() {
       if (driveSilentReconnectAttempted || hasValidDriveToken()) return;
-      if (window.location.protocol === 'file:') return;
+      if (!isSupportedDriveOrigin()) return;
       const cfg = loadDriveConfig();
       if (!cfg.clientId || !cfg.autoSync || !cfg.wasConnected) return;
       if (!driveTokenClient && !initGoogleTokenClient()) return;
@@ -5318,40 +5552,34 @@
       }
     }
 
-    window.onGoogleGisScriptLoaded = function () {
-      const cfg = loadDriveConfig();
-      if (!cfg.clientId) return;
-      const ok = initGoogleTokenClient();
-      if (ok && hasValidDriveToken() && cfg.autoSync) {
-        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
-      } else if (ok && cfg.wasConnected && cfg.autoSync) {
-        attemptSilentDriveAutoReconnect();
-      }
-    };
-
     function initGoogleDriveSync() {
-      const isFileOrigin = window.location.protocol === 'file:';
+      const supportedOrigin = isSupportedDriveOrigin();
       const warnEl = document.getElementById('drive-file-origin-warning');
       if (warnEl) {
-        if (isFileOrigin) warnEl.classList.remove('hidden');
+        if (!supportedOrigin) warnEl.classList.remove('hidden');
         else warnEl.classList.add('hidden');
       }
 
       const originEl = document.getElementById('drive-current-origin-display');
       if (originEl) {
-        originEl.textContent = isFileOrigin ? 'https://your-site.github.io' : window.location.origin;
+        originEl.textContent = supportedOrigin ? window.location.origin : 'https://your-site.github.io';
       }
 
       loadDriveSessionToken();
       const cfg = loadDriveConfig();
-      const gisInitialized = initGoogleTokenClient();
       syncDriveUI();
 
-      if (gisInitialized && hasValidDriveToken() && cfg.autoSync && !isFileOrigin) {
-        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
-      } else if (gisInitialized && cfg.wasConnected && cfg.autoSync && !isFileOrigin) {
-        attemptSilentDriveAutoReconnect();
-      }
+      if (!supportedOrigin || !cfg.clientId) return;
+
+      ensureGoogleGisLoaded().then((loaded) => {
+        if (!loaded) return;
+        const gisInitialized = initGoogleTokenClient();
+        if (gisInitialized && hasValidDriveToken() && cfg.autoSync) {
+          syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false }).catch(() => {});
+        } else if (gisInitialized && cfg.wasConnected && cfg.autoSync) {
+          attemptSilentDriveAutoReconnect();
+        }
+      }).catch(() => {});
     }
 
     // Re-sync across tabs if another tab updates the token or workspace
