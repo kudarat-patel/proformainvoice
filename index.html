@@ -2544,15 +2544,15 @@
                   class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-800" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Billable Days</label>
-                <input type="number" step="any" value="${item.billableDays ?? 30}"
-                  oninput="updateLineItemField(${idx}, 'billableDays', this.value)"
-                  class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-800" />
-              </div>
-              <div>
                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Days in Month</label>
                 <input type="number" step="1" min="1" max="31" value="${item.totalDaysInMonth ?? 30}"
                   oninput="updateLineItemField(${idx}, 'totalDaysInMonth', this.value)"
+                  class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Billable Days</label>
+                <input type="number" step="any" value="${item.billableDays ?? 30}"
+                  oninput="updateLineItemField(${idx}, 'billableDays', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-800" />
               </div>
             </div>
