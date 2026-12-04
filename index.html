@@ -442,167 +442,74 @@
             </div>
           </div>
 
-          <!-- Line Items Card -->
+          <!-- Invoice Font Resizer Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold text-slate-800">Line Items</h2>
-                <p class="text-[11px] text-slate-500">Choose Monthly Proration, Hourly Rate, or Fixed Amount per item</p>
+                <h2 class="text-sm font-bold text-slate-800">Invoice Font Resizer</h2>
+                <p class="text-[11px] text-slate-500">Scale all invoice text proportionally or fine-tune individual sections (syncs to PDF, Print &amp; Word)</p>
               </div>
-              <button type="button" onclick="addLineItem()"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-                + Add Item
+              <button type="button" onclick="resetFontSizes()"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                Reset Fonts
               </button>
             </div>
 
-            <div id="items-editor-list" class="space-y-3"></div>
-          </div>
-
-          <!-- Calculation & Table Options Card -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Calculation &amp; Table Options</h2>
-            <div class="divide-y divide-slate-100">
-              <label for="opt-round-line-items" class="flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-                <span class="text-sm text-slate-800">Round line items to minimum whole (floor: e.g. 10.6 → 10)</span>
-                <input type="checkbox" id="opt-round-line-items"
-                  onchange="handleCalculationOptionChange('roundLineItemsFloor', this.checked)"
-                  class="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus:ring-blue-500 cursor-pointer shrink-0" />
-              </label>
-
-              <label for="opt-round-grand-total" class="flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-                <span class="text-sm text-slate-800">Round final grand total to nearest whole number</span>
-                <input type="checkbox" id="opt-round-grand-total"
-                  onchange="handleCalculationOptionChange('roundGrandTotalNearest', this.checked)"
-                  class="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus:ring-blue-500 cursor-pointer shrink-0" />
-              </label>
-
-              <label for="opt-show-taxable" class="flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-                <span class="text-sm text-slate-800 flex flex-wrap items-center gap-2">
-                  <span>Show &quot;Taxable Amount&quot; row in table</span>
-                  <span id="opt-taxable-auto-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Auto</span>
-                </span>
-                <input type="checkbox" id="opt-show-taxable" checked
-                  onchange="handleCalculationOptionChange('showTaxableRow', this.checked)"
-                  class="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus:ring-blue-500 cursor-pointer shrink-0" />
-              </label>
-
-              <label for="opt-show-zero-gst" class="flex items-center justify-between gap-3 py-2 cursor-pointer select-none">
-                <span class="text-sm text-slate-800">Show &quot;GST @ 0%&quot; row when No GST is selected</span>
-                <input type="checkbox" id="opt-show-zero-gst"
-                  onchange="handleCalculationOptionChange('showZeroGstRow', this.checked)"
-                  class="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus:ring-blue-500 cursor-pointer shrink-0" />
-              </label>
-            </div>
-          </div>
-
-          <!-- LUT & Footer Notes Card -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <h2 class="text-sm font-bold text-slate-800">LUT / Export Declaration &amp; Notes</h2>
-            <div>
-              <label for="input-lut-note" class="block text-xs font-semibold text-slate-600 mb-1">LUT / Declaration Line</label>
-              <input type="text" id="input-lut-note" oninput="handleInvoiceFieldChange('lutNote', this.value)"
-                placeholder="e.g. Supply meant for export under LUT without payment of IGST."
-                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="input-notes" class="block text-xs font-semibold text-slate-600 mb-1">Additional Notes</label>
-              <textarea id="input-notes" rows="2" oninput="handleInvoiceFieldChange('notes', this.value)"
-                placeholder="Optional payment or project notes..."
-                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============================================================== -->
-        <!-- SECTION 2: CLIENTS DIRECTORY, CLIENT BIN & MONTHLY INVOICES     -->
-        <!-- ============================================================== -->
-        <section id="panel-clients" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Clients &amp; Saved Month-wise Invoices</h2>
-              <p class="text-xs text-slate-500">Manage client presets, copy monthly invoices, or restore deleted clients from the 30-day Bin</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="btn-toggle-clients-bin-view" onclick="toggleClientsBinView()"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                <span id="clients-bin-btn-label">Client Bin (0)</span>
-              </button>
-              <button type="button" onclick="openClientModal(false)"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-                + Add New Client
-              </button>
-            </div>
-          </div>
-          <div id="clients-month-clipboard"></div>
-          <div id="clients-bin-container" class="hidden space-y-3"></div>
-          <div id="clients-directory-container" class="space-y-4"></div>
-        </section>
-
-        <!-- ============================================================== -->
-        <!-- SECTION 3: MONTH-WISE INVOICES CROSS-CLIENT LEDGER & BIN        -->
-        <!-- ============================================================== -->
-        <section id="panel-months" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Month-wise Invoices Ledger</h2>
-              <p class="text-xs text-slate-500">Copy invoices monthly, paste to next month, or manage deleted invoices in the 30-day Bin</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="btn-toggle-bin-view" onclick="toggleMonthsBinView()"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                <span id="months-bin-btn-label">Invoice Bin (0)</span>
-              </button>
-              <button type="button" onclick="exportLedgerCSV()"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
-                Export CSV
-              </button>
-            </div>
-          </div>
-          <div id="months-month-clipboard"></div>
-          <div id="months-bin-container" class="hidden space-y-3"></div>
-          <div id="months-ledger-container" class="space-y-4"></div>
-        </section>
-
-        <!-- ============================================================== -->
-        <!-- SECTION 4: LETTERHEAD, ALIGNMENT, BILL FROM & DRIVE BACKUP     -->
-        <!-- ============================================================== -->
-        <section id="panel-letterhead" class="hidden space-y-4">
-          <!-- Banner Uploads -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-            <div>
-              <h2 class="text-sm font-bold text-slate-800">Letterhead Header &amp; Footer Banners</h2>
-              <p class="text-xs text-slate-500">Uploaded banners appear in A4 Preview, Print, PDF, and native Word (.docx) Header/Footer</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Header Upload -->
-              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-700">Header Banner</span>
-                  <button type="button" onclick="clearLetterheadImage('headerImg')" class="text-[11px] font-semibold text-rose-600 hover:underline">Remove</button>
+            <!-- Overall Font Scale Bar -->
+            <div class="p-3 rounded-xl border border-indigo-100 bg-indigo-50/40 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-800">Overall Invoice Font Scale</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="nudgeFontScale(-5)" title="Decrease all invoice fonts by 5%"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition">
+                    A−
+                  </button>
+                  <input type="number" id="align-fontScale" min="65" max="160" step="1"
+                    oninput="updateAlignmentVal('fontScale', this.value)"
+                    class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-center text-slate-900" />
+                  <span class="text-xs font-semibold text-slate-500">%</span>
+                  <button type="button" onclick="nudgeFontScale(5)" title="Increase all invoice fonts by 5%"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition">
+                    A+
+                  </button>
                 </div>
-                <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'headerImg')"
-                  class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
-                <p id="header-upload-status" class="text-[11px] text-slate-500">No header image uploaded</p>
-                <img id="header-thumb-preview" alt="Header preview" class="hidden max-h-14 rounded border border-slate-200 bg-white p-1" />
               </div>
+              <input type="range" id="align-fontScale-range" min="65" max="160" step="1"
+                oninput="updateAlignmentVal('fontScale', this.value)"
+                class="w-full accent-indigo-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg" />
+            </div>
 
-              <!-- Footer Upload -->
-              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-700">Footer Banner</span>
-                  <button type="button" onclick="clearLetterheadImage('footerImg')" class="text-[11px] font-semibold text-rose-600 hover:underline">Remove</button>
-                </div>
-                <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'footerImg')"
-                  class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
-                <p id="footer-upload-status" class="text-[11px] text-slate-500">No footer image uploaded</p>
-                <img id="footer-thumb-preview" alt="Footer preview" class="hidden max-h-14 rounded border border-slate-200 bg-white p-1" />
+            <!-- Section-Specific Base Font Sizes (px) -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Heading (px)</label>
+                <input type="number" id="align-headingFontSize" min="10" max="36" step="0.5"
+                  oninput="updateAlignmentVal('headingFontSize', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Client &amp; Bank (px)</label>
+                <input type="number" id="align-metaFontSize" min="8" max="24" step="0.5"
+                  oninput="updateAlignmentVal('metaFontSize', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Table Items (px)</label>
+                <input type="number" id="align-tableFontSize" min="8" max="24" step="0.5"
+                  oninput="updateAlignmentVal('tableFontSize', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Total Row (px)</label>
+                <input type="number" id="align-totalFontSize" min="9" max="28" step="0.5"
+                  oninput="updateAlignmentVal('totalFontSize', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">LUT &amp; Notes (px)</label>
+                <input type="number" id="align-notesFontSize" min="8" max="22" step="0.5"
+                  oninput="updateAlignmentVal('notesFontSize', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
               </div>
             </div>
           </div>
@@ -950,12 +857,32 @@
             <span class="text-xs font-bold text-slate-800">Live A4 Sheet Preview (210mm × 297mm)</span>
             <span class="text-[11px] text-slate-400 hidden sm:inline">Click any heading or label on the sheet to edit inline</span>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <label for="preview-header-title-gap" class="font-semibold text-slate-600">Header → Title Gap:</label>
-            <input type="number" id="preview-header-title-gap" min="-150" max="200"
-              oninput="updateAlignmentVal('headerToTitleGap', this.value)"
-              class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
-            <span class="text-slate-400">px</span>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <!-- Quick Invoice Font Resizer -->
+            <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+              <span class="font-semibold text-slate-600 mr-0.5">Font:</span>
+              <button type="button" onclick="nudgeFontScale(-5)" title="Decrease invoice font size"
+                class="px-1.5 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-800 transition">
+                A−
+              </button>
+              <input type="number" id="preview-font-scale" min="65" max="160" step="1"
+                oninput="updateAlignmentVal('fontScale', this.value)"
+                class="w-12 rounded-md border border-slate-300 bg-white px-1 py-0.5 text-xs font-bold text-center text-slate-800" />
+              <span class="text-slate-400 text-[11px]">%</span>
+              <button type="button" onclick="nudgeFontScale(5)" title="Increase invoice font size"
+                class="px-1.5 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-800 transition">
+                A+
+              </button>
+            </div>
+
+            <!-- Quick Header -> Title Gap -->
+            <div class="flex items-center gap-1.5">
+              <label for="preview-header-title-gap" class="font-semibold text-slate-600">Header → Title Gap:</label>
+              <input type="number" id="preview-header-title-gap" min="-150" max="200"
+                oninput="updateAlignmentVal('headerToTitleGap', this.value)"
+                class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+              <span class="text-slate-400">px</span>
+            </div>
           </div>
         </div>
 
@@ -980,7 +907,7 @@
               </div>
 
               <!-- Two-Column Metadata & Bank Grid -->
-              <div class="flex justify-between items-start gap-6 mb-5 text-[13px] leading-normal">
+              <div id="sheet-meta-grid" class="flex justify-between items-start gap-6 mb-5 text-[13px] leading-normal">
                 <!-- Left Column: Invoice Number & Bill To -->
                 <div id="sheet-left-meta-col" class="flex-1 min-w-0">
                   <div id="sheet-inv-no-block">
@@ -1004,7 +931,7 @@
 
                 <!-- Right Column: Date, Bill From & Bank Details -->
                 <div id="sheet-right-meta-col" class="shrink-0 ml-auto">
-                  <table class="w-auto ml-auto text-[13px] leading-normal border-collapse">
+                  <table id="sheet-right-meta-table" class="w-auto ml-auto text-[13px] leading-normal border-collapse">
                     <tbody id="sheet-right-meta-tbody">
                       <tr>
                         <td class="pb-0.5 pr-2.5 font-bold text-slate-900 align-top whitespace-nowrap text-left">
@@ -1018,7 +945,7 @@
               </div>
 
               <!-- Full-Bordered 3-Column Table with Integrated Totals -->
-              <table class="invoice-bordered-table">
+              <table id="sheet-invoice-table" class="invoice-bordered-table">
                 <thead>
                   <tr>
                     <th style="width: 11%;">Sr.<br />No.</th>
@@ -1457,7 +1384,13 @@
       rightMetaY: 0,
       rightMetaColGap: 10,
       rightMetaRowGap: 2,
-      rightMetaValWidth: 135
+      rightMetaValWidth: 135,
+      fontScale: 100,
+      headingFontSize: 19,
+      metaFontSize: 13,
+      tableFontSize: 13.5,
+      totalFontSize: 15,
+      notesFontSize: 12
     };
 
     const DEFAULT_LABELS = {
@@ -1988,7 +1921,7 @@
       const firstLine = `<div class="font-bold text-slate-900">${escapeHtml(lines[0])}</div>`;
       if (lines.length === 1) return firstLine;
       const restLines = lines.slice(1).map(l =>
-        `<div class="text-slate-600 text-[12.5px] mt-0.5">${l.trim() ? escapeHtml(l) : '&nbsp;'}</div>`
+        `<div style="font-size: 0.92em;" class="text-slate-600 mt-0.5">${l.trim() ? escapeHtml(l) : '&nbsp;'}</div>`
       ).join('');
       return firstLine + restLines;
     }
@@ -3789,7 +3722,11 @@
     function updateAlignmentVal(key, rawVal) {
       const state = ensureWorkspaceState();
       if (!state.alignment) state.alignment = { ...DEFAULT_ALIGNMENT };
-      state.alignment[key] = rawVal === '' ? 0 : Number(rawVal);
+      let val = rawVal === '' ? (key === 'fontScale' ? 100 : 0) : Number(rawVal);
+      if (key === 'fontScale') {
+        val = Math.min(160, Math.max(65, val || 100));
+      }
+      state.alignment[key] = val;
       persistWorkspaceState();
       syncLetterheadAndAlignmentUI();
       renderA4Sheet();
@@ -3802,6 +3739,40 @@
       persistWorkspaceState();
       syncLetterheadAndAlignmentUI();
       renderA4Sheet();
+    }
+
+    function nudgeFontScale(delta) {
+      const state = ensureWorkspaceState();
+      if (!state.alignment) state.alignment = { ...DEFAULT_ALIGNMENT };
+      const current = Number(state.alignment.fontScale) || 100;
+      const next = Math.min(160, Math.max(65, current + delta));
+      state.alignment.fontScale = next;
+      persistWorkspaceState();
+      syncLetterheadAndAlignmentUI();
+      renderA4Sheet();
+    }
+
+    function resetFontSizes() {
+      requestConfirmation({
+        title: 'Reset Invoice Font Sizes?',
+        message: 'Restore the overall font scale (100%) and all section font sizes back to their defaults?',
+        confirmLabel: 'Reset Fonts',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          if (!state.alignment) state.alignment = { ...DEFAULT_ALIGNMENT };
+          state.alignment.fontScale = DEFAULT_ALIGNMENT.fontScale;
+          state.alignment.headingFontSize = DEFAULT_ALIGNMENT.headingFontSize;
+          state.alignment.metaFontSize = DEFAULT_ALIGNMENT.metaFontSize;
+          state.alignment.tableFontSize = DEFAULT_ALIGNMENT.tableFontSize;
+          state.alignment.totalFontSize = DEFAULT_ALIGNMENT.totalFontSize;
+          state.alignment.notesFontSize = DEFAULT_ALIGNMENT.notesFontSize;
+          persistWorkspaceState({ immediateDriveSync: true });
+          syncLetterheadAndAlignmentUI();
+          renderA4Sheet();
+          showToast('Reset invoice font sizes to defaults', 'info');
+        }
+      });
     }
 
     function resetAlignmentDefaults() {
@@ -4018,6 +3989,16 @@
         quickGapInp.value = align.headerToTitleGap;
       }
 
+      const quickFontInp = document.getElementById('preview-font-scale');
+      if (quickFontInp && document.activeElement !== quickFontInp) {
+        quickFontInp.value = align.fontScale ?? 100;
+      }
+
+      const fontRangeInp = document.getElementById('align-fontScale-range');
+      if (fontRangeInp && document.activeElement !== fontRangeInp) {
+        fontRangeInp.value = align.fontScale ?? 100;
+      }
+
       const headerStatus = document.getElementById('header-upload-status');
       const headerThumb = document.getElementById('header-thumb-preview');
       if (headerStatus && headerThumb) {
@@ -4096,9 +4077,35 @@
       }
 
       // Inline-Editable Heading & Labels
+      const fontScale = Math.min(160, Math.max(65, Number(align.fontScale) || 100)) / 100;
+      const effHeadingPx = Math.round(((Number(align.headingFontSize) || 19) * fontScale) * 10) / 10;
+      const effMetaPx = Math.round(((Number(align.metaFontSize) || 13) * fontScale) * 10) / 10;
+      const effClientSubMetaPx = Math.max(8, Math.round((effMetaPx * 0.92) * 10) / 10);
+      const effTablePx = Math.round(((Number(align.tableFontSize) || 13.5) * fontScale) * 10) / 10;
+      const effTotalPx = Math.round(((Number(align.totalFontSize) || 15) * fontScale) * 10) / 10;
+      const effNotesPx = Math.round(((Number(align.notesFontSize) || 12) * fontScale) * 10) / 10;
+
       const headingEl = document.getElementById('sheet-heading');
-      if (headingEl && document.activeElement !== headingEl) {
-        headingEl.textContent = (labels.heading || DEFAULT_LABELS.heading).toUpperCase();
+      if (headingEl) {
+        headingEl.style.fontSize = `${effHeadingPx}px`;
+        if (document.activeElement !== headingEl) {
+          headingEl.textContent = (labels.heading || DEFAULT_LABELS.heading).toUpperCase();
+        }
+      }
+
+      const metaGridEl = document.getElementById('sheet-meta-grid');
+      if (metaGridEl) {
+        metaGridEl.style.fontSize = `${effMetaPx}px`;
+      }
+
+      const rightMetaTableEl = document.getElementById('sheet-right-meta-table');
+      if (rightMetaTableEl) {
+        rightMetaTableEl.style.fontSize = `${effMetaPx}px`;
+      }
+
+      const invoiceTableEl = document.getElementById('sheet-invoice-table');
+      if (invoiceTableEl) {
+        invoiceTableEl.style.fontSize = `${effTablePx}px`;
       }
 
       const lblInvNoEl = document.getElementById('sheet-lbl-invNo');
@@ -4136,6 +4143,7 @@
 
       const clientMetaEl = document.getElementById('sheet-client-meta');
       if (clientMetaEl) {
+        clientMetaEl.style.fontSize = `${effClientSubMetaPx}px`;
         const metaParts = [];
         if (inv.clientTaxId) metaParts.push(`GSTIN / Tax ID: ${inv.clientTaxId}`);
         if (inv.clientEmail) metaParts.push(`Email: ${inv.clientEmail}`);
@@ -4234,8 +4242,8 @@
 
         rowsHtml += `
           <tr class="total-row">
-            <td colspan="2" class="text-center font-extrabold text-slate-900">Total Amount</td>
-            <td class="text-center font-extrabold text-slate-900 whitespace-nowrap">${formatMoney(totals.grandTotal, inv.currency)}</td>
+            <td colspan="2" style="font-size: ${effTotalPx}px;" class="text-center font-extrabold text-slate-900">Total Amount</td>
+            <td style="font-size: ${effTotalPx}px;" class="text-center font-extrabold text-slate-900 whitespace-nowrap">${formatMoney(totals.grandTotal, inv.currency)}</td>
           </tr>
         `;
 
@@ -4244,11 +4252,13 @@
 
       const lutEl = document.getElementById('sheet-lut-note');
       if (lutEl) {
+        lutEl.style.fontSize = `${effNotesPx}px`;
         lutEl.textContent = inv.lutNote || '';
       }
 
       const notesEl = document.getElementById('sheet-notes');
       if (notesEl) {
+        notesEl.style.fontSize = `${effNotesPx}px`;
         notesEl.textContent = inv.notes || '';
       }
     }
@@ -4467,7 +4477,17 @@
         const docRightValW = Math.max(1200, (Number(align.rightMetaValWidth) || 135) * 15);
         const docRowAfterTwips = Math.max(0, (Number(align.rightMetaRowGap) || 2) * 15);
 
-        const singleLineCellP = (text, bold = false, alignDir = 'left', szHalfPts = 20) => `
+        const docFontScale = Math.min(160, Math.max(65, Number(align.fontScale) || 100)) / 100;
+        const pxToHalfPts = (px, minHp = 12) => Math.max(minHp, Math.round(px * docFontScale * 1.5));
+        const docHeadingHp = pxToHalfPts(Number(align.headingFontSize) || 19, 18);
+        const docMetaHp = pxToHalfPts(Number(align.metaFontSize) || 13, 14);
+        const docMetaSubHp = Math.max(12, Math.round(docMetaHp * 0.9));
+        const docTableHp = pxToHalfPts(Number(align.tableFontSize) || 13.5, 14);
+        const docTableSubHp = Math.max(12, Math.round(docTableHp * 0.9));
+        const docTotalHp = pxToHalfPts(Number(align.totalFontSize) || 15, 16);
+        const docNotesHp = pxToHalfPts(Number(align.notesFontSize) || 12, 13);
+
+        const singleLineCellP = (text, bold = false, alignDir = 'left', szHalfPts = docTableHp) => `
           <w:p>
             <w:pPr><w:jc w:val="${alignDir}"/><w:spacing w:before="0" w:after="0"/></w:pPr>
             <w:r>
@@ -4477,7 +4497,7 @@
           </w:p>
         `;
 
-        const dateOrdinalCellP = (dateStr, szHalfPts = 20) => {
+        const dateOrdinalCellP = (dateStr, szHalfPts = docMetaHp) => {
           const parts = String(dateStr || '').split(/\b(\d{1,2})(st|nd|rd|th)\b/gi);
           let runsXml = '';
           for (let i = 0; i < parts.length; i += 3) {
@@ -4529,7 +4549,7 @@
             <w:p>
               <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
               <w:r>
-                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : ''}<w:sz w:val="${idx === 0 ? 20 : 18}"/><w:szCs w:val="${idx === 0 ? 20 : 18}"/></w:rPr>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : ''}<w:sz w:val="${idx === 0 ? docTableHp : docTableSubHp}"/><w:szCs w:val="${idx === 0 ? docTableHp : docTableSubHp}"/></w:rPr>
                 <w:t xml:space="preserve">${escapeXml(line)}</w:t>
               </w:r>
             </w:p>
@@ -4560,7 +4580,7 @@
                 <w:tcW w:w="${docRightLabelW}" w:type="dxa"/>
                 <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar>
               </w:tcPr>
-              ${singleLineCellP(labelText, true, 'left', 20)}
+              ${singleLineCellP(labelText, true, 'left', docMetaHp)}
             </w:tc>
             <w:tc>
               <w:tcPr>
@@ -4575,9 +4595,9 @@
         const visibleSet = getEffectiveVisibleCompanyFieldIds(inv);
         const visibleFields = state.companyFields.filter(f => visibleSet.has(f.id));
         const bankRowsXml =
-          borderlessMetaRowXml(labels.dateLabel || DEFAULT_LABELS.dateLabel, dateOrdinalCellP(inv.displayDate || '', 20)) +
+          borderlessMetaRowXml(labels.dateLabel || DEFAULT_LABELS.dateLabel, dateOrdinalCellP(inv.displayDate || '', docMetaHp)) +
           visibleFields.map(f =>
-            borderlessMetaRowXml(formatMetadataLabelWithColon(f.label), singleLineCellP(f.value || '', Boolean(f.boldValue), 'left', 20))
+            borderlessMetaRowXml(formatMetadataLabelWithColon(f.label), singleLineCellP(f.value || '', Boolean(f.boldValue), 'left', docMetaHp))
           ).join('');
 
         const entries = [];
@@ -4662,9 +4682,9 @@
 
         const itemsRowsXml = inv.items.map((item, idx) => `
           <w:tr>
-            ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', 20), 'center', 'top', 1, 140)}
+            ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', docTableHp), 'center', 'top', 1, 140)}
             ${tableCellXml(6400, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', 20), 'center', 'top', 1, 140)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', docTableHp), 'center', 'top', 1, 140)}
           </w:tr>
         `).join('');
 
@@ -4672,41 +4692,41 @@
         if (totals.calcOpts.showTaxableRow) {
           summaryRowsXml += `
             <w:tr>
-              ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', 20), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', 20), 'center', 'center', 1, 110)}
+              ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
             </w:tr>
           `;
         }
         if (totals.effectiveGstMode === 'IGST') {
           summaryRowsXml += `
             <w:tr>
-              ${tableCellXml(7400, singleLineCellP('IGST @ 18%', true, 'center', 20), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', 20), 'center', 'center', 1, 110)}
+              ${tableCellXml(7400, singleLineCellP('IGST @ 18%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
             </w:tr>
           `;
         } else if (totals.effectiveGstMode === 'CGST_SGST') {
           summaryRowsXml += `
             <w:tr>
-              ${tableCellXml(7400, singleLineCellP('CGST @ 9%', true, 'center', 20), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', 20), 'center', 'center', 1, 110)}
+              ${tableCellXml(7400, singleLineCellP('CGST @ 9%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
             </w:tr>
             <w:tr>
-              ${tableCellXml(7400, singleLineCellP('SGST @ 9%', true, 'center', 20), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', 20), 'center', 'center', 1, 110)}
+              ${tableCellXml(7400, singleLineCellP('SGST @ 9%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
             </w:tr>
           `;
         } else if (totals.calcOpts.showZeroGstRow) {
           summaryRowsXml += `
             <w:tr>
-              ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', 20), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center', 20), 'center', 'center', 1, 110)}
+              ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+              ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
             </w:tr>
           `;
         }
         summaryRowsXml += `
           <w:tr>
-            ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', 22), 'center', 'center', 2, 150)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', 22), 'center', 'center', 1, 150)}
+            ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', docTotalHp), 'center', 'center', 2, 150)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', docTotalHp), 'center', 'center', 1, 150)}
           </w:tr>
         `;
 
@@ -4719,7 +4739,7 @@
               <w:p>
                 <w:pPr><w:jc w:val="center"/><w:spacing w:before="${topGapTwips}" w:after="240"/></w:pPr>
                 <w:r>
-                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>
+                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docHeadingHp}"/><w:szCs w:val="${docHeadingHp}"/></w:rPr>
                   <w:t xml:space="preserve">${escapeXml((labels.heading || DEFAULT_LABELS.heading).toUpperCase())}</w:t>
                 </w:r>
               </w:p>
@@ -4737,18 +4757,18 @@
                   <w:tc>
                     <w:tcPr><w:tcW w:w="${docLeftColW}" w:type="dxa"/></w:tcPr>
                     <w:p><w:pPr><w:spacing w:before="0" w:after="${docInvToBillAfterTwips}"/></w:pPr>
-                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>
+                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
                         <w:t xml:space="preserve">${escapeXml(labels.invoiceNumberLabel)} ${escapeXml(inv.invoiceNumber)}</w:t>
                       </w:r>
                     </w:p>
                     <w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>
-                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>
+                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
                         <w:t xml:space="preserve">${escapeXml(labels.billToLabel)}</w:t>
                       </w:r>
                     </w:p>
-                    ${multilineParagraphsXml((inv.clientName || '').toUpperCase(), true, 20)}
-                    ${multilineParagraphsXml(inv.clientAddress || '', false, 20)}
-                    ${inv.clientTaxId ? multilineParagraphsXml(`GSTIN / Tax ID: ${inv.clientTaxId}`, false, 18) : ''}
+                    ${multilineParagraphsXml((inv.clientName || '').toUpperCase(), true, docMetaHp)}
+                    ${multilineParagraphsXml(inv.clientAddress || '', false, docMetaHp)}
+                    ${inv.clientTaxId ? multilineParagraphsXml(`GSTIN / Tax ID: ${inv.clientTaxId}`, false, docMetaSubHp) : ''}
                   </w:tc>
                   <w:tc>
                     <w:tcPr><w:tcW w:w="${docRightColW}" w:type="dxa"/></w:tcPr>
@@ -4784,9 +4804,9 @@
                   </w:tblBorders>
                 </w:tblPr>
                 <w:tr>
-                  ${tableCellXml(1000, multilineParagraphsXml('Sr.\nNo.', true, 20), 'center', 'center')}
-                  ${tableCellXml(6400, singleLineCellP('Description', true, 'center'), 'center', 'center')}
-                  ${tableCellXml(2400, singleLineCellP(amountHeaderLabel, true, 'center'), 'center', 'center')}
+                  ${tableCellXml(1000, multilineParagraphsXml('Sr.\nNo.', true, docTableHp), 'center', 'center')}
+                  ${tableCellXml(6400, singleLineCellP('Description', true, 'center', docTableHp), 'center', 'center')}
+                  ${tableCellXml(2400, singleLineCellP(amountHeaderLabel, true, 'center', docTableHp), 'center', 'center')}
                 </w:tr>
                 ${itemsRowsXml}
                 ${summaryRowsXml}
@@ -4794,12 +4814,12 @@
 
               ${inv.lutNote ? `
                 <w:p><w:pPr><w:spacing w:before="220" w:after="60"/></w:pPr>
-                  <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr>
+                  <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${docNotesHp}"/><w:szCs w:val="${docNotesHp}"/></w:rPr>
                     <w:t xml:space="preserve">${escapeXml(inv.lutNote)}</w:t>
                   </w:r>
                 </w:p>` : ''}
 
-              ${inv.notes ? multilineParagraphsXml(inv.notes, false, 19) : ''}
+              ${inv.notes ? multilineParagraphsXml(inv.notes, false, docNotesHp) : ''}
 
               <w:sectPr>
                 ${sectPrHeaderFooterRefs}
