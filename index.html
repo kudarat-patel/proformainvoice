@@ -349,11 +349,20 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-sm font-bold text-slate-800">Client &amp; Invoice Details</h2>
+                <h2 id="form-title-cardTitle" contenteditable="true"
+                  oninput="syncFormTitle('cardTitle', this.innerText)"
+                  onblur="syncFormTitle('cardTitle', this.innerText)"
+                  title="Click to rename title"
+                  class="text-sm font-bold text-slate-800 px-1 py-0.5">Client &amp; Invoice Details</h2>
                 <span id="invoice-record-status-badge"
                   class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"></span>
               </div>
               <div class="flex items-center gap-1.5">
+                <button type="button" onclick="resetFormTitles()"
+                  title="Restore default field titles"
+                  class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                  Reset Titles
+                </button>
                 <button type="button" onclick="openClientModal(false)"
                   class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
                   + New Client
@@ -368,7 +377,12 @@
             <!-- Single Smart Bill To Client Input with Autocomplete Dropdown -->
             <div class="relative">
               <label for="input-client-name" class="block text-xs font-semibold text-slate-600 mb-1">
-                Bill To (Client Name) <span class="font-normal text-slate-400">— type to search presets or auto-create</span>
+                <span id="form-title-clientName" contenteditable="true"
+                  oninput="syncFormTitle('clientName', this.innerText)"
+                  onblur="syncFormTitle('clientName', this.innerText)"
+                  title="Click to rename title"
+                  class="px-0.5">Bill To (Client Name)</span>
+                <span class="font-normal text-slate-400">— type to search presets or auto-create</span>
               </label>
               <input type="text" id="input-client-name" autocomplete="off"
                 oninput="handleClientNameInput(this.value)"
@@ -382,7 +396,13 @@
             </div>
 
             <div>
-              <label for="input-client-address" class="block text-xs font-semibold text-slate-600 mb-1">Client Address</label>
+              <label for="input-client-address" class="block text-xs font-semibold text-slate-600 mb-1">
+                <span id="form-title-clientAddress" contenteditable="true"
+                  oninput="syncFormTitle('clientAddress', this.innerText)"
+                  onblur="syncFormTitle('clientAddress', this.innerText)"
+                  title="Click to rename title"
+                  class="px-0.5">Client Address</span>
+              </label>
               <textarea id="input-client-address" rows="2" oninput="handleInvoiceFieldChange('clientAddress', this.value)"
                 placeholder="Street, City, State, Country"
                 class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
@@ -390,13 +410,25 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="input-client-tax" class="block text-xs font-semibold text-slate-600 mb-1">GSTIN / Tax ID (Optional)</label>
+                <label for="input-client-tax" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-clientTaxId" contenteditable="true"
+                    oninput="syncFormTitle('clientTaxId', this.innerText)"
+                    onblur="syncFormTitle('clientTaxId', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">GSTIN / Tax ID (Optional)</span>
+                </label>
                 <input type="text" id="input-client-tax" oninput="handleInvoiceFieldChange('clientTaxId', this.value)"
                   placeholder="e.g. 22AAAAA0000A1Z5"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
-                <label for="input-client-email" class="block text-xs font-semibold text-slate-600 mb-1">Client Email (Optional)</label>
+                <label for="input-client-email" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-clientEmail" contenteditable="true"
+                    oninput="syncFormTitle('clientEmail', this.innerText)"
+                    onblur="syncFormTitle('clientEmail', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Client Email (Optional)</span>
+                </label>
                 <input type="email" id="input-client-email" oninput="handleInvoiceFieldChange('clientEmail', this.value)"
                   placeholder="billing@client.com"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -405,19 +437,37 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div>
-                <label for="input-invoice-number" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Number <span class="text-rose-500">*</span></label>
+                <label for="input-invoice-number" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-invoiceNumber" contenteditable="true"
+                    oninput="syncFormTitle('invoiceNumber', this.innerText)"
+                    onblur="syncFormTitle('invoiceNumber', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Invoice Number</span> <span class="text-rose-500">*</span>
+                </label>
                 <input type="text" id="input-invoice-number" oninput="handleInvoiceFieldChange('invoiceNumber', this.value)"
                   placeholder="#INV_001"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <p id="invoice-number-validation-msg" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
               </div>
               <div>
-                <label for="input-invoice-date" class="block text-xs font-semibold text-slate-600 mb-1">Invoice Date</label>
+                <label for="input-invoice-date" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-invoiceDate" contenteditable="true"
+                    oninput="syncFormTitle('invoiceDate', this.innerText)"
+                    onblur="syncFormTitle('invoiceDate', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Invoice Date</span>
+                </label>
                 <input type="date" id="input-invoice-date" onchange="handleInvoiceDatePicker(this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
-                <label for="input-display-date" class="block text-xs font-semibold text-slate-600 mb-1">Formatted Sheet Date</label>
+                <label for="input-display-date" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-displayDate" contenteditable="true"
+                    oninput="syncFormTitle('displayDate', this.innerText)"
+                    onblur="syncFormTitle('displayDate', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Formatted Sheet Date</span>
+                </label>
                 <input type="text" id="input-display-date" oninput="handleInvoiceFieldChange('displayDate', this.value)"
                   placeholder="1st Jan, 2027"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -426,7 +476,13 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="input-currency" class="block text-xs font-semibold text-slate-600 mb-1">Currency</label>
+                <label for="input-currency" class="block text-xs font-semibold text-slate-600 mb-1">
+                  <span id="form-title-currency" contenteditable="true"
+                    oninput="syncFormTitle('currency', this.innerText)"
+                    onblur="syncFormTitle('currency', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Currency</span>
+                </label>
                 <select id="input-currency" onchange="handleInvoiceFieldChange('currency', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option value="INR">INR (Amount in Rs / ₹)</option>
@@ -435,7 +491,11 @@
               </div>
               <div>
                 <label for="input-gst-mode" class="block text-xs font-semibold text-slate-600 mb-1">
-                  Tax / GST Mode <span id="gst-usd-hint" class="hidden font-normal text-indigo-600">(No tax applicable for USD)</span>
+                  <span id="form-title-gstMode" contenteditable="true"
+                    oninput="syncFormTitle('gstMode', this.innerText)"
+                    onblur="syncFormTitle('gstMode', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Tax / GST Mode</span> <span id="gst-usd-hint" class="hidden font-normal text-indigo-600">(No tax applicable for USD)</span>
                 </label>
                 <select id="input-gst-mode" onchange="handleInvoiceFieldChange('gstMode', this.value)"
                   class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -450,7 +510,11 @@
             <div id="invoice-company-fields-visibility-box" class="pt-2.5 border-t border-slate-100 space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-slate-600">
-                  Show / Hide Bill From &amp; Bank Fields <span class="font-normal text-slate-400">— saved per client</span>
+                  <span id="form-title-bankFieldsTitle" contenteditable="true"
+                    oninput="syncFormTitle('bankFieldsTitle', this.innerText)"
+                    onblur="syncFormTitle('bankFieldsTitle', this.innerText)"
+                    title="Click to rename title"
+                    class="px-0.5">Show / Hide Bill From &amp; Bank Fields</span> <span class="font-normal text-slate-400">— saved per client</span>
                 </span>
                 <div class="flex items-center gap-2 text-[11px]">
                   <button type="button" onclick="setAllCompanyFieldsVisibility(true)" class="font-semibold text-indigo-600 hover:underline">Show All</button>
@@ -1577,6 +1641,20 @@
       swiftLabel: 'Swift Code:'
     };
 
+    const DEFAULT_FORM_TITLES = {
+      cardTitle: 'Client & Invoice Details',
+      clientName: 'Bill To (Client Name)',
+      clientAddress: 'Client Address',
+      clientTaxId: 'GSTIN / Tax ID (Optional)',
+      clientEmail: 'Client Email (Optional)',
+      invoiceNumber: 'Invoice Number',
+      invoiceDate: 'Invoice Date',
+      displayDate: 'Formatted Sheet Date',
+      currency: 'Currency',
+      gstMode: 'Tax / GST Mode',
+      bankFieldsTitle: 'Show / Hide Bill From & Bank Fields'
+    };
+
     const DEFAULT_CALCULATION_OPTIONS = {
       roundLineItemsFloor: false,
       roundGrandTotalNearest: false,
@@ -1743,6 +1821,7 @@
         updatedAt: (loaded && loaded.updatedAt) || '1970-01-01T00:00:00.000Z',
         activeTab: (loaded && loaded.activeTab) || 'invoice',
         previewVisible: loaded && typeof loaded.previewVisible === 'boolean' ? loaded.previewVisible : true,
+        formTitles: { ...DEFAULT_FORM_TITLES, ...((loaded && loaded.formTitles) || {}) },
         company: { ...DEFAULT_COMPANY, ...((loaded && loaded.company) || {}) },
         companyFields: normalizedFields,
         alignment: { ...DEFAULT_ALIGNMENT, ...((loaded && loaded.alignment) || {}) },
@@ -2164,6 +2243,41 @@
       const cleaned = String(rawText ?? '').replace(/\n/g, ' ').trim();
       inv.labels[labelKey] = cleaned || DEFAULT_LABELS[labelKey] || '';
       persistWorkspaceState();
+    }
+
+    function syncFormTitle(titleKey, rawText) {
+      const state = ensureWorkspaceState();
+      if (!state.formTitles) state.formTitles = { ...DEFAULT_FORM_TITLES };
+      const cleaned = String(rawText ?? '').replace(/\n/g, ' ').trim();
+      state.formTitles[titleKey] = cleaned || DEFAULT_FORM_TITLES[titleKey] || '';
+      persistWorkspaceState();
+    }
+
+    function applyFormTitlesUI() {
+      const state = ensureWorkspaceState();
+      const titles = { ...DEFAULT_FORM_TITLES, ...(state.formTitles || {}) };
+      Object.keys(DEFAULT_FORM_TITLES).forEach(key => {
+        const el = document.getElementById(`form-title-${key}`);
+        if (el && document.activeElement !== el) {
+          el.textContent = titles[key] || DEFAULT_FORM_TITLES[key];
+        }
+      });
+    }
+
+    function resetFormTitles() {
+      requestConfirmation({
+        title: 'Reset Form Titles?',
+        message: 'Restore all titles inside Client & Invoice Details back to their default labels?',
+        confirmLabel: 'Reset Titles',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          state.formTitles = { ...DEFAULT_FORM_TITLES };
+          persistWorkspaceState({ immediateDriveSync: true });
+          applyFormTitlesUI();
+          showToast('Restored default form titles', 'info');
+        }
+      });
     }
 
     // ============================================================================
@@ -2669,6 +2783,7 @@
 
       updateInvoiceRecordStatusBadge();
       validateCurrentInvoiceNumberUI();
+      applyFormTitlesUI();
       renderInvoiceCompanyFieldsPills();
       renderItemsEditor();
     }
@@ -5659,6 +5774,7 @@
         updatedAt: stateObj.updatedAt || new Date().toISOString(),
         activeTab: stateObj.activeTab || 'invoice',
         previewVisible: typeof stateObj.previewVisible === 'boolean' ? stateObj.previewVisible : true,
+        formTitles: { ...DEFAULT_FORM_TITLES, ...(stateObj.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(stateObj.company || {}) },
         companyFields: Array.isArray(stateObj.companyFields) ? stateObj.companyFields : [],
         alignment: { ...DEFAULT_ALIGNMENT, ...(stateObj.alignment || {}) },
@@ -5811,6 +5927,7 @@
         updatedAt: new Date(Math.max(localTime, remoteTime, Date.now())).toISOString(),
         activeTab: localState.activeTab || remoteState.activeTab || 'invoice',
         previewVisible: typeof localState.previewVisible === 'boolean' ? localState.previewVisible : true,
+        formTitles: { ...DEFAULT_FORM_TITLES, ...(secondary.formTitles || {}), ...(primary.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(secondary.company || {}), ...(primary.company || {}) },
         companyFields: Array.isArray(primary.companyFields) && primary.companyFields.length > 0
           ? primary.companyFields
@@ -5896,6 +6013,7 @@
         updatedAt: remoteData.updatedAt || new Date().toISOString(),
         activeTab: window.workspaceState ? window.workspaceState.activeTab : (remoteData.activeTab || 'invoice'),
         previewVisible: window.workspaceState ? window.workspaceState.previewVisible : true,
+        formTitles: { ...DEFAULT_FORM_TITLES, ...(remoteData.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(remoteData.company || {}) },
         companyFields: normalizedRemoteFields,
         alignment: { ...DEFAULT_ALIGNMENT, ...(remoteData.alignment || {}) },
