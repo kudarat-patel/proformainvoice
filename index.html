@@ -568,8 +568,283 @@
       background: #52525b;
     }
 
+    /* ==========================================================================
+       FLUID MOTION & SPRING MICRO-INTERACTION ANIMATIONS
+       ========================================================================== */
+    :root {
+      --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fluid-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fluidTabFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fluidTabFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes backdropFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.955);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popoverDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes sheetReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes valuePulse {
+      0% {
+        transform: scale(1);
+      }
+      45% {
+        transform: scale(1.07);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes themeIconSpin {
+      from {
+        opacity: 0.35;
+        transform: rotate(-85deg) scale(0.72);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    /* Smooth Crossfade During Dark/Light Theme Switch */
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning .no-print,
+    html.theme-transitioning .no-print * {
+      transition: background-color 0.3s var(--fluid-ease),
+                  color 0.26s var(--fluid-ease),
+                  border-color 0.28s var(--fluid-ease),
+                  box-shadow 0.28s var(--fluid-ease) !important;
+    }
+
+    /* Fluid Gliding Active Tab Indicator */
+    #tab-active-indicator {
+      background-color: #303030;
+      transition: transform 0.36s var(--fluid-ease), width 0.36s var(--fluid-ease), opacity 0.2s ease;
+      will-change: transform, width;
+    }
+
+    html.dark #tab-active-indicator {
+      background-color: #e8e8e8;
+    }
+
+    /* Directional Fluid Tab Panel Transitions */
+    .anim-tab-right {
+      animation: fluidTabFromRight 0.34s var(--fluid-ease) both;
+    }
+
+    .anim-tab-left {
+      animation: fluidTabFromLeft 0.34s var(--fluid-ease) both;
+    }
+
+    .anim-tab-fade {
+      animation: fadeSlideUp 0.3s var(--fluid-ease) both;
+    }
+
+    /* True Fluid Height Accordion (Smooth Open & Close) */
+    .ui-accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.36s var(--fluid-ease), opacity 0.26s ease;
+    }
+
+    .ui-accordion-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .ui-accordion-inner {
+      overflow: hidden;
+    }
+
+    .ui-accordion-chevron {
+      transition: transform 0.32s var(--fluid-ease), color 0.2s ease;
+    }
+
+    .ui-accordion-chevron.is-open {
+      transform: rotate(90deg);
+    }
+
+    /* Smooth Modal Backdrop & Card Pop-In */
+    #client-modal:not(.hidden),
+    #existing-invoice-modal:not(.hidden),
+    #save-new-invoice-modal:not(.hidden),
+    #brand-edit-modal:not(.hidden),
+    #app-confirm-modal:not(.hidden) {
+      animation: backdropFadeIn 0.22s ease-out both;
+    }
+
+    #client-modal:not(.hidden) > div,
+    #existing-invoice-modal:not(.hidden) > div,
+    #save-new-invoice-modal:not(.hidden) > div,
+    #brand-edit-modal:not(.hidden) > div,
+    #app-confirm-modal:not(.hidden) > div {
+      animation: modalPopIn 0.3s var(--fluid-ease) both;
+    }
+
+    /* Custom Dropdowns, Autocomplete & Calendar Picker Popover Entrance */
+    #themed-dropdown-portal:not(.hidden),
+    #themed-datepicker-portal:not(.hidden),
+    #client-dropdown:not(.hidden) {
+      animation: popoverDropIn 0.22s var(--fluid-ease) both;
+      transform-origin: top center;
+    }
+
+    /* Live A4 Preview Sheet Entrance & Fluid Layout Updates */
+    #preview-column:not(.hidden) #a4-sheet {
+      animation: sheetReveal 0.34s var(--fluid-ease) both;
+    }
+
+    #sheet-header-img,
+    #sheet-footer-img,
+    #sheet-main-zone,
+    #sheet-left-meta-col,
+    #sheet-right-meta-col {
+      transition: transform 0.24s var(--fluid-ease), margin 0.24s var(--fluid-ease), width 0.24s var(--fluid-ease);
+    }
+
+    /* Tactile Button Press & Interactive Utility Animations */
+    .no-print button {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s var(--fluid-ease), transform 0.16s var(--fluid-ease), opacity 0.2s ease;
+    }
+
+    .no-print button:not(:disabled):active {
+      transform: scale(0.965);
+    }
+
+    .anim-item-enter {
+      animation: fadeSlideUp 0.32s var(--fluid-ease) both;
+    }
+
+    .anim-toast-enter {
+      animation: toastSlideIn 0.3s var(--fluid-ease) both;
+    }
+
+    .anim-value-pulse {
+      animation: valuePulse 0.28s var(--fluid-ease);
+    }
+
+    .anim-theme-spin {
+      animation: themeIconSpin 0.36s var(--fluid-ease);
+    }
+
+    .anim-sheet-refresh {
+      animation: sheetReveal 0.32s var(--fluid-ease);
+    }
+
+    /* Interactive Card Fluid Hover Elevation */
+    .ui-interactive-card {
+      transition: border-color 0.22s ease, box-shadow 0.28s var(--fluid-ease), transform 0.24s var(--fluid-ease), background-color 0.22s ease;
+    }
+
+    .ui-interactive-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.1), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark .ui-interactive-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Respect OS Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     /* Exact 1:1 Print / A4 PDF Rules */
     @media print {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
       @page {
         size: A4 portrait;
         margin: 0;
@@ -741,8 +1016,8 @@
     </div>
 
     <!-- 4-Section Navigation Tabs -->
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
-      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')" class="py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-neutral-800 text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
+    <div id="workspace-tabs-bar" class="relative max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
+      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')" class="py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         1. Invoice &amp; Items
       </button>
       <button type="button" id="tab-btn-clients" onclick="switchTab('clients')" class="py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
@@ -756,6 +1031,7 @@
       <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')" class="py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         4. Letterhead &amp; Drive
       </button>
+      <span id="tab-active-indicator" class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full opacity-0" style="width: 0; transform: translateX(0px);"></span>
     </div>
   </header>
 
@@ -946,7 +1222,7 @@
           <div class="pb-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-[15px] font-bold text-neutral-800">Saved Clients &amp; Presets</h2>
-              <p class="text-xs text-neutral-500 mt-0.5">Click any client to auto-load billing presets &amp; bank field visibility</p>
+              <p class="text-xs text-neutral-500 mt-0.5">Click any client to expand saved invoices, or load billing presets</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="toggleClientsBinView()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
@@ -970,7 +1246,7 @@
           <div class="pb-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-[15px] font-bold text-neutral-800">Month-wise Invoices Ledger</h2>
-              <p class="text-xs text-neutral-500 mt-0.5">Grouped automatically by billing month with 1-click Copy Month → Next</p>
+              <p class="text-xs text-neutral-500 mt-0.5">Click any month to expand its invoices, or 1-click Copy Month → Next</p>
             </div>
             <button type="button" onclick="toggleMonthsBinView()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
               <span id="months-bin-btn-label">Invoice Bin (0)</span>
@@ -1780,6 +2056,19 @@
     let pendingConfirmCallback = null;
     let monthsBinViewOpen = false;
     let clientsBinViewOpen = false;
+    let lastAddedItemId = null;
+    let lastActiveTabIndex = -1;
+    let themeTransitionTimer = null;
+    const expandedClientIds = new Set();
+    const expandedMonthKeys = new Set();
+
+    function triggerSheetRefreshAnimation() {
+      const sheet = document.getElementById('a4-sheet');
+      if (!sheet) return;
+      sheet.classList.remove('anim-sheet-refresh');
+      void sheet.offsetWidth;
+      sheet.classList.add('anim-sheet-refresh');
+    }
 
     const __memoryStorageFallback = {};
 
@@ -3120,9 +3409,20 @@
 
     function toggleThemeMode() {
       const state = ensureWorkspaceState();
+      clearTimeout(themeTransitionTimer);
+      document.documentElement.classList.add('theme-transitioning');
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       persistWorkspaceState();
       applyThemeUI();
+      const activeIcon = document.getElementById(state.theme === 'dark' ? 'theme-icon-sun' : 'theme-icon-moon');
+      if (activeIcon) {
+        activeIcon.classList.remove('anim-theme-spin');
+        void activeIcon.offsetWidth;
+        activeIcon.classList.add('anim-theme-spin');
+      }
+      themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+      }, 340);
     }
 
     function applyPreviewVisibilityUI() {
@@ -3151,10 +3451,34 @@
       applyPreviewVisibilityUI();
     }
 
+    function updateTabIndicator(tabName, instant = false) {
+      const indicator = document.getElementById('tab-active-indicator');
+      const btn = document.getElementById(`tab-btn-${tabName}`);
+      if (!indicator || !btn) return;
+      if (instant) {
+        indicator.style.transition = 'none';
+      }
+      indicator.style.width = `${btn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+      indicator.style.opacity = '1';
+      if (instant) {
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+    }
+
     function switchTab(tabName) {
       const state = ensureWorkspaceState();
       const validTabs = ['invoice', 'clients', 'months', 'letterhead'];
       const target = validTabs.includes(tabName) ? tabName : 'invoice';
+      const targetIdx = validTabs.indexOf(target);
+      const prevIdx = lastActiveTabIndex;
+      const isInitial = prevIdx === -1;
+      const dirClass = isInitial
+        ? 'anim-tab-fade'
+        : (targetIdx > prevIdx ? 'anim-tab-right' : (targetIdx < prevIdx ? 'anim-tab-left' : 'anim-tab-fade'));
+      lastActiveTabIndex = targetIdx;
+
       state.activeTab = target;
       persistWorkspaceState({ skipDriveSync: true });
 
@@ -3163,15 +3487,23 @@
         const btn = document.getElementById(`tab-btn-${t}`);
         const isActive = t === target;
         if (panel) {
-          if (isActive) panel.classList.remove('hidden');
-          else panel.classList.add('hidden');
+          panel.classList.remove('anim-tab-right', 'anim-tab-left', 'anim-tab-fade');
+          if (isActive) {
+            panel.classList.remove('hidden');
+            void panel.offsetWidth;
+            panel.classList.add(dirClass);
+          } else {
+            panel.classList.add('hidden');
+          }
         }
         if (btn) {
           btn.className = isActive
-            ? 'py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-neutral-800 text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5'
+            ? 'py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5'
             : 'py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5';
         }
       });
+
+      requestAnimationFrame(() => updateTabIndicator(target, isInitial));
 
       if (target === 'clients') {
         renderClientsDirectory();
@@ -3182,46 +3514,46 @@
       }
     }
 
+    window.addEventListener('resize', () => {
+      if (window.workspaceState && window.workspaceState.activeTab) {
+        updateTabIndicator(window.workspaceState.activeTab, true);
+      }
+    });
+
     function syncInlineLabel(labelKey, rawText) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
-      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').replace(/\n/g, ' ').trim();
+      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').replace(/\r?\n/g, ' ').trim();
       inv.labels[labelKey] = cleaned || DEFAULT_LABELS[labelKey] || '';
 
       const mappedFormKey = SHEET_TO_FORM_TITLE_MAP[labelKey];
       if (mappedFormKey) {
         if (!state.formTitles) state.formTitles = { ...DEFAULT_FORM_TITLES };
-        const baseFormTitle = inv.labels[labelKey].replace(/:\s*$/, '').trim() || DEFAULT_FORM_TITLES[mappedFormKey];
-        state.formTitles[mappedFormKey] = baseFormTitle;
-        const formEl = document.getElementById(`form-title-${mappedFormKey}`);
-        if (formEl && document.activeElement !== formEl) {
-          formEl.textContent = baseFormTitle;
-        }
+        const cleanNoColon = inv.labels[labelKey].replace(/:\s*$/, '').trim();
+        state.formTitles[mappedFormKey] = cleanNoColon || DEFAULT_FORM_TITLES[mappedFormKey];
+        applyFormTitlesUI();
       }
-
       persistWorkspaceState();
     }
 
     function syncFormTitle(titleKey, rawText) {
       const state = ensureWorkspaceState();
       if (!state.formTitles) state.formTitles = { ...DEFAULT_FORM_TITLES };
-      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').trim().replace(/\n/g, ' ').trim();
+      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').replace(/\r?\n/g, ' ').trim();
       state.formTitles[titleKey] = cleaned || DEFAULT_FORM_TITLES[titleKey] || '';
 
       const mappedSheetKey = FORM_TO_SHEET_LABEL_MAP[titleKey];
       if (mappedSheetKey) {
         const inv = state.currentInvoice;
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
-        const sheetLabelWithColon = formatMappedFieldPrefix(state.formTitles[titleKey], DEFAULT_LABELS[mappedSheetKey]);
-        inv.labels[mappedSheetKey] = sheetLabelWithColon || DEFAULT_LABELS[mappedSheetKey];
+        inv.labels[mappedSheetKey] = formatMappedFieldPrefix(state.formTitles[titleKey], DEFAULT_LABELS[mappedSheetKey]);
       }
 
       persistWorkspaceState();
+      applyFormTitlesUI();
       renderA4Sheet();
-      if (state.activeTab === 'clients') {
-        renderClientsDirectory();
-      }
+      if (state.activeTab === 'clients') renderClientsDirectory();
     }
 
     function applyFormTitlesUI() {
@@ -3233,23 +3565,32 @@
           el.textContent = titles[key] || DEFAULT_FORM_TITLES[key];
         }
       });
+
+      const setModalLbl = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setModalLbl('modal-lbl-clientName', formatMappedFieldPrefix(titles.clientName, 'Bill To').replace(/:\s*$/, ''));
+      setModalLbl('modal-lbl-clientAddress', formatMappedFieldPrefix(titles.clientAddress, 'Client Address').replace(/:\s*$/, ''));
+      setModalLbl('modal-lbl-clientTaxId', formatMappedFieldPrefix(titles.clientTaxId, 'GSTIN').replace(/:\s*$/, ''));
+      setModalLbl('modal-lbl-clientEmail', formatMappedFieldPrefix(titles.clientEmail, 'Client Email').replace(/:\s*$/, ''));
+      setModalLbl('modal-lbl-currency', `Default ${formatMappedFieldPrefix(titles.currency, 'Currency').replace(/:\s*$/, '')}`);
+      setModalLbl('modal-lbl-gstMode', `Default ${formatMappedFieldPrefix(titles.gstMode, 'Tax / GST Mode').replace(/:\s*$/, '')}`);
     }
 
     function resetFormTitles() {
       requestConfirmation({
         title: 'Reset Form Titles?',
-        message: 'Restore all titles inside Client & Invoice Details back to their default labels?',
+        message: 'Restore all titles inside Client & Invoice Details and mapped sheet labels back to their default labels?',
         confirmLabel: 'Reset Titles',
         variant: 'warning',
         onConfirm: () => {
           const state = ensureWorkspaceState();
           state.formTitles = { ...DEFAULT_FORM_TITLES };
-          if (state.currentInvoice) {
-            if (!state.currentInvoice.labels) state.currentInvoice.labels = { ...DEFAULT_LABELS };
-            state.currentInvoice.labels.invoiceNumberLabel = DEFAULT_LABELS.invoiceNumberLabel;
-            state.currentInvoice.labels.billToLabel = DEFAULT_LABELS.billToLabel;
-            state.currentInvoice.labels.dateLabel = DEFAULT_LABELS.dateLabel;
-          }
+          if (!state.currentInvoice.labels) state.currentInvoice.labels = { ...DEFAULT_LABELS };
+          state.currentInvoice.labels.invoiceNumberLabel = DEFAULT_LABELS.invoiceNumberLabel;
+          state.currentInvoice.labels.billToLabel = DEFAULT_LABELS.billToLabel;
+          state.currentInvoice.labels.dateLabel = DEFAULT_LABELS.dateLabel;
           persistWorkspaceState({ immediateDriveSync: true });
           applyFormTitlesUI();
           renderA4Sheet();
@@ -3259,38 +3600,147 @@
       });
     }
 
+    function applySiteLogoAndFavicon() {
+      const state = ensureWorkspaceState();
+      const brand = { ...DEFAULT_BRAND, ...(state.brand || {}) };
+      const siteLogo = (state.letterhead && state.letterhead.siteLogo) || '';
+      const fallbackLetter = (brand.title || 'I').trim().charAt(0).toUpperCase() || 'I';
+      const faviconHref = siteLogo || buildDefaultFaviconUri(fallbackLetter);
+
+      const favEl = document.getElementById('dynamic-favicon');
+      const appleEl = document.getElementById('dynamic-apple-icon');
+      if (favEl) {
+        favEl.href = faviconHref;
+        favEl.type = siteLogo && siteLogo.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml';
+      }
+      if (appleEl) appleEl.href = faviconHref;
+
+      const pairs = [
+        ['brand-logo-img', 'brand-logo-fallback'],
+        ['site-logo-thumb-preview', 'site-logo-thumb-fallback'],
+        ['modal-brand-logo-preview', 'modal-brand-logo-fallback']
+      ];
+      pairs.forEach(([imgId, fbId]) => {
+        const imgEl = document.getElementById(imgId);
+        const fbEl = document.getElementById(fbId);
+        if (imgEl && fbEl) {
+          fbEl.textContent = fallbackLetter;
+          if (siteLogo) {
+            imgEl.src = siteLogo;
+            imgEl.classList.remove('hidden');
+            fbEl.classList.add('hidden');
+          } else {
+            imgEl.removeAttribute('src');
+            imgEl.classList.add('hidden');
+            fbEl.classList.remove('hidden');
+          }
+        }
+      });
+
+      const statusEl = document.getElementById('site-logo-upload-status');
+      const modalStatusEl = document.getElementById('modal-brand-logo-status');
+      const modalRemoveBtn = document.getElementById('modal-brand-logo-remove');
+      if (statusEl) statusEl.textContent = siteLogo ? 'Custom website logo active' : 'Using default dark grey icon';
+      if (modalStatusEl) modalStatusEl.textContent = siteLogo ? 'Custom website logo active' : 'Using default icon';
+      if (modalRemoveBtn) {
+        if (siteLogo) modalRemoveBtn.classList.remove('hidden');
+        else modalRemoveBtn.classList.add('hidden');
+      }
+    }
+
+    function applyBrandUI() {
+      const state = ensureWorkspaceState();
+      const brand = { ...DEFAULT_BRAND, ...(state.brand || {}) };
+      const titleText = brand.title || DEFAULT_BRAND.title;
+      const subtitleText = brand.subtitle || DEFAULT_BRAND.subtitle;
+
+      document.title = titleText;
+
+      const headerTitle = document.getElementById('brand-title-text');
+      const headerSub = document.getElementById('brand-subtitle-text');
+      const inputTitle = document.getElementById('input-brand-title');
+      const inputSub = document.getElementById('input-brand-subtitle');
+      const modalTitle = document.getElementById('modal-brand-title');
+      const modalSub = document.getElementById('modal-brand-subtitle');
+
+      if (headerTitle && document.activeElement !== headerTitle) headerTitle.textContent = titleText;
+      if (headerSub && document.activeElement !== headerSub) headerSub.textContent = subtitleText;
+      if (inputTitle && document.activeElement !== inputTitle) inputTitle.value = titleText;
+      if (inputSub && document.activeElement !== inputSub) inputSub.value = subtitleText;
+      if (modalTitle && document.activeElement !== modalTitle) modalTitle.value = titleText;
+      if (modalSub && document.activeElement !== modalSub) modalSub.value = subtitleText;
+
+      applySiteLogoAndFavicon();
+    }
+
+    function triggerBrandLogoUpload() {
+      const inp = document.getElementById('header-brand-logo-input');
+      if (inp) inp.click();
+    }
+
+    function syncBrandText(field, rawText, finalize = false) {
+      const state = ensureWorkspaceState();
+      if (!state.brand) state.brand = { ...DEFAULT_BRAND };
+      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').replace(/\r?\n/g, ' ');
+      const valueToSave = finalize ? (cleaned.trim() || DEFAULT_BRAND[field]) : cleaned;
+      state.brand[field] = valueToSave;
+      persistWorkspaceState();
+      applyBrandUI();
+    }
+
+    function openBrandEditModal() {
+      applyBrandUI();
+      const modal = document.getElementById('brand-edit-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeBrandEditModal() {
+      const modal = document.getElementById('brand-edit-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function resetBrandDefaults() {
+      requestConfirmation({
+        title: 'Reset Website Name & Subtitle?',
+        message: 'Restore the workspace title and subtitle back to their default text?',
+        confirmLabel: 'Reset Name',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          state.brand = { ...DEFAULT_BRAND };
+          persistWorkspaceState({ immediateDriveSync: true });
+          applyBrandUI();
+          showToast('Restored default website name', 'info');
+        }
+      });
+    }
+
     // ============================================================================
     // 4. CALCULATIONS, LINE ITEMS & INVOICE FORM STATE
     // ============================================================================
-    function shouldAutoShowTaxableRow(inv, computedSubtotal = null) {
+    function shouldAutoShowTaxableRow(inv, subtotal) {
       if (!inv) return false;
       const effectiveGstMode = inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST');
-      if (effectiveGstMode === 'NONE') return false;
+      return effectiveGstMode !== 'NONE' && (Number(subtotal) || 0) > 0;
+    }
 
-      let subtotal = computedSubtotal;
-      if (subtotal === null || subtotal === undefined) {
-        const items = Array.isArray(inv.items) ? inv.items : [];
-        const roundFloor = Boolean(inv.calculationOptions && inv.calculationOptions.roundLineItemsFloor);
-        subtotal = items.reduce((sum, item) => {
-          let rawAmount = 0;
-          const bType = (item && item.billingType) || 'MONTHLY';
-          if (bType === 'HOURLY') {
-            rawAmount = (Number(item.hours) || 0) * (Number(item.hourlyRate) || 0);
-          } else if (bType === 'FIXED') {
-            rawAmount = Number(item.fixedAmount) || 0;
-          } else {
-            const rate = Number(item.monthlyRate) || 0;
-            const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
-            const billDays = Math.max(0, Number(item.billableDays) || 0);
-            rawAmount = (rate / totalDays) * billDays;
-          }
-          const lineAmt = roundFloor ? Math.floor(rawAmount + 1e-9) : (Math.round(rawAmount * 100) / 100);
-          return sum + lineAmt;
-        }, 0);
-        subtotal = Math.round(subtotal * 100) / 100;
+    function computeLineItemAmount(item, roundFloor = false) {
+      let rawAmount = 0;
+      const bType = (item && item.billingType) || 'MONTHLY';
+      if (bType === 'HOURLY') {
+        rawAmount = (Number(item.hours) || 0) * (Number(item.hourlyRate) || 0);
+      } else if (bType === 'FIXED') {
+        rawAmount = Number(item.fixedAmount) || 0;
+      } else {
+        const rate = Number(item.monthlyRate) || 0;
+        const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
+        const billDays = Math.max(0, Number(item.billableDays) || 0);
+        rawAmount = (rate / totalDays) * billDays;
       }
-
-      return subtotal > 0;
+      if (roundFloor) {
+        return Math.floor(rawAmount + 1e-9);
+      }
+      return Math.round(rawAmount * 100) / 100;
     }
 
     function syncAutoTaxableOption(inv, forceAuto = false) {
@@ -3301,22 +3751,66 @@
       if (forceAuto) {
         inv.calculationOptions.showTaxableRowManual = false;
       }
+      const items = Array.isArray(inv.items) ? inv.items : [];
+      const roundFloor = Boolean(inv.calculationOptions.roundLineItemsFloor);
+      const subtotal = Math.round(items.reduce((sum, it) => sum + computeLineItemAmount(it, roundFloor), 0) * 100) / 100;
       if (!inv.calculationOptions.showTaxableRowManual) {
-        inv.calculationOptions.showTaxableRow = shouldAutoShowTaxableRow(inv);
+        inv.calculationOptions.showTaxableRow = shouldAutoShowTaxableRow(inv, subtotal);
       }
-    }
-
-    function syncTaxableRowCheckboxUI(inv) {
-      if (!inv) return;
-      const totals = computeInvoiceTotals(inv);
       const chkTaxable = document.getElementById('opt-show-taxable');
       const badgeEl = document.getElementById('opt-taxable-auto-badge');
-      if (chkTaxable) {
-        chkTaxable.checked = Boolean(totals.calcOpts.showTaxableRow);
+      if (chkTaxable) chkTaxable.checked = Boolean(inv.calculationOptions.showTaxableRow);
+      if (badgeEl) badgeEl.textContent = inv.calculationOptions.showTaxableRowManual ? 'Manual' : 'Auto';
+    }
+
+    function buildAutoItemCalculationLine(item) {
+      if (!item) return '';
+      const bType = item.billingType || 'MONTHLY';
+      if (bType === 'HOURLY') {
+        const hrs = Number(item.hours) || 0;
+        const rate = Number(item.hourlyRate) || 0;
+        if (hrs <= 0 && rate <= 0) return '';
+        return `${hrs} hrs x ${rate}`;
       }
-      if (badgeEl) {
-        badgeEl.textContent = totals.calcOpts.showTaxableRowManual ? 'Manual' : 'Auto';
+      if (bType === 'FIXED') {
+        const amt = Number(item.fixedAmount) || 0;
+        if (amt <= 0) return '';
+        return `Fixed: ${amt}`;
       }
+      const rate = Number(item.monthlyRate) || 0;
+      const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
+      const billDays = Math.max(0, Number(item.billableDays) || 0);
+      if (rate <= 0) return '';
+      const leaves = Math.max(0, Math.round((totalDays - billDays) * 100) / 100);
+      const formula = `${rate}/${totalDays}x${billDays}`;
+      if (leaves > 0) {
+        return `${leaves} ${leaves === 1 ? 'leave' : 'leaves'}, ${formula}`;
+      }
+      return formula;
+    }
+
+    function syncAutoItemCalculationLine(item, inv) {
+      const calcOpts = {
+        ...DEFAULT_CALCULATION_OPTIONS,
+        ...(inv && inv.calculationOptions ? inv.calculationOptions : {})
+      };
+      if (!calcOpts.autoAppendCalcSubtext || !item) return;
+
+      const calcLine = buildAutoItemCalculationLine(item);
+      const lines = String(item.description || '').split(/\r?\n/);
+      const firstLine = lines[0] || '';
+      const extraLines = lines.slice(2);
+
+      if (!calcLine) {
+        if (extraLines.length) {
+          item.description = [firstLine, '', ...extraLines].join('\n');
+        } else {
+          item.description = firstLine;
+        }
+        return;
+      }
+
+      item.description = [firstLine, calcLine, ...extraLines].join('\n');
     }
 
     function handleCalculationOptionChange(optKey, checked) {
@@ -3326,73 +3820,22 @@
         inv.calculationOptions = { ...DEFAULT_CALCULATION_OPTIONS };
       }
       inv.calculationOptions[optKey] = Boolean(checked);
+
       if (optKey === 'showTaxableRow') {
         inv.calculationOptions.showTaxableRowManual = true;
-      }
-      if (optKey === 'roundLineItemsFloor') {
+        const badgeEl = document.getElementById('opt-taxable-auto-badge');
+        if (badgeEl) badgeEl.textContent = 'Manual';
+      } else {
         syncAutoTaxableOption(inv, false);
       }
+
       if (optKey === 'autoAppendCalcSubtext' && checked && Array.isArray(inv.items)) {
         inv.items.forEach(item => syncAutoItemCalculationLine(item, inv));
       }
-      syncTaxableRowCheckboxUI(inv);
+
       persistWorkspaceState();
       renderItemsEditor();
       renderA4Sheet();
-    }
-
-    function formatCalcNumberDisplay(num) {
-      const n = Number(num) || 0;
-      return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
-    }
-
-    function buildAutoItemCalculationLine(item) {
-      if (!item) return '';
-      const bType = item.billingType || 'MONTHLY';
-      if (bType === 'HOURLY') {
-        const hrs = Math.max(0, Number(item.hours) || 0);
-        const rate = Math.max(0, Number(item.hourlyRate) || 0);
-        if (hrs <= 0 && rate <= 0) return '';
-        const hrLabel = hrs === 1 ? 'hr' : 'hrs';
-        return `${formatCalcNumberDisplay(hrs)} ${hrLabel} x ${formatCalcNumberDisplay(rate)}`;
-      }
-      if (bType === 'FIXED') {
-        const amt = Math.max(0, Number(item.fixedAmount) || 0);
-        if (amt <= 0) return '';
-        return `Fixed: ${formatCalcNumberDisplay(amt)}`;
-      }
-      const rate = Math.max(0, Number(item.monthlyRate) || 0);
-      if (rate <= 0) return '';
-      const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
-      const billDays = Math.max(0, Number(item.billableDays) || 0);
-      const leaves = Math.max(0, Math.round((totalDays - billDays) * 100) / 100);
-      const rateStr = formatCalcNumberDisplay(rate);
-      const totalDaysStr = formatCalcNumberDisplay(totalDays);
-      const billDaysStr = formatCalcNumberDisplay(billDays);
-      if (leaves > 0) {
-        const leavesStr = formatCalcNumberDisplay(leaves);
-        const leaveWord = leaves === 1 ? 'leave' : 'leaves';
-        return `${leavesStr} ${leaveWord}, ${rateStr}/${totalDaysStr}x${billDaysStr}`;
-      }
-      return `${rateStr}/${totalDaysStr}x${billDaysStr}`;
-    }
-
-    function syncAutoItemCalculationLine(item, inv) {
-      if (!item) return;
-      const calcOpts = {
-        ...DEFAULT_CALCULATION_OPTIONS,
-        ...(inv && inv.calculationOptions ? inv.calculationOptions : {})
-      };
-      if (!calcOpts.autoAppendCalcSubtext) return;
-
-      const calcLine = buildAutoItemCalculationLine(item);
-      if (!calcLine) return;
-
-      const rawDesc = String(item.description || '');
-      const lines = rawDesc.split(/\r?\n/);
-      const firstLine = lines[0] || '';
-      const extraLines = lines.slice(2);
-      item.description = [firstLine, calcLine, ...extraLines].join('\n');
     }
 
     function computeInvoiceTotals(inv) {
@@ -3401,32 +3844,12 @@
         ...(inv && inv.calculationOptions ? inv.calculationOptions : {})
       };
       const items = Array.isArray(inv && inv.items) ? inv.items : [];
-
-      const lineAmounts = items.map(item => {
-        let rawAmount = 0;
-        const bType = item.billingType || 'MONTHLY';
-        if (bType === 'HOURLY') {
-          rawAmount = (Number(item.hours) || 0) * (Number(item.hourlyRate) || 0);
-        } else if (bType === 'FIXED') {
-          rawAmount = Number(item.fixedAmount) || 0;
-        } else {
-          const rate = Number(item.monthlyRate) || 0;
-          const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
-          const billDays = Math.max(0, Number(item.billableDays) || 0);
-          rawAmount = (rate / totalDays) * billDays;
-        }
-
-        if (calcOpts.roundLineItemsFloor) {
-          return Math.floor(rawAmount + 1e-9);
-        }
-        return Math.round(rawAmount * 100) / 100;
-      });
-
+      const lineAmounts = items.map(item => computeLineItemAmount(item, Boolean(calcOpts.roundLineItemsFloor)));
       const subtotal = Math.round(lineAmounts.reduce((sum, val) => sum + val, 0) * 100) / 100;
       const effectiveGstMode = inv && inv.currency === 'USD' ? 'NONE' : ((inv && inv.gstMode) || 'IGST');
       const effectiveShowTaxableRow = calcOpts.showTaxableRowManual
         ? Boolean(calcOpts.showTaxableRow)
-        : (effectiveGstMode !== 'NONE' && subtotal > 0);
+        : shouldAutoShowTaxableRow(inv, subtotal);
 
       let igst = 0;
       let cgst = 0;
@@ -3496,20 +3919,20 @@
         return;
       }
 
-      const eyeOnSvg = '<svg class="w-3.5 h-3.5 text-neutral-800 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></svg>';
-      const eyeOffSvg = '<svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C6.5 19 2 14.5 1 12a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c5.5 0 10 4.5 11 7a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+      const eyeSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z"/></svg>';
+      const eyeOffSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19C6.5 19 2 14.5 1 12a18.5 18.5 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c5.5 0 10 4.5 11 7a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
       container.innerHTML = state.companyFields.map(f => {
         const isShown = visibleSet.has(f.id);
         return `
           <button type="button" onclick="toggleCompanyFieldVisibilityForClient('${escapeHtml(f.id)}')"
             title="${isShown ? 'Click to hide on this client’s invoices' : 'Click to show on this client’s invoices'}"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
               isShown
-                ? 'bg-white border-neutral-200/90 text-neutral-800 hover:border-neutral-400 shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
-                : 'bg-neutral-100/70 border-neutral-200 text-neutral-400 line-through hover:bg-neutral-100 hover:text-neutral-600'
+                ? 'bg-white border-neutral-200 text-neutral-800 hover:border-neutral-400 shadow-2xs'
+                : 'bg-neutral-50 border-neutral-200/80 text-neutral-400 line-through hover:bg-neutral-100 hover:text-neutral-600'
             }">
-            ${isShown ? eyeOnSvg : eyeOffSvg}
+            ${isShown ? eyeSvg : eyeOffSvg}
             <span>${escapeHtml(f.label || 'Field')}</span>
           </button>
         `;
@@ -3595,6 +4018,7 @@
           if (gstSelect) {
             gstSelect.value = 'NONE';
             gstSelect.disabled = true;
+            syncThemedSelectUI(gstSelect);
           }
           if (usdHint) usdHint.classList.remove('hidden');
         } else {
@@ -3604,16 +4028,12 @@
             inv.gstMode = 'IGST';
             if (gstSelect) gstSelect.value = 'IGST';
           }
+          if (gstSelect) syncThemedSelectUI(gstSelect);
         }
         syncAutoTaxableOption(inv, true);
-        syncTaxableRowCheckboxUI(inv);
-        enhanceAndSyncAllThemedControls();
         renderItemsEditor();
-      }
-
-      if (field === 'gstMode') {
+      } else if (field === 'gstMode') {
         syncAutoTaxableOption(inv, true);
-        syncTaxableRowCheckboxUI(inv);
       }
 
       if (field === 'invoiceNumber') {
@@ -3632,7 +4052,8 @@
         inv.displayDate = '';
         const dispInput = document.getElementById('input-display-date');
         if (dispInput) dispInput.value = '';
-        syncThemedDateInputUI(document.getElementById('input-invoice-date'));
+        const dateInp = document.getElementById('input-invoice-date');
+        if (dateInp) syncThemedDateInputUI(dateInp);
         persistWorkspaceState();
         renderA4Sheet();
         return;
@@ -3645,7 +4066,8 @@
       }
       const dispInput = document.getElementById('input-display-date');
       if (dispInput) dispInput.value = inv.displayDate;
-      syncThemedDateInputUI(document.getElementById('input-invoice-date'));
+      const dateInp = document.getElementById('input-invoice-date');
+      if (dateInp) syncThemedDateInputUI(dateInp);
       persistWorkspaceState();
       renderA4Sheet();
     }
@@ -3655,8 +4077,10 @@
       const inv = state.currentInvoice;
       const dt = parseLocalDate(inv.invoiceDate) || new Date();
       const totalDays = getDaysInMonth(dt.getFullYear(), dt.getMonth() + 1);
+      const newId = `item_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      lastAddedItemId = newId;
       inv.items.push({
-        id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: newId,
         billingType: 'MONTHLY',
         description: '',
         monthlyRate: 0,
@@ -3666,6 +4090,7 @@
         hourlyRate: 0,
         fixedAmount: 0
       });
+      syncAutoTaxableOption(inv, false);
       persistWorkspaceState();
       renderItemsEditor();
       renderA4Sheet();
@@ -3688,7 +4113,6 @@
         onConfirm: () => {
           inv.items.splice(idx, 1);
           syncAutoTaxableOption(inv, false);
-          syncTaxableRowCheckboxUI(inv);
           persistWorkspaceState();
           renderItemsEditor();
           renderA4Sheet();
@@ -3713,21 +4137,26 @@
       if (numericFields.includes(field) || field === 'billingType') {
         syncAutoItemCalculationLine(item, inv);
       }
-      syncAutoTaxableOption(inv, false);
-      syncTaxableRowCheckboxUI(inv);
 
+      syncAutoTaxableOption(inv, false);
       persistWorkspaceState();
+
       if (field === 'billingType') {
         renderItemsEditor();
       } else {
+        if (numericFields.includes(field)) {
+          const descEl = document.getElementById(`item-desc-input-${idx}`);
+          if (descEl && document.activeElement !== descEl) {
+            descEl.value = item.description || '';
+          }
+        }
         const totals = computeInvoiceTotals(inv);
         const badge = document.getElementById(`item-subtotal-badge-${idx}`);
         if (badge) {
           badge.textContent = formatMoney(totals.lineAmounts[idx], inv.currency);
-        }
-        const descEl = document.getElementById(`item-desc-textarea-${idx}`);
-        if (descEl && document.activeElement !== descEl && descEl.value !== (item.description || '')) {
-          descEl.value = item.description || '';
+          badge.classList.remove('anim-value-pulse');
+          void badge.offsetWidth;
+          badge.classList.add('anim-value-pulse');
         }
       }
       renderA4Sheet();
@@ -3743,19 +4172,20 @@
       container.innerHTML = inv.items.map((item, idx) => {
         const bType = item.billingType || 'MONTHLY';
         const lineTotalStr = formatMoney(totals.lineAmounts[idx], inv.currency);
+        const isNewlyAdded = lastAddedItemId && item.id === lastAddedItemId;
 
         let pricingControlsHtml = '';
         if (bType === 'HOURLY') {
           pricingControlsHtml = `
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Hours Worked</label>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Hours Worked</label>
                 <input type="number" step="any" value="${item.hours ?? 0}"
                   oninput="updateLineItemField(${idx}, 'hours', this.value)"
                   class="ui-underline-input text-sm font-semibold" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Hourly Rate (${inv.currency})</label>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Hourly Rate (${inv.currency})</label>
                 <input type="number" step="any" value="${item.hourlyRate ?? 0}"
                   oninput="updateLineItemField(${idx}, 'hourlyRate', this.value)"
                   class="ui-underline-input text-sm font-semibold" />
@@ -3765,7 +4195,7 @@
         } else if (bType === 'FIXED') {
           pricingControlsHtml = `
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Fixed Amount (${inv.currency})</label>
+              <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Fixed Amount (${inv.currency})</label>
               <input type="number" step="any" value="${item.fixedAmount ?? 0}"
                 oninput="updateLineItemField(${idx}, 'fixedAmount', this.value)"
                 class="ui-underline-input text-sm font-semibold" />
@@ -3775,19 +4205,19 @@
           pricingControlsHtml = `
             <div class="grid grid-cols-3 gap-4">
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Monthly Rate</label>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Monthly Rate</label>
                 <input type="number" step="any" value="${item.monthlyRate ?? 0}"
                   oninput="updateLineItemField(${idx}, 'monthlyRate', this.value)"
                   class="ui-underline-input text-sm font-semibold" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Days in Month</label>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Days in Month</label>
                 <input type="number" step="1" min="1" max="31" value="${item.totalDaysInMonth ?? 30}"
                   oninput="updateLineItemField(${idx}, 'totalDaysInMonth', this.value)"
                   class="ui-underline-input text-sm font-semibold" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Billable Days</label>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Billable Days</label>
                 <input type="number" step="any" value="${item.billableDays ?? 30}"
                   oninput="updateLineItemField(${idx}, 'billableDays', this.value)"
                   class="ui-underline-input text-sm font-semibold" />
@@ -3797,33 +4227,33 @@
         }
 
         return `
-          <div class="p-4 rounded-xl border border-neutral-200/90 bg-white/80 space-y-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+          <div class="ui-interactive-card ${isNewlyAdded ? 'anim-item-enter' : ''} p-4 rounded-xl border border-neutral-200 bg-white space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-neutral-800 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-neutral-800 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                 <select onchange="updateLineItemField(${idx}, 'billingType', this.value)"
-                  class="ui-underline-select !w-auto min-w-[150px] text-xs font-bold text-neutral-800 !py-1">
+                  class="ui-underline-select !w-auto text-xs font-semibold">
                   <option value="MONTHLY" ${bType === 'MONTHLY' ? 'selected' : ''}>Monthly Proration</option>
                   <option value="HOURLY" ${bType === 'HOURLY' ? 'selected' : ''}>Hourly Rate</option>
                   <option value="FIXED" ${bType === 'FIXED' ? 'selected' : ''}>Fixed Amount</option>
                 </select>
               </div>
               <div class="flex items-center gap-2">
-                <span id="item-subtotal-badge-${idx}" class="text-xs font-bold px-3 py-1 rounded-lg bg-white border border-neutral-200 text-neutral-800">
+                <span id="item-subtotal-badge-${idx}" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-neutral-800">
                   ${lineTotalStr}
                 </span>
                 <button type="button" onclick="removeLineItem(${idx})"
                   title="Delete line item"
-                  class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-sm font-bold leading-none transition">
+                  class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
                   &times;
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Description <span class="font-normal text-neutral-400">(1st line bold, 2nd line auto-calculation subtext)</span></label>
-              <textarea id="item-desc-textarea-${idx}" rows="2" oninput="updateLineItemField(${idx}, 'description', this.value)"
-                placeholder="e.g. Full-Stack UI/UX & Platform Development Services&#10;Monthly dedicated engineering sprint"
+              <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Description <span class="font-normal text-neutral-400">(1st line bold, 2nd line auto-calculation subtext)</span></label>
+              <textarea id="item-desc-input-${idx}" rows="2" oninput="updateLineItemField(${idx}, 'description', this.value)"
+                placeholder="e.g. Full-Stack UI/UX &amp; Platform Development Services&#10;Monthly dedicated engineering sprint"
                 class="ui-underline-textarea text-sm resize-y">${escapeHtml(item.description || '')}</textarea>
             </div>
 
@@ -3831,6 +4261,8 @@
           </div>
         `;
       }).join('');
+
+      lastAddedItemId = null;
       enhanceAndSyncAllThemedControls(container);
     }
 
@@ -3872,23 +4304,27 @@
       }
 
       syncAutoTaxableOption(inv, false);
+
       const opts = { ...DEFAULT_CALCULATION_OPTIONS, ...(inv.calculationOptions || {}) };
       const chkAutoCalc = document.getElementById('opt-auto-calc-subtext');
       const chkFloor = document.getElementById('opt-round-line-items');
       const chkGrand = document.getElementById('opt-round-grand-total');
+      const chkTaxable = document.getElementById('opt-show-taxable');
       const chkZeroGst = document.getElementById('opt-show-zero-gst');
+      const badgeTaxable = document.getElementById('opt-taxable-auto-badge');
       if (chkAutoCalc) chkAutoCalc.checked = Boolean(opts.autoAppendCalcSubtext);
       if (chkFloor) chkFloor.checked = Boolean(opts.roundLineItemsFloor);
       if (chkGrand) chkGrand.checked = Boolean(opts.roundGrandTotalNearest);
+      if (chkTaxable) chkTaxable.checked = Boolean(opts.showTaxableRow);
       if (chkZeroGst) chkZeroGst.checked = Boolean(opts.showZeroGstRow);
-      syncTaxableRowCheckboxUI(inv);
+      if (badgeTaxable) badgeTaxable.textContent = opts.showTaxableRowManual ? 'Manual' : 'Auto';
 
       updateInvoiceRecordStatusBadge();
       validateCurrentInvoiceNumberUI();
       applyFormTitlesUI();
       renderInvoiceCompanyFieldsPills();
       renderItemsEditor();
-      enhanceAndSyncAllThemedControls();
+      enhanceAndSyncAllThemedControls(document.getElementById('panel-invoice'));
     }
 
     // ============================================================================
@@ -3915,12 +4351,12 @@
 
       dropdown.innerHTML = matches.map(c => `
         <button type="button" onmousedown="selectClientPreset('${escapeHtml(c.id)}')"
-          class="w-full text-left px-3 py-2 hover:bg-neutral-50 transition flex items-center justify-between gap-2">
+          class="w-full text-left px-3 py-2 hover:bg-neutral-100 transition flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-xs font-bold text-neutral-800 truncate">${escapeHtml(c.name)}</div>
             <div class="text-[11px] text-neutral-500 truncate">${escapeHtml(c.address || 'No address saved')}</div>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-800 shrink-0">${escapeHtml(c.currency || 'INR')}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 shrink-0">${escapeHtml(c.currency || 'INR')}</span>
         </button>
       `).join('');
       dropdown.classList.remove('hidden');
@@ -3957,7 +4393,6 @@
       inv.clientEmail = client.email || '';
       inv.currency = client.currency || 'INR';
       inv.gstMode = inv.currency === 'USD' ? 'NONE' : (client.gstMode || 'IGST');
-      syncAutoTaxableOption(inv, true);
       if (client.lutNote !== undefined) inv.lutNote = client.lutNote;
       if (client.heading) {
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
@@ -3979,9 +4414,11 @@
           if (inv.items[0].billingType === 'HOURLY') inv.items[0].hourlyRate = Number(client.defaultRate);
           else if (inv.items[0].billingType === 'FIXED') inv.items[0].fixedAmount = Number(client.defaultRate);
           else inv.items[0].monthlyRate = Number(client.defaultRate);
+          syncAutoItemCalculationLine(inv.items[0], inv);
         }
-        syncAutoItemCalculationLine(inv.items[0], inv);
       }
+
+      syncAutoTaxableOption(inv, true);
 
       const dropdown = document.getElementById('client-dropdown');
       if (dropdown) dropdown.classList.add('hidden');
@@ -3989,6 +4426,7 @@
       persistWorkspaceState();
       syncInvoiceFormFromState();
       renderA4Sheet();
+      triggerSheetRefreshAnimation();
       showToast(`Loaded presets for ${client.name}`);
     }
 
@@ -4051,7 +4489,7 @@
       if (!box) return;
       const state = ensureWorkspaceState();
       if (!state.companyFields.length) {
-        box.innerHTML = '<span class="text-[11px] text-slate-400">No Bill From &amp; Bank fields configured.</span>';
+        box.innerHTML = '<span class="text-[11px] text-neutral-400">No Bill From &amp; Bank fields configured.</span>';
         return;
       }
       box.innerHTML = state.companyFields.map(f => {
@@ -4081,16 +4519,17 @@
         if (gstSel) {
           gstSel.value = 'NONE';
           gstSel.disabled = true;
+          syncThemedSelectUI(gstSel);
         }
         if (hint) hint.classList.remove('hidden');
       } else {
         if (gstSel) {
           gstSel.disabled = false;
           if (gstSel.value === 'NONE') gstSel.value = 'IGST';
+          syncThemedSelectUI(gstSel);
         }
         if (hint) hint.classList.add('hidden');
       }
-      syncThemedSelectUI(gstSel);
     }
 
     function openClientModal(editCurrent = false, specificClientId = '') {
@@ -4099,20 +4538,6 @@
       const modal = document.getElementById('client-modal');
       const titleEl = document.getElementById('client-modal-title');
       if (!modal) return;
-
-      const lblNameEl = document.getElementById('modal-lbl-clientName');
-      const lblAddrEl = document.getElementById('modal-lbl-clientAddress');
-      const lblTaxEl = document.getElementById('modal-lbl-clientTaxId');
-      const lblEmailEl = document.getElementById('modal-lbl-clientEmail');
-      const lblCurrEl = document.getElementById('modal-lbl-currency');
-      const lblGstEl = document.getElementById('modal-lbl-gstMode');
-
-      if (lblNameEl) lblNameEl.textContent = getMappedFieldPrefix('clientName').replace(/:\s*$/, '') || 'Bill To';
-      if (lblAddrEl) lblAddrEl.textContent = getMappedFieldPrefix('clientAddress').replace(/:\s*$/, '') || 'Client Address';
-      if (lblTaxEl) lblTaxEl.textContent = getMappedFieldPrefix('clientTaxId').replace(/:\s*$/, '') || 'GSTIN / Tax ID';
-      if (lblEmailEl) lblEmailEl.textContent = getMappedFieldPrefix('clientEmail').replace(/:\s*$/, '') || 'Client Email';
-      if (lblCurrEl) lblCurrEl.textContent = `Default ${getMappedFieldPrefix('currency').replace(/:\s*$/, '') || 'Currency'}`;
-      if (lblGstEl) lblGstEl.textContent = `Default ${getMappedFieldPrefix('gstMode').replace(/:\s*$/, '') || 'Tax / GST Mode'}`;
 
       let targetClient = null;
       if (specificClientId) {
@@ -4152,8 +4577,9 @@
       if (titleEl) {
         titleEl.textContent = targetClient ? `Edit Client Presets: ${targetClient.name}` : 'New Client & Auto-Load Presets';
       }
-      modal.classList.remove('hidden');
+      applyFormTitlesUI();
       enhanceAndSyncAllThemedControls(modal);
+      modal.classList.remove('hidden');
     }
 
     function closeClientModal() {
@@ -4209,11 +4635,11 @@
         inv.clientEmail = payload.email;
         inv.currency = payload.currency;
         inv.gstMode = payload.gstMode;
-        syncAutoTaxableOption(inv, true);
         inv.lutNote = payload.lutNote;
         inv.visibleCompanyFieldIds = [...checkedFieldIds];
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
         inv.labels.heading = payload.heading;
+        syncAutoTaxableOption(inv, true);
       }
 
       closeClientModal();
@@ -4239,9 +4665,11 @@
         const fresh = buildBlankInvoiceDraft();
         fresh.invoiceNumber = ensureUniqueInvoiceNumber('#INV_001', null);
         state.currentInvoice = fresh;
+        syncAutoTaxableOption(state.currentInvoice, true);
         persistWorkspaceState();
         syncInvoiceFormFromState();
         renderA4Sheet();
+        triggerSheetRefreshAnimation();
         showToast('Started a fresh invoice draft', 'info');
       };
 
@@ -4362,8 +4790,8 @@
       document.getElementById('save-new-display-date').textContent = inv.displayDate || formatOrdinalDate(inv.invoiceDate);
 
       validateSaveNewInvoiceNumberUI();
-      modal.classList.remove('hidden');
       enhanceAndSyncAllThemedControls(modal);
+      modal.classList.remove('hidden');
     }
 
     function closeSaveAsNewModal() {
@@ -4381,20 +4809,20 @@
         validateSaveNewInvoiceNumberUI();
       }
       if (!isNaN(mIdx) && !isNaN(year) && year >= 2000 && year <= 2100) {
-        const curDate = parseLocalDate(document.getElementById('save-new-invoice-date').value) || new Date();
+        const dateInp = document.getElementById('save-new-invoice-date');
+        const curDate = parseLocalDate(dateInp.value) || new Date();
         const maxDay = getDaysInMonth(year, mIdx + 1);
         const clampedDay = Math.min(curDate.getDate(), maxDay);
         const nextIso = `${year}-${String(mIdx + 1).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
-        const dateEl = document.getElementById('save-new-invoice-date');
-        dateEl.value = nextIso;
-        syncThemedDateInputUI(dateEl);
+        dateInp.value = nextIso;
+        syncThemedDateInputUI(dateInp);
         document.getElementById('save-new-display-date').textContent = formatOrdinalDate(nextIso);
       }
     }
 
     function handleSaveNewDateChange(isoVal) {
-      const dateEl = document.getElementById('save-new-invoice-date');
-      syncThemedDateInputUI(dateEl);
+      const dateInp = document.getElementById('save-new-invoice-date');
+      if (dateInp) syncThemedDateInputUI(dateInp);
       document.getElementById('save-new-display-date').textContent = isoVal ? formatOrdinalDate(isoVal) : '';
     }
 
@@ -4463,14 +4891,16 @@
           const wasFullMonth = Number(item.billableDays) === Number(item.totalDaysInMonth);
           item.totalDaysInMonth = nextMaxDay;
           if (wasFullMonth) item.billableDays = nextMaxDay;
+          syncAutoItemCalculationLine(item, cloned);
         }
-        syncAutoItemCalculationLine(item, cloned);
       });
 
       state.currentInvoice = cloned;
+      syncAutoTaxableOption(state.currentInvoice, false);
       persistWorkspaceState();
       syncInvoiceFormFromState();
       renderA4Sheet();
+      triggerSheetRefreshAnimation();
       showToast(`Duplicated draft for ${formatMonthKeyLabel(nextMonthKey)} (${uniqueNextNum}) — click Save as New when ready`, 'info');
     }
 
@@ -4511,40 +4941,40 @@
 
       if (!binned.length) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-            <div class="text-sm font-bold text-slate-800">Client Bin is Empty</div>
-            <p class="text-xs text-slate-500">Deleted clients stay here for 30 days before permanent deletion.</p>
+          <div class="bg-white rounded-xl border border-neutral-200 p-8 text-center space-y-2">
+            <div class="text-sm font-bold text-neutral-800">Client Bin is Empty</div>
+            <p class="text-xs text-neutral-500">Deleted clients stay here for 30 days before permanent deletion.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = `
-        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold text-rose-800">Clients in the Bin are permanently removed after 30 days.</span>
           <button type="button" onclick="emptyClientsBin()"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
             Empty Client Bin
           </button>
         </div>
         ${binned.map(cli => {
           const daysLeft = getDaysRemainingInBin(cli.deletedAt);
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-white rounded-xl border border-neutral-200 p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold text-slate-900">${escapeHtml(cli.name)}</span>
+                  <span class="text-sm font-bold text-neutral-800">${escapeHtml(cli.name)}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
                 </div>
-                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(cli.address || 'No address')} · ${escapeHtml(cli.currency || 'INR')}</div>
+                <div class="text-xs text-neutral-500 mt-0.5">${escapeHtml(cli.address || 'No address')} · ${escapeHtml(cli.currency || 'INR')}</div>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="restoreClientFromBin('${escapeHtml(cli.id)}')"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   Restore
                 </button>
                 <button type="button" onclick="permanentlyDeleteClientFromBin('${escapeHtml(cli.id)}')"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                   Delete Forever
                 </button>
               </div>
@@ -4631,6 +5061,28 @@
       switchTab('invoice');
     }
 
+    function toggleClientExpand(clientId) {
+      if (!clientId) return;
+      const willOpen = !expandedClientIds.has(clientId);
+      if (willOpen) {
+        expandedClientIds.add(clientId);
+      } else {
+        expandedClientIds.delete(clientId);
+      }
+      const bodyEl = document.getElementById(`client-accordion-body-${clientId}`);
+      const chevronEl = document.getElementById(`client-accordion-chevron-${clientId}`);
+      if (bodyEl) {
+        bodyEl.classList.toggle('is-open', willOpen);
+      }
+      if (chevronEl) {
+        chevronEl.classList.toggle('is-open', willOpen);
+        chevronEl.classList.toggle('text-neutral-800', willOpen);
+      }
+      if (!bodyEl) {
+        renderClientsDirectory();
+      }
+    }
+
     function renderClientsDirectory() {
       const container = document.getElementById('clients-directory-container');
       const clipBox = document.getElementById('clients-month-clipboard');
@@ -4649,7 +5101,7 @@
         return;
       }
 
-      container.innerHTML = state.clients.map(cli => {
+      container.innerHTML = state.clients.map((cli, idx) => {
         const clientInvoices = state.savedInvoices.filter(inv =>
           inv.clientId === cli.id ||
           (inv.clientName || '').trim().toLowerCase() === (cli.name || '').trim().toLowerCase()
@@ -4657,9 +5109,11 @@
         const visibleCount = Array.isArray(cli.visibleCompanyFieldIds)
           ? cli.visibleCompanyFieldIds.length
           : state.companyFields.filter(f => !f.hidden).length;
+        const isExpanded = expandedClientIds.has(cli.id);
+        const staggerMs = Math.min(idx * 35, 210);
 
-        const invoicesListHtml = clientInvoices.length
-          ? `<div class="pt-2 border-t border-neutral-100 space-y-1.5">
+        const invoicesInnerHtml = clientInvoices.length
+          ? `<div class="pt-3 mt-3 border-t border-neutral-100 space-y-1.5">
               <div class="text-[11px] font-bold uppercase text-neutral-400">Saved Invoices (${clientInvoices.length})</div>
               ${clientInvoices.slice().reverse().map(inv => {
                 const t = computeInvoiceTotals(inv);
@@ -4681,21 +5135,27 @@
                 `;
               }).join('')}
             </div>`
-          : '';
+          : `<div class="pt-3 mt-3 border-t border-neutral-100 text-xs text-neutral-500">No saved invoices for this client yet.</div>`;
 
         return `
-          <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="min-w-0 space-y-0.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-sm font-bold text-neutral-800">${escapeHtml(cli.name)}</h3>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-800 text-white">${escapeHtml(cli.currency || 'INR')}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${visibleCount} / ${state.companyFields.length} Bank Fields Shown</span>
+          <div class="ui-interactive-card anim-item-enter bg-white rounded-xl border border-neutral-200 p-4 hover:border-neutral-300" style="animation-delay: ${staggerMs}ms;">
+            <div onclick="toggleClientExpand('${escapeHtml(cli.id)}')" class="flex flex-wrap items-start justify-between gap-3 cursor-pointer select-none">
+              <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                <svg id="client-accordion-chevron-${escapeHtml(cli.id)}" class="ui-accordion-chevron w-4 h-4 mt-0.5 text-neutral-500 shrink-0 ${isExpanded ? 'is-open text-neutral-800' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm font-bold text-neutral-800">${escapeHtml(cli.name)}</h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-800 text-white">${escapeHtml(cli.currency || 'INR')}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${clientInvoices.length} invoice${clientInvoices.length === 1 ? '' : 's'}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${visibleCount} / ${state.companyFields.length} Bank Fields Shown</span>
+                  </div>
+                  <p class="text-xs text-neutral-600 whitespace-pre-line">${escapeHtml(cli.address || 'No address saved')}</p>
+                  ${cli.taxId ? `<p class="text-[11px] text-neutral-500">${escapeHtml(taxPrefixLabel)} ${escapeHtml(cli.taxId)}</p>` : ''}
                 </div>
-                <p class="text-xs text-neutral-600 whitespace-pre-line">${escapeHtml(cli.address || 'No address saved')}</p>
-                ${cli.taxId ? `<p class="text-[11px] text-neutral-500">${escapeHtml(taxPrefixLabel)} ${escapeHtml(cli.taxId)}</p>` : ''}
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
                 <button type="button" onclick="loadClientForNewInvoice('${escapeHtml(cli.id)}')"
                   class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   Use Preset
@@ -4710,7 +5170,11 @@
                 </button>
               </div>
             </div>
-            ${invoicesListHtml}
+            <div id="client-accordion-body-${escapeHtml(cli.id)}" class="ui-accordion-collapse ${isExpanded ? 'is-open' : ''}">
+              <div class="ui-accordion-inner">
+                ${invoicesInnerHtml}
+              </div>
+            </div>
           </div>
         `;
       }).join('');
@@ -4745,19 +5209,19 @@
 
       if (!binned.length) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-            <div class="text-sm font-bold text-slate-800">Invoice Bin is Empty</div>
-            <p class="text-xs text-slate-500">Deleted invoices stay here for 30 days before permanent automatic removal.</p>
+          <div class="bg-white rounded-xl border border-neutral-200 p-8 text-center space-y-2">
+            <div class="text-sm font-bold text-neutral-800">Invoice Bin is Empty</div>
+            <p class="text-xs text-neutral-500">Deleted invoices stay here for 30 days before permanent automatic removal.</p>
           </div>
         `;
         return;
       }
 
       container.innerHTML = `
-        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold text-rose-800">Invoices in the Bin are automatically deleted after 30 days.</span>
           <button type="button" onclick="emptyInvoicesBin()"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
             Empty Invoice Bin
           </button>
         </div>
@@ -4766,21 +5230,21 @@
           const totals = computeInvoiceTotals(inv);
           const mInfo = getBillingMonthInfo(inv);
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-white rounded-xl border border-neutral-200 p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-bold text-slate-900">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</span>
+                  <span class="text-sm font-bold text-neutral-800">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
                 </div>
-                <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(mInfo.label)} · Total: <strong class="text-slate-800">${formatMoney(totals.grandTotal, inv.currency)}</strong></div>
+                <div class="text-xs text-neutral-500 mt-0.5">${escapeHtml(mInfo.label)} · Total: <strong class="text-neutral-800">${formatMoney(totals.grandTotal, inv.currency)}</strong></div>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="restoreInvoiceFromBin('${escapeHtml(inv.id)}')"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   Restore
                 </button>
                 <button type="button" onclick="permanentlyDeleteInvoiceFromBin('${escapeHtml(inv.id)}')"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                   Delete Forever
                 </button>
               </div>
@@ -4795,10 +5259,11 @@
       const found = state.savedInvoices.find(s => s.id === id);
       if (!found) return;
       state.currentInvoice = JSON.parse(JSON.stringify(found));
-      syncAutoTaxableOption(state.currentInvoice);
+      syncAutoTaxableOption(state.currentInvoice, false);
       persistWorkspaceState();
       syncInvoiceFormFromState();
       renderA4Sheet();
+      triggerSheetRefreshAnimation();
       switchTab('invoice');
       showToast(`Loaded invoice ${found.invoiceNumber}`);
     }
@@ -4811,9 +5276,11 @@
       copy.id = `draft_${Date.now()}`;
       copy.invoiceNumber = ensureUniqueInvoiceNumber(`${found.invoiceNumber}_COPY`, null);
       state.currentInvoice = copy;
+      syncAutoTaxableOption(state.currentInvoice, false);
       persistWorkspaceState();
       syncInvoiceFormFromState();
       renderA4Sheet();
+      triggerSheetRefreshAnimation();
       switchTab('invoice');
       showToast(`Loaded copy as ${copy.invoiceNumber}`, 'info');
     }
@@ -4948,8 +5415,8 @@
             const wasFull = Number(item.billableDays) === Number(item.totalDaysInMonth);
             item.totalDaysInMonth = tMaxDays;
             if (wasFull) item.billableDays = tMaxDays;
+            syncAutoItemCalculationLine(item, cloned);
           }
-          syncAutoItemCalculationLine(item, cloned);
         });
 
         state.savedInvoices.push(cloned);
@@ -4969,7 +5436,7 @@
       const srcLabel = formatMonthKeyLabel(clip.sourceMonthKey);
       const dstLabel = formatMonthKeyLabel(clip.targetMonthKey);
       return `
-        <div class="bg-neutral-100 border border-neutral-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-white border border-neutral-300 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-neutral-800">
             <strong>Monthly Clipboard Ready:</strong> ${clip.invoices.length} invoice(s) copied from <strong>${escapeHtml(srcLabel)}</strong>.
           </div>
@@ -4979,12 +5446,34 @@
               Paste &amp; Generate for ${escapeHtml(dstLabel)}
             </button>
             <button type="button" onclick="clearMonthlyClipboard()"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-200 transition">
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-100 transition">
               Clear
             </button>
           </div>
         </div>
       `;
+    }
+
+    function toggleMonthExpand(monthKey) {
+      if (!monthKey) return;
+      const willOpen = !expandedMonthKeys.has(monthKey);
+      if (willOpen) {
+        expandedMonthKeys.add(monthKey);
+      } else {
+        expandedMonthKeys.delete(monthKey);
+      }
+      const bodyEl = document.getElementById(`month-accordion-body-${monthKey}`);
+      const chevronEl = document.getElementById(`month-accordion-chevron-${monthKey}`);
+      if (bodyEl) {
+        bodyEl.classList.toggle('is-open', willOpen);
+      }
+      if (chevronEl) {
+        chevronEl.classList.toggle('is-open', willOpen);
+        chevronEl.classList.toggle('text-neutral-800', willOpen);
+      }
+      if (!bodyEl) {
+        renderMonthsLedger();
+      }
     }
 
     function renderMonthsLedger() {
@@ -5015,8 +5504,10 @@
 
       const sortedKeys = Array.from(groups.keys()).sort((a, b) => b.localeCompare(a));
 
-      container.innerHTML = sortedKeys.map(key => {
+      container.innerHTML = sortedKeys.map((key, idx) => {
         const group = groups.get(key);
+        const isExpanded = expandedMonthKeys.has(key);
+        const staggerMs = Math.min(idx * 35, 210);
         let inrTotal = 0;
         let usdTotal = 0;
         group.invoices.forEach(inv => {
@@ -5030,47 +5521,57 @@
           usdTotal > 0 ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700">${formatMoney(usdTotal, 'USD')}</span>` : ''
         ].filter(Boolean).join('');
 
+        const monthInvoicesInnerHtml = `
+          <div class="mt-3 pt-2 border-t border-neutral-100 divide-y divide-neutral-100">
+            ${group.invoices.map(inv => {
+              const t = computeInvoiceTotals(inv);
+              return `
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold text-neutral-800">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</div>
+                    <div class="text-[11px] text-neutral-500">Date: ${escapeHtml(inv.displayDate || inv.invoiceDate)} · ${escapeHtml(t.effectiveGstMode)}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-neutral-800 text-sm mr-1">${formatMoney(t.grandTotal, inv.currency)}</span>
+                    <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
+                      class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-semibold transition">
+                      Edit
+                    </button>
+                    <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
+                      class="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold transition">
+                      Clone
+                    </button>
+                    <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
+                      class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold transition">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
         return `
-          <div class="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-2.5">
+          <div class="ui-interactive-card anim-item-enter bg-white rounded-xl border border-neutral-200 p-4 hover:border-neutral-300" style="animation-delay: ${staggerMs}ms;">
+            <div onclick="toggleMonthExpand('${escapeHtml(key)}')" class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
               <div class="flex flex-wrap items-center gap-2">
+                <svg id="month-accordion-chevron-${escapeHtml(key)}" class="ui-accordion-chevron w-4 h-4 text-neutral-500 shrink-0 ${isExpanded ? 'is-open text-neutral-800' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
                 <h3 class="text-sm font-bold text-neutral-800">${escapeHtml(group.info.label)}</h3>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${group.invoices.length} invoice${group.invoices.length === 1 ? '' : 's'}</span>
                 ${totalsBadges}
               </div>
-              <button type="button" onclick="copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
+              <button type="button" onclick="event.stopPropagation(); copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
                 class="px-3 py-1 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                 Copy Month → Next
               </button>
             </div>
-
-            <div class="divide-y divide-neutral-100">
-              ${group.invoices.map(inv => {
-                const t = computeInvoiceTotals(inv);
-                return `
-                  <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0">
-                      <div class="font-bold text-neutral-800">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</div>
-                      <div class="text-[11px] text-neutral-500">Date: ${escapeHtml(inv.displayDate || inv.invoiceDate)} · ${escapeHtml(t.effectiveGstMode)}</div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-neutral-800 text-sm mr-1">${formatMoney(t.grandTotal, inv.currency)}</span>
-                      <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
-                        class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-semibold transition">
-                        Edit
-                      </button>
-                      <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
-                        class="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold transition">
-                        Clone
-                      </button>
-                      <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
-                        class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold transition">
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+            <div id="month-accordion-body-${escapeHtml(key)}" class="ui-accordion-collapse ${isExpanded ? 'is-open' : ''}">
+              <div class="ui-accordion-inner">
+                ${monthInvoicesInnerHtml}
+              </div>
             </div>
           </div>
         `;
@@ -5080,180 +5581,9 @@
     // ============================================================================
     // 9. SECTION 4: LETTERHEAD BANNERS, 4-DIRECTION ALIGNMENT & BANK FIELDS
     // ============================================================================
-    function triggerBrandLogoUpload() {
-      const inp = document.getElementById('header-brand-logo-input');
-      if (!inp) return;
-      inp.value = '';
-      inp.click();
-    }
-
-    function openBrandEditModal() {
-      applyBrandUI();
-      applySiteLogoAndFavicon();
-      const modal = document.getElementById('brand-edit-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-          const titleInp = document.getElementById('modal-brand-title');
-          if (titleInp) {
-            titleInp.focus();
-            titleInp.select();
-          }
-        }, 20);
-      }
-    }
-
-    function closeBrandEditModal() {
-      const modal = document.getElementById('brand-edit-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function syncBrandText(field, rawText, isBlur = false) {
-      const state = ensureWorkspaceState();
-      if (!state.brand) state.brand = { ...DEFAULT_BRAND };
-      const cleaned = String(rawText ?? '').replace(/\u00a0/g, ' ').replace(/\r?\n/g, ' ');
-      const trimmed = cleaned.trim();
-      if (isBlur) {
-        state.brand[field] = trimmed || DEFAULT_BRAND[field] || '';
-      } else {
-        state.brand[field] = trimmed;
-      }
-      persistWorkspaceState();
-      applyBrandUI(isBlur);
-      applySiteLogoAndFavicon();
-    }
-
-    function applyBrandUI(forceActiveSync = false) {
-      const state = ensureWorkspaceState();
-      const brand = { ...DEFAULT_BRAND, ...(state.brand || {}) };
-      const rawTitle = state.brand && state.brand.title !== undefined ? state.brand.title : DEFAULT_BRAND.title;
-      const rawSubtitle = state.brand && state.brand.subtitle !== undefined ? state.brand.subtitle : DEFAULT_BRAND.subtitle;
-      const effectiveTitle = (rawTitle || '').trim() || DEFAULT_BRAND.title;
-      const effectiveSubtitle = (rawSubtitle || '').trim() || DEFAULT_BRAND.subtitle;
-
-      document.title = effectiveTitle;
-
-      const headerTitleEl = document.getElementById('brand-title-text');
-      if (headerTitleEl && (forceActiveSync || document.activeElement !== headerTitleEl)) {
-        headerTitleEl.textContent = effectiveTitle;
-      }
-      const headerSubEl = document.getElementById('brand-subtitle-text');
-      if (headerSubEl && (forceActiveSync || document.activeElement !== headerSubEl)) {
-        headerSubEl.textContent = effectiveSubtitle;
-      }
-
-      const inputTitleEl = document.getElementById('input-brand-title');
-      if (inputTitleEl && (forceActiveSync || document.activeElement !== inputTitleEl)) {
-        inputTitleEl.value = forceActiveSync ? effectiveTitle : rawTitle;
-      }
-      const inputSubEl = document.getElementById('input-brand-subtitle');
-      if (inputSubEl && (forceActiveSync || document.activeElement !== inputSubEl)) {
-        inputSubEl.value = forceActiveSync ? effectiveSubtitle : rawSubtitle;
-      }
-
-      const modalTitleEl = document.getElementById('modal-brand-title');
-      if (modalTitleEl && (forceActiveSync || document.activeElement !== modalTitleEl)) {
-        modalTitleEl.value = forceActiveSync ? effectiveTitle : rawTitle;
-      }
-      const modalSubEl = document.getElementById('modal-brand-subtitle');
-      if (modalSubEl && (forceActiveSync || document.activeElement !== modalSubEl)) {
-        modalSubEl.value = forceActiveSync ? effectiveSubtitle : rawSubtitle;
-      }
-    }
-
-    function resetBrandDefaults() {
-      requestConfirmation({
-        title: 'Reset Workspace Name & Subtitle?',
-        message: 'Restore the top-left workspace title and subtitle back to their default values?',
-        confirmLabel: 'Reset Name',
-        variant: 'warning',
-        onConfirm: () => {
-          const state = ensureWorkspaceState();
-          state.brand = { ...DEFAULT_BRAND };
-          persistWorkspaceState({ immediateDriveSync: true });
-          applyBrandUI(true);
-          applySiteLogoAndFavicon();
-          showToast('Restored default workspace name and subtitle', 'info');
-        }
-      });
-    }
-
-    function applySiteLogoAndFavicon() {
-      const state = ensureWorkspaceState();
-      const logoUrl = (state.letterhead && state.letterhead.siteLogo) || '';
-      const brandTitle = (state.brand && state.brand.title) || DEFAULT_BRAND.title;
-      const initialChar = (brandTitle.trim().charAt(0) || 'I').toUpperCase();
-      const activeHref = logoUrl || buildDefaultFaviconUri(initialChar);
-
-      // Update browser tab favicon & Apple touch icon
-      const favEl = document.getElementById('dynamic-favicon');
-      if (favEl) {
-        favEl.type = logoUrl ? (logoUrl.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png') : 'image/svg+xml';
-        favEl.href = activeHref;
-      }
-      const appleEl = document.getElementById('dynamic-apple-icon');
-      if (appleEl) {
-        appleEl.href = activeHref;
-      }
-
-      // Update top-left header brand badge
-      const brandImg = document.getElementById('brand-logo-img');
-      const brandFallback = document.getElementById('brand-logo-fallback');
-      if (brandImg && brandFallback) {
-        brandFallback.textContent = initialChar;
-        if (logoUrl) {
-          brandImg.src = logoUrl;
-          brandImg.classList.remove('hidden');
-          brandFallback.classList.add('hidden');
-        } else {
-          brandImg.classList.add('hidden');
-          brandFallback.classList.remove('hidden');
-        }
-      }
-
-      // Update Section 4 thumbnail preview & status text
-      const logoStatus = document.getElementById('site-logo-upload-status');
-      const logoThumb = document.getElementById('site-logo-thumb-preview');
-      const logoThumbFallback = document.getElementById('site-logo-thumb-fallback');
-      if (logoStatus && logoThumb && logoThumbFallback) {
-        logoThumbFallback.textContent = initialChar;
-        if (logoUrl) {
-          logoStatus.textContent = 'Custom website logo & favicon active';
-          logoThumb.src = logoUrl;
-          logoThumb.classList.remove('hidden');
-          logoThumbFallback.classList.add('hidden');
-        } else {
-          logoStatus.textContent = 'Using default dark grey icon';
-          logoThumb.classList.add('hidden');
-          logoThumbFallback.classList.remove('hidden');
-        }
-      }
-
-      // Update Brand Edit Modal preview & remove button
-      const modalImg = document.getElementById('modal-brand-logo-preview');
-      const modalFallback = document.getElementById('modal-brand-logo-fallback');
-      const modalStatus = document.getElementById('modal-brand-logo-status');
-      const modalRemoveBtn = document.getElementById('modal-brand-logo-remove');
-      if (modalImg && modalFallback) {
-        modalFallback.textContent = initialChar;
-        if (logoUrl) {
-          modalImg.src = logoUrl;
-          modalImg.classList.remove('hidden');
-          modalFallback.classList.add('hidden');
-          if (modalStatus) modalStatus.textContent = 'Custom logo active';
-          if (modalRemoveBtn) modalRemoveBtn.classList.remove('hidden');
-        } else {
-          modalImg.classList.add('hidden');
-          modalFallback.classList.remove('hidden');
-          if (modalStatus) modalStatus.textContent = 'Using default icon';
-          if (modalRemoveBtn) modalRemoveBtn.classList.add('hidden');
-        }
-      }
-    }
-
-    function optimizeSiteLogoDataUrl(rawDataUrl, fileType) {
+    function optimizeSiteLogoDataUrl(rawDataUrl) {
       return new Promise((resolve) => {
-        if (!rawDataUrl || fileType === 'image/svg+xml') {
+        if (!rawDataUrl || rawDataUrl.startsWith('data:image/svg+xml')) {
           resolve(rawDataUrl);
           return;
         }
@@ -5265,11 +5595,9 @@
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext('2d');
-            const w = img.naturalWidth || img.width || size;
-            const h = img.naturalHeight || img.height || size;
-            const scale = Math.min(size / w, size / h);
-            const drawW = w * scale;
-            const drawH = h * scale;
+            const scale = Math.min(size / (img.naturalWidth || size), size / (img.naturalHeight || size));
+            const drawW = (img.naturalWidth || size) * scale;
+            const drawH = (img.naturalHeight || size) * scale;
             ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
             resolve(canvas.toDataURL('image/png'));
           } catch (e) {
@@ -5285,33 +5613,34 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const state = ensureWorkspaceState();
-      const labelName = key === 'siteLogo'
-        ? 'Website Logo'
-        : (key === 'headerImg' ? 'Header Banner' : 'Footer Banner');
+      const labelName = key === 'siteLogo' ? 'Website Logo' : (key === 'headerImg' ? 'Header Banner' : 'Footer Banner');
       const hasExisting = Boolean(state.letterhead && state.letterhead[key]);
 
       const readFileAndApply = () => {
         const reader = new FileReader();
         reader.onload = async function (e) {
-          let finalDataUrl = e.target.result;
+          let resultData = e.target.result;
           if (key === 'siteLogo') {
-            finalDataUrl = await optimizeSiteLogoDataUrl(finalDataUrl, file.type);
+            resultData = await optimizeSiteLogoDataUrl(resultData);
           }
-          state.letterhead[key] = finalDataUrl;
+          state.letterhead[key] = resultData;
           persistWorkspaceState({ immediateDriveSync: true });
-          syncLetterheadAndAlignmentUI();
-          applySiteLogoAndFavicon();
-          renderA4Sheet();
+          if (key === 'siteLogo') {
+            applySiteLogoAndFavicon();
+          } else {
+            syncLetterheadAndAlignmentUI();
+            renderA4Sheet();
+          }
           showToast(`Uploaded ${labelName}`);
         };
         reader.readAsDataURL(file);
       };
 
-      if (hasExisting) {
+      if (hasExisting && key !== 'siteLogo') {
         requestConfirmation({
           title: `Replace Existing ${labelName}?`,
           message: `Do you want to overwrite your current ${labelName} with "${file.name}"?`,
-          confirmLabel: 'Replace Image',
+          confirmLabel: 'Replace Banner',
           variant: 'warning',
           onConfirm: readFileAndApply
         });
@@ -5324,20 +5653,23 @@
     function clearLetterheadImage(key) {
       const state = ensureWorkspaceState();
       if (!state.letterhead || !state.letterhead[key]) return;
-      const labelName = key === 'siteLogo'
-        ? 'Website Logo'
-        : (key === 'headerImg' ? 'Header Banner' : 'Footer Banner');
+      const labelName = key === 'siteLogo' ? 'Website Logo' : (key === 'headerImg' ? 'Header Banner' : 'Footer Banner');
       requestConfirmation({
         title: `Remove ${labelName}?`,
-        message: `Are you sure you want to remove the uploaded ${labelName}?`,
-        confirmLabel: 'Remove',
+        message: key === 'siteLogo'
+          ? 'Reset the website logo and browser tab favicon back to the default icon?'
+          : `Are you sure you want to remove the uploaded ${labelName} from your letterhead?`,
+        confirmLabel: key === 'siteLogo' ? 'Reset Logo' : 'Remove Banner',
         variant: 'danger',
         onConfirm: () => {
           state.letterhead[key] = '';
           persistWorkspaceState({ immediateDriveSync: true });
-          syncLetterheadAndAlignmentUI();
-          applySiteLogoAndFavicon();
-          renderA4Sheet();
+          if (key === 'siteLogo') {
+            applySiteLogoAndFavicon();
+          } else {
+            syncLetterheadAndAlignmentUI();
+            renderA4Sheet();
+          }
           showToast(`Removed ${labelName}`, 'info');
         }
       });
@@ -5569,7 +5901,7 @@
               <span class="text-neutral-400 text-[11px]">✎</span>
               <input type="text" id="company-field-label-${escapeHtml(f.id)}" value="${escapeHtml(f.label)}"
                 oninput="updateCompanyFieldLabel('${escapeHtml(f.id)}', this.value)"
-                class="w-full bg-transparent font-bold text-neutral-800 text-xs px-1 py-0.5 rounded hover:bg-neutral-50 focus:bg-neutral-50 focus:outline-none focus:ring-1 focus:ring-neutral-700" />
+                class="w-full bg-transparent font-bold text-neutral-800 text-xs px-1 py-0.5 rounded hover:bg-neutral-50 focus:bg-neutral-50 focus:outline-none focus:ring-1 focus:ring-neutral-400" />
               ${f.hidden ? '<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 shrink-0">Hidden</span>' : ''}
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -5583,8 +5915,8 @@
                 class="px-1.5 py-0.5 rounded text-[11px] font-bold ${f.boldValue ? 'bg-neutral-800 text-white' : 'text-neutral-500 hover:bg-neutral-100'}">
                 B
               </button>
-              ${idx > 0 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', -1)" title="Move up" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-800">↑</button>` : ''}
-              ${idx < state.companyFields.length - 1 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', 1)" title="Move down" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-800">↓</button>` : ''}
+              ${idx > 0 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', -1)" title="Move up" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-900">↑</button>` : ''}
+              ${idx < state.companyFields.length - 1 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', 1)" title="Move down" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-900">↓</button>` : ''}
               <button type="button" onclick="removeCompanyField('${escapeHtml(f.id)}')" title="Remove field" class="px-1 py-0.5 text-rose-500 hover:text-rose-700 font-bold">&times;</button>
             </div>
           </div>
@@ -5638,8 +5970,8 @@
           footerThumb.classList.add('hidden');
         }
       }
+
       applyBrandUI();
-      applySiteLogoAndFavicon();
       renderCompanyFieldsEditor();
     }
 
@@ -5654,7 +5986,6 @@
       const lh = state.letterhead || {};
       const totals = computeInvoiceTotals(inv);
 
-      // Header Banner
       const headerImgEl = document.getElementById('sheet-header-img');
       if (headerImgEl) {
         if (lh.headerImg) {
@@ -5668,7 +5999,6 @@
         }
       }
 
-      // Footer Banner
       const footerImgEl = document.getElementById('sheet-footer-img');
       if (footerImgEl) {
         if (lh.footerImg) {
@@ -5682,7 +6012,6 @@
         }
       }
 
-      // Main Zone Spacing & Position
       const mainZone = document.getElementById('sheet-main-zone');
       if (mainZone) {
         const combinedTop = (Number(align.headerToTitleGap) || 0) + (Number(align.mainTopGap) || 0);
@@ -5691,7 +6020,6 @@
         mainZone.style.transform = `translateX(${Number(align.mainX) || 0}px)`;
       }
 
-      // Inline-Editable Heading & Labels
       const fontScale = Math.min(160, Math.max(65, Number(align.fontScale) || 100)) / 100;
       const effHeadingPx = Math.round(((Number(align.headingFontSize) || 19) * fontScale) * 10) / 10;
       const effMetaPx = Math.round(((Number(align.metaFontSize) || 13) * fontScale) * 10) / 10;
@@ -5709,19 +6037,13 @@
       }
 
       const metaGridEl = document.getElementById('sheet-meta-grid');
-      if (metaGridEl) {
-        metaGridEl.style.fontSize = `${effMetaPx}px`;
-      }
+      if (metaGridEl) metaGridEl.style.fontSize = `${effMetaPx}px`;
 
       const rightMetaTableEl = document.getElementById('sheet-right-meta-table');
-      if (rightMetaTableEl) {
-        rightMetaTableEl.style.fontSize = `${effMetaPx}px`;
-      }
+      if (rightMetaTableEl) rightMetaTableEl.style.fontSize = `${effMetaPx}px`;
 
       const invoiceTableEl = document.getElementById('sheet-invoice-table');
-      if (invoiceTableEl) {
-        invoiceTableEl.style.fontSize = `${effTablePx}px`;
-      }
+      if (invoiceTableEl) invoiceTableEl.style.fontSize = `${effTablePx}px`;
 
       const lblInvNoEl = document.getElementById('sheet-lbl-invNo');
       if (lblInvNoEl && document.activeElement !== lblInvNoEl) {
@@ -5733,7 +6055,6 @@
         lblBillToEl.textContent = labels.billToLabel || DEFAULT_LABELS.billToLabel;
       }
 
-      // Left Metadata Column (Invoice No & Bill To)
       const leftCol = document.getElementById('sheet-left-meta-col');
       if (leftCol) {
         const wPct = Math.min(80, Math.max(25, Number(align.leftMetaWidth) || 52));
@@ -5765,7 +6086,6 @@
         clientMetaEl.textContent = metaParts.join('  |  ');
       }
 
-      // Right Metadata Column (Date, Bill From & Bank Fields)
       const rightCol = document.getElementById('sheet-right-meta-col');
       if (rightCol) {
         rightCol.style.transform = `translate(${Number(align.rightMetaX) || 0}px, ${Number(align.rightMetaY) || 0}px)`;
@@ -5931,9 +6251,6 @@
       window.print();
     }
 
-    // ============================================================================
-    // ZIP BUILDER & EDITABLE WORD (.DOCX) EXPORT
-    // ============================================================================
     const CRC32_TABLE = (() => {
       const tbl = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -6346,7 +6663,8 @@
         `;
 
         const topGapTwips = Math.max(0, ((Number(align.headerToTitleGap) || 0) + (Number(align.mainTopGap) || 0)) * 15);
-        const taxPrefixLabel = getMappedFieldPrefix('clientTaxId');
+        const docTaxPrefix = getMappedFieldPrefix('clientTaxId');
+        const docEmailPrefix = getMappedFieldPrefix('clientEmail');
 
         const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -6360,7 +6678,6 @@
                 </w:r>
               </w:p>
 
-              <!-- Borderless 2-Column Metadata Table -->
               <w:tbl>
                 <w:tblPr>
                   <w:tblW w:w="9800" w:type="dxa"/>
@@ -6384,7 +6701,8 @@
                     </w:p>
                     ${multilineParagraphsXml((inv.clientName || '').toUpperCase(), true, docMetaHp)}
                     ${multilineParagraphsXml(inv.clientAddress || '', false, docMetaHp)}
-                    ${inv.clientTaxId ? multilineParagraphsXml(`${taxPrefixLabel} ${inv.clientTaxId}`, false, docMetaSubHp) : ''}
+                    ${inv.clientTaxId ? multilineParagraphsXml(`${docTaxPrefix} ${inv.clientTaxId}`, false, docMetaSubHp) : ''}
+                    ${inv.clientEmail ? multilineParagraphsXml(`${docEmailPrefix} ${inv.clientEmail}`, false, docMetaSubHp) : ''}
                   </w:tc>
                   <w:tc>
                     <w:tcPr><w:tcW w:w="${docRightColW}" w:type="dxa"/></w:tcPr>
@@ -6406,7 +6724,6 @@
 
               <w:p><w:pPr><w:spacing w:before="0" w:after="140"/></w:pPr></w:p>
 
-              <!-- Full-Bordered 3-Column Invoice Table -->
               <w:tbl>
                 <w:tblPr>
                   <w:tblW w:w="9800" w:type="dxa"/>
@@ -6754,7 +7071,7 @@
           badge: 'bg-neutral-100 text-neutral-800'
         },
         syncing: {
-          btn: 'border-neutral-400 bg-neutral-100 text-neutral-800',
+          btn: 'border-neutral-300 bg-neutral-100 text-neutral-800',
           dot: 'bg-neutral-800 animate-pulse',
           badge: 'bg-neutral-100 text-neutral-800'
         },
@@ -7563,13 +7880,13 @@
       };
 
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-200 ${colors[variant] || colors.success}`;
+      toast.className = `anim-toast-enter pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-200 ${colors[variant] || colors.success}`;
       toast.textContent = message;
       container.appendChild(toast);
 
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(6px)';
+        toast.style.transform = 'translateX(14px) scale(0.97)';
         setTimeout(() => toast.remove(), 220);
       }, 2800);
     }
