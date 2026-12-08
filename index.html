@@ -2565,7 +2565,8 @@
       autoAppendCalcSubtext: true,
       roundLineItemsFloor: false,
       roundGrandTotalNearest: false,
-      showTaxableRow: true,
+      showTaxableRow: false,
+      showTaxableRowManual: false,
       showZeroGstRow: false
     };
 
@@ -3261,13 +3262,60 @@
     // ============================================================================
     // 4. CALCULATIONS, LINE ITEMS & INVOICE FORM STATE
     // ============================================================================
-    function syncAutoTaxableOption(inv) {
+    function shouldAutoShowTaxableRow(inv, computedSubtotal = null) {
+      if (!inv) return false;
+      const effectiveGstMode = inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST');
+      if (effectiveGstMode === 'NONE') return false;
+
+      let subtotal = computedSubtotal;
+      if (subtotal === null || subtotal === undefined) {
+        const items = Array.isArray(inv.items) ? inv.items : [];
+        const roundFloor = Boolean(inv.calculationOptions && inv.calculationOptions.roundLineItemsFloor);
+        subtotal = items.reduce((sum, item) => {
+          let rawAmount = 0;
+          const bType = (item && item.billingType) || 'MONTHLY';
+          if (bType === 'HOURLY') {
+            rawAmount = (Number(item.hours) || 0) * (Number(item.hourlyRate) || 0);
+          } else if (bType === 'FIXED') {
+            rawAmount = Number(item.fixedAmount) || 0;
+          } else {
+            const rate = Number(item.monthlyRate) || 0;
+            const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
+            const billDays = Math.max(0, Number(item.billableDays) || 0);
+            rawAmount = (rate / totalDays) * billDays;
+          }
+          const lineAmt = roundFloor ? Math.floor(rawAmount + 1e-9) : (Math.round(rawAmount * 100) / 100);
+          return sum + lineAmt;
+        }, 0);
+        subtotal = Math.round(subtotal * 100) / 100;
+      }
+
+      return subtotal > 0;
+    }
+
+    function syncAutoTaxableOption(inv, forceAuto = false) {
       if (!inv) return;
       if (!inv.calculationOptions) {
         inv.calculationOptions = { ...DEFAULT_CALCULATION_OPTIONS };
       }
-      if (typeof inv.calculationOptions.showTaxableRow !== 'boolean') {
-        inv.calculationOptions.showTaxableRow = true;
+      if (forceAuto) {
+        inv.calculationOptions.showTaxableRowManual = false;
+      }
+      if (!inv.calculationOptions.showTaxableRowManual) {
+        inv.calculationOptions.showTaxableRow = shouldAutoShowTaxableRow(inv);
+      }
+    }
+
+    function syncTaxableRowCheckboxUI(inv) {
+      if (!inv) return;
+      const totals = computeInvoiceTotals(inv);
+      const chkTaxable = document.getElementById('opt-show-taxable');
+      const badgeEl = document.getElementById('opt-taxable-auto-badge');
+      if (chkTaxable) {
+        chkTaxable.checked = Boolean(totals.calcOpts.showTaxableRow);
+      }
+      if (badgeEl) {
+        badgeEl.textContent = totals.calcOpts.showTaxableRowManual ? 'Manual' : 'Auto';
       }
     }
 
@@ -3278,13 +3326,16 @@
         inv.calculationOptions = { ...DEFAULT_CALCULATION_OPTIONS };
       }
       inv.calculationOptions[optKey] = Boolean(checked);
-      const badgeEl = document.getElementById('opt-taxable-auto-badge');
-      if (optKey === 'showTaxableRow' && badgeEl) {
-        badgeEl.textContent = 'Manual';
+      if (optKey === 'showTaxableRow') {
+        inv.calculationOptions.showTaxableRowManual = true;
+      }
+      if (optKey === 'roundLineItemsFloor') {
+        syncAutoTaxableOption(inv, false);
       }
       if (optKey === 'autoAppendCalcSubtext' && checked && Array.isArray(inv.items)) {
         inv.items.forEach(item => syncAutoItemCalculationLine(item, inv));
       }
+      syncTaxableRowCheckboxUI(inv);
       persistWorkspaceState();
       renderItemsEditor();
       renderA4Sheet();
@@ -3373,6 +3424,9 @@
 
       const subtotal = Math.round(lineAmounts.reduce((sum, val) => sum + val, 0) * 100) / 100;
       const effectiveGstMode = inv && inv.currency === 'USD' ? 'NONE' : ((inv && inv.gstMode) || 'IGST');
+      const effectiveShowTaxableRow = calcOpts.showTaxableRowManual
+        ? Boolean(calcOpts.showTaxableRow)
+        : (effectiveGstMode !== 'NONE' && subtotal > 0);
 
       let igst = 0;
       let cgst = 0;
@@ -3398,7 +3452,10 @@
         cgst,
         sgst,
         grandTotal,
-        calcOpts
+        calcOpts: {
+          ...calcOpts,
+          showTaxableRow: effectiveShowTaxableRow
+        }
       };
     }
 
@@ -3548,8 +3605,15 @@
             if (gstSelect) gstSelect.value = 'IGST';
           }
         }
+        syncAutoTaxableOption(inv, true);
+        syncTaxableRowCheckboxUI(inv);
         enhanceAndSyncAllThemedControls();
         renderItemsEditor();
+      }
+
+      if (field === 'gstMode') {
+        syncAutoTaxableOption(inv, true);
+        syncTaxableRowCheckboxUI(inv);
       }
 
       if (field === 'invoiceNumber') {
@@ -3623,6 +3687,8 @@
         variant: 'danger',
         onConfirm: () => {
           inv.items.splice(idx, 1);
+          syncAutoTaxableOption(inv, false);
+          syncTaxableRowCheckboxUI(inv);
           persistWorkspaceState();
           renderItemsEditor();
           renderA4Sheet();
@@ -3647,6 +3713,8 @@
       if (numericFields.includes(field) || field === 'billingType') {
         syncAutoItemCalculationLine(item, inv);
       }
+      syncAutoTaxableOption(inv, false);
+      syncTaxableRowCheckboxUI(inv);
 
       persistWorkspaceState();
       if (field === 'billingType') {
@@ -3803,17 +3871,17 @@
         if (usdHint) usdHint.classList.add('hidden');
       }
 
+      syncAutoTaxableOption(inv, false);
       const opts = { ...DEFAULT_CALCULATION_OPTIONS, ...(inv.calculationOptions || {}) };
       const chkAutoCalc = document.getElementById('opt-auto-calc-subtext');
       const chkFloor = document.getElementById('opt-round-line-items');
       const chkGrand = document.getElementById('opt-round-grand-total');
-      const chkTaxable = document.getElementById('opt-show-taxable');
       const chkZeroGst = document.getElementById('opt-show-zero-gst');
       if (chkAutoCalc) chkAutoCalc.checked = Boolean(opts.autoAppendCalcSubtext);
       if (chkFloor) chkFloor.checked = Boolean(opts.roundLineItemsFloor);
       if (chkGrand) chkGrand.checked = Boolean(opts.roundGrandTotalNearest);
-      if (chkTaxable) chkTaxable.checked = Boolean(opts.showTaxableRow);
       if (chkZeroGst) chkZeroGst.checked = Boolean(opts.showZeroGstRow);
+      syncTaxableRowCheckboxUI(inv);
 
       updateInvoiceRecordStatusBadge();
       validateCurrentInvoiceNumberUI();
@@ -3889,6 +3957,7 @@
       inv.clientEmail = client.email || '';
       inv.currency = client.currency || 'INR';
       inv.gstMode = inv.currency === 'USD' ? 'NONE' : (client.gstMode || 'IGST');
+      syncAutoTaxableOption(inv, true);
       if (client.lutNote !== undefined) inv.lutNote = client.lutNote;
       if (client.heading) {
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
@@ -4140,6 +4209,7 @@
         inv.clientEmail = payload.email;
         inv.currency = payload.currency;
         inv.gstMode = payload.gstMode;
+        syncAutoTaxableOption(inv, true);
         inv.lutNote = payload.lutNote;
         inv.visibleCompanyFieldIds = [...checkedFieldIds];
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
