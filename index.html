@@ -6364,24 +6364,39 @@
         }
         const mimeMatch = dataUrl.match(/^data:([^;]+);base64,/i);
         const mime = mimeMatch ? mimeMatch[1].toLowerCase() : '';
-        if (mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/jpg') {
-          resolve(dataUrlToUint8Array(dataUrl));
-          return;
-        }
+        const isNativeWordImage = mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/jpg';
+
         const img = new Image();
         img.onload = () => {
+          const naturalW = img.naturalWidth || img.width || 0;
+          const naturalH = img.naturalHeight || img.height || 0;
+
+          if (isNativeWordImage) {
+            const decoded = dataUrlToUint8Array(dataUrl);
+            resolve(decoded ? { ...decoded, width: naturalW, height: naturalH } : null);
+            return;
+          }
+
           try {
             const canvas = document.createElement('canvas');
-            canvas.width = img.naturalWidth || img.width || 800;
-            canvas.height = img.naturalHeight || img.height || 160;
+            canvas.width = naturalW || 800;
+            canvas.height = naturalH || 160;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(dataUrlToUint8Array(canvas.toDataURL('image/png')));
+            const decoded = dataUrlToUint8Array(canvas.toDataURL('image/png'));
+            resolve(decoded ? { ...decoded, width: canvas.width, height: canvas.height } : null);
           } catch (e) {
             resolve(null);
           }
         };
-        img.onerror = () => resolve(null);
+        img.onerror = () => {
+          if (isNativeWordImage) {
+            const decoded = dataUrlToUint8Array(dataUrl);
+            resolve(decoded ? { ...decoded, width: 0, height: 0 } : null);
+          } else {
+            resolve(null);
+          }
+        };
         img.src = dataUrl;
       });
     }
@@ -6545,7 +6560,24 @@
         const docRels = [];
         let sectPrHeaderFooterRefs = '';
 
-        const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        const computeDocxBannerEmu = (decodedImg, widthPct, maxHeightPx) => {
+          const maxCx = Math.round(6188710 * (Math.max(10, Number(widthPct) || 100) / 100));
+          const maxCy = Math.round(Math.max(20, Number(maxHeightPx) || 100) * 9525);
+          const imgW = Number(decodedImg && decodedImg.width) || 0;
+          const imgH = Number(decodedImg && decodedImg.height) || 0;
+          if (imgW > 0 && imgH > 0) {
+            let cx = maxCx;
+            let cy = Math.round(cx * (imgH / imgW));
+            if (cy > maxCy) {
+              cy = maxCy;
+              cx = Math.round(cy * (imgW / imgH));
+            }
+            return { cx: Math.max(9525, cx), cy: Math.max(9525, cy) };
+          }
+          return { cx: maxCx, cy: maxCy };
+        };
+
+        const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu, docPrId, bannerName) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <w:${tagRoot} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
                         xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
                         xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
@@ -6557,11 +6589,18 @@
                 <w:drawing>
                   <wp:inline distT="0" distB="0" distL="0" distR="0">
                     <wp:extent cx="${cxEmu}" cy="${cyEmu}"/>
-                    <wp:docPr id="1" name="Banner"/>
+                    <wp:effectExtent l="0" t="0" r="0" b="0"/>
+                    <wp:docPr id="${docPrId}" name="${bannerName}"/>
+                    <wp:cNvGraphicFramePr>
+                      <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+                    </wp:cNvGraphicFramePr>
                     <a:graphic>
                       <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                         <pic:pic>
-                          <pic:nvPicPr><pic:cNvPr id="0" name="Banner"/><pic:cNvPicPr/></pic:nvPicPr>
+                          <pic:nvPicPr>
+                            <pic:cNvPr id="${docPrId}" name="${bannerName}"/>
+                            <pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>
+                          </pic:nvPicPr>
                           <pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
                           <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
                         </pic:pic>
@@ -6574,13 +6613,13 @@
           </w:${tagRoot}>
         `;
 
+        let headerEmu = null;
         const headerDecoded = await normalizeBannerDataUrlForDocx(lh.headerImg);
         if (headerDecoded) {
           const mediaName = `header_banner.${headerDecoded.ext}`;
-          const cx = Math.round(6200000 * ((Number(align.headerWidth) || 100) / 100));
-          const cy = Math.round((Number(align.headerHeight) || 110) * 9525);
+          headerEmu = computeDocxBannerEmu(headerDecoded, align.headerWidth || 100, align.headerHeight || 110);
           entries.push({ name: `word/media/${mediaName}`, data: headerDecoded.bytes });
-          entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', cx, cy) });
+          entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', headerEmu.cx, headerEmu.cy, 1, 'HeaderBanner') });
           entries.push({
             name: 'word/_rels/header1.xml.rels',
             data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -6593,13 +6632,13 @@
           sectPrHeaderFooterRefs += '<w:headerReference w:type="default" r:id="rIdHdr1"/>';
         }
 
+        let footerEmu = null;
         const footerDecoded = await normalizeBannerDataUrlForDocx(lh.footerImg);
         if (footerDecoded) {
           const mediaName = `footer_banner.${footerDecoded.ext}`;
-          const cx = Math.round(6200000 * ((Number(align.footerWidth) || 100) / 100));
-          const cy = Math.round((Number(align.footerHeight) || 90) * 9525);
+          footerEmu = computeDocxBannerEmu(footerDecoded, align.footerWidth || 100, align.footerHeight || 90);
           entries.push({ name: `word/media/${mediaName}`, data: footerDecoded.bytes });
-          entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', cx, cy) });
+          entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', footerEmu.cx, footerEmu.cy, 2, 'FooterBanner') });
           entries.push({
             name: 'word/_rels/footer1.xml.rels',
             data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -6611,6 +6650,9 @@
           docRels.push('<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
           sectPrHeaderFooterRefs += '<w:footerReference w:type="default" r:id="rIdFtr1"/>';
         }
+
+        const pgTopTwips = headerEmu ? Math.max(1080, 360 + Math.round(headerEmu.cy / 635) + 180) : 1080;
+        const pgBottomTwips = footerEmu ? Math.max(1080, 360 + Math.round(footerEmu.cy / 635) + 180) : 1080;
 
         const itemsRowsXml = inv.items.map((item, idx) => `
           <w:tr>
@@ -6757,7 +6799,7 @@
               <w:sectPr>
                 ${sectPrHeaderFooterRefs}
                 <w:pgSz w:w="11906" w:h="16838"/>
-                <w:pgMar w:top="1440" w:right="1080" w:bottom="1440" w:left="1080" w:header="450" w:footer="450" w:gutter="0"/>
+                <w:pgMar w:top="${pgTopTwips}" w:right="1080" w:bottom="${pgBottomTwips}" w:left="1080" w:header="360" w:footer="360" w:gutter="0"/>
               </w:sectPr>
             </w:body>
           </w:document>
