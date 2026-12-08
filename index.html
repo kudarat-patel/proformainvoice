@@ -750,7 +750,8 @@
     #existing-invoice-modal:not(.hidden),
     #save-new-invoice-modal:not(.hidden),
     #brand-edit-modal:not(.hidden),
-    #app-confirm-modal:not(.hidden) {
+    #app-confirm-modal:not(.hidden),
+    #global-search-modal:not(.hidden) {
       animation: backdropFadeIn 0.22s ease-out both;
     }
 
@@ -758,8 +759,43 @@
     #existing-invoice-modal:not(.hidden) > div,
     #save-new-invoice-modal:not(.hidden) > div,
     #brand-edit-modal:not(.hidden) > div,
-    #app-confirm-modal:not(.hidden) > div {
+    #app-confirm-modal:not(.hidden) > div,
+    #global-search-modal:not(.hidden) > div {
       animation: modalPopIn 0.3s var(--fluid-ease) both;
+    }
+
+    #global-search-modal {
+      overscroll-behavior: contain;
+    }
+
+    #global-search-results {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    @keyframes searchTargetPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(48, 48, 48, 0.45);
+        background-color: rgba(48, 48, 48, 0.08);
+      }
+      55% {
+        box-shadow: 0 0 0 6px rgba(48, 48, 48, 0.16);
+        background-color: rgba(48, 48, 48, 0.05);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(48, 48, 48, 0);
+        background-color: transparent;
+      }
+    }
+
+    .anim-search-highlight {
+      border-radius: 12px;
+      animation: searchTargetPulse 1.35s var(--fluid-ease) 1;
+    }
+
+    html.dark .anim-search-highlight {
+      box-shadow: 0 0 0 2px rgba(232, 232, 232, 0.55);
     }
 
     /* Custom Dropdowns, Autocomplete & Calendar Picker Popover Entrance */
@@ -945,6 +981,20 @@
             class="sr-only">A4 Letterhead Alignment, Client Presets &amp; Monthly Ledger</p>
         </div>
       </div>
+
+      <!-- Universal Global Search Trigger Box -->
+      <button type="button" id="btn-global-search-trigger" onclick="openGlobalSearchModal()"
+        title="Search invoices, clients, months &amp; settings (Ctrl+K or /)"
+        class="group flex-1 sm:flex-none sm:w-56 md:w-64 lg:w-72 inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs border border-neutral-200 bg-neutral-50/70 hover:bg-neutral-100 hover:border-neutral-300 text-neutral-500 transition text-left">
+        <span class="inline-flex items-center gap-2 min-w-0">
+          <svg class="w-3.5 h-3.5 text-neutral-500 group-hover:text-neutral-800 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="truncate">Search invoices, clients, settings...</span>
+        </span>
+        <kbd id="global-search-kbd-hint" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-neutral-200 text-[10px] font-bold text-neutral-500 shrink-0">Ctrl K</kbd>
+      </button>
 
       <!-- Primary Toolbar Controls -->
       <div class="flex flex-wrap items-center gap-1.5">
@@ -2023,6 +2073,45 @@
     </div>
   </div>
 
+  <!-- Global Search & Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div id="global-search-modal" onclick="if (event.target === this) closeGlobalSearchModal();"
+    class="no-print hidden fixed inset-0 z-[70] bg-neutral-900/45 backdrop-blur-sm flex items-start justify-center pt-[8vh] sm:pt-[11vh] px-4 pb-6 overflow-hidden overscroll-contain">
+    <div id="global-search-dialog" class="bg-white rounded-2xl border border-neutral-200 max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[78vh]">
+      <!-- Search Input Header -->
+      <div class="shrink-0 px-4 py-3 border-b border-neutral-200 flex items-center gap-3">
+        <svg class="w-4 h-4 text-neutral-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="global-search-input" autocomplete="off" spellcheck="false"
+          oninput="handleGlobalSearchInput(this.value)"
+          placeholder="Search invoices, clients, months, or settings..."
+          class="w-full bg-transparent text-sm sm:text-[15px] font-medium text-neutral-800 placeholder:text-neutral-400 focus:outline-none" />
+        <button type="button" id="global-search-clear-btn" onclick="clearGlobalSearchInput()"
+          title="Clear search"
+          class="hidden px-2 py-0.5 rounded-md text-xs font-semibold text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
+          Clear
+        </button>
+        <button type="button" onclick="closeGlobalSearchModal()"
+          class="px-2 py-0.5 rounded-md text-[11px] font-bold border border-neutral-200 bg-neutral-50 text-neutral-500 hover:text-neutral-800 transition shrink-0">
+          Esc
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="global-search-filters" class="shrink-0 px-4 py-2 border-b border-neutral-100 bg-neutral-50/70 flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-search-cat="all" onclick="setGlobalSearchFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-800 text-white transition whitespace-nowrap">All</button>
+        <button type="button" data-search-cat="invoices" onclick="setGlobalSearchFilter('invoices')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Invoices</button>
+        <button type="button" data-search-cat="clients" onclick="setGlobalSearchFilter('clients')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Clients</button>
+        <button type="button" data-search-cat="months" onclick="setGlobalSearchFilter('months')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Months</button>
+        <button type="button" data-search-cat="settings" onclick="setGlobalSearchFilter('settings')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Settings</button>
+      </div>
+
+      <!-- Results Container -->
+      <div id="global-search-results" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 space-y-1"></div>
+    </div>
+  </div>
+
   <!-- Shared Floating Portal for Themed Dark-Grey Dropdown Menus -->
   <div id="themed-dropdown-portal" role="listbox"
     class="no-print hidden fixed z-[80] bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 max-h-64 overflow-y-auto">
@@ -2148,6 +2237,53 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      // Global Search shortcuts: Ctrl+K / Cmd+K or "/" when not editing text
+      if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+        e.preventDefault();
+        const searchModal = document.getElementById('global-search-modal');
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          closeGlobalSearchModal();
+        } else {
+          openGlobalSearchModal();
+        }
+        return;
+      }
+
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+        if (!isEditable) {
+          e.preventDefault();
+          openGlobalSearchModal();
+          return;
+        }
+      }
+
+      // Keyboard navigation while Global Search modal is open
+      const searchModal = document.getElementById('global-search-modal');
+      if (searchModal && !searchModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeGlobalSearchModal();
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          moveGlobalSearchSelection(1);
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          moveGlobalSearchSelection(-1);
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          executeGlobalSearchResult(globalSearchActiveIndex);
+          return;
+        }
+      }
+
       if (e.key === 'Escape') {
         if (activeThemedSelectEl) {
           closeThemedSelectPortal(true);
@@ -6364,39 +6500,24 @@
         }
         const mimeMatch = dataUrl.match(/^data:([^;]+);base64,/i);
         const mime = mimeMatch ? mimeMatch[1].toLowerCase() : '';
-        const isNativeWordImage = mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/jpg';
-
+        if (mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/jpg') {
+          resolve(dataUrlToUint8Array(dataUrl));
+          return;
+        }
         const img = new Image();
         img.onload = () => {
-          const naturalW = img.naturalWidth || img.width || 0;
-          const naturalH = img.naturalHeight || img.height || 0;
-
-          if (isNativeWordImage) {
-            const decoded = dataUrlToUint8Array(dataUrl);
-            resolve(decoded ? { ...decoded, width: naturalW, height: naturalH } : null);
-            return;
-          }
-
           try {
             const canvas = document.createElement('canvas');
-            canvas.width = naturalW || 800;
-            canvas.height = naturalH || 160;
+            canvas.width = img.naturalWidth || img.width || 800;
+            canvas.height = img.naturalHeight || img.height || 160;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const decoded = dataUrlToUint8Array(canvas.toDataURL('image/png'));
-            resolve(decoded ? { ...decoded, width: canvas.width, height: canvas.height } : null);
+            resolve(dataUrlToUint8Array(canvas.toDataURL('image/png')));
           } catch (e) {
             resolve(null);
           }
         };
-        img.onerror = () => {
-          if (isNativeWordImage) {
-            const decoded = dataUrlToUint8Array(dataUrl);
-            resolve(decoded ? { ...decoded, width: 0, height: 0 } : null);
-          } else {
-            resolve(null);
-          }
-        };
+        img.onerror = () => resolve(null);
         img.src = dataUrl;
       });
     }
@@ -6560,24 +6681,7 @@
         const docRels = [];
         let sectPrHeaderFooterRefs = '';
 
-        const computeDocxBannerEmu = (decodedImg, widthPct, maxHeightPx) => {
-          const maxCx = Math.round(6188710 * (Math.max(10, Number(widthPct) || 100) / 100));
-          const maxCy = Math.round(Math.max(20, Number(maxHeightPx) || 100) * 9525);
-          const imgW = Number(decodedImg && decodedImg.width) || 0;
-          const imgH = Number(decodedImg && decodedImg.height) || 0;
-          if (imgW > 0 && imgH > 0) {
-            let cx = maxCx;
-            let cy = Math.round(cx * (imgH / imgW));
-            if (cy > maxCy) {
-              cy = maxCy;
-              cx = Math.round(cy * (imgW / imgH));
-            }
-            return { cx: Math.max(9525, cx), cy: Math.max(9525, cy) };
-          }
-          return { cx: maxCx, cy: maxCy };
-        };
-
-        const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu, docPrId, bannerName) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <w:${tagRoot} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
                         xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
                         xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
@@ -6589,18 +6693,11 @@
                 <w:drawing>
                   <wp:inline distT="0" distB="0" distL="0" distR="0">
                     <wp:extent cx="${cxEmu}" cy="${cyEmu}"/>
-                    <wp:effectExtent l="0" t="0" r="0" b="0"/>
-                    <wp:docPr id="${docPrId}" name="${bannerName}"/>
-                    <wp:cNvGraphicFramePr>
-                      <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
-                    </wp:cNvGraphicFramePr>
+                    <wp:docPr id="1" name="Banner"/>
                     <a:graphic>
                       <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                         <pic:pic>
-                          <pic:nvPicPr>
-                            <pic:cNvPr id="${docPrId}" name="${bannerName}"/>
-                            <pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>
-                          </pic:nvPicPr>
+                          <pic:nvPicPr><pic:cNvPr id="0" name="Banner"/><pic:cNvPicPr/></pic:nvPicPr>
                           <pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
                           <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
                         </pic:pic>
@@ -6613,13 +6710,13 @@
           </w:${tagRoot}>
         `;
 
-        let headerEmu = null;
         const headerDecoded = await normalizeBannerDataUrlForDocx(lh.headerImg);
         if (headerDecoded) {
           const mediaName = `header_banner.${headerDecoded.ext}`;
-          headerEmu = computeDocxBannerEmu(headerDecoded, align.headerWidth || 100, align.headerHeight || 110);
+          const cx = Math.round(6200000 * ((Number(align.headerWidth) || 100) / 100));
+          const cy = Math.round((Number(align.headerHeight) || 110) * 9525);
           entries.push({ name: `word/media/${mediaName}`, data: headerDecoded.bytes });
-          entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', headerEmu.cx, headerEmu.cy, 1, 'HeaderBanner') });
+          entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', cx, cy) });
           entries.push({
             name: 'word/_rels/header1.xml.rels',
             data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -6632,13 +6729,13 @@
           sectPrHeaderFooterRefs += '<w:headerReference w:type="default" r:id="rIdHdr1"/>';
         }
 
-        let footerEmu = null;
         const footerDecoded = await normalizeBannerDataUrlForDocx(lh.footerImg);
         if (footerDecoded) {
           const mediaName = `footer_banner.${footerDecoded.ext}`;
-          footerEmu = computeDocxBannerEmu(footerDecoded, align.footerWidth || 100, align.footerHeight || 90);
+          const cx = Math.round(6200000 * ((Number(align.footerWidth) || 100) / 100));
+          const cy = Math.round((Number(align.footerHeight) || 90) * 9525);
           entries.push({ name: `word/media/${mediaName}`, data: footerDecoded.bytes });
-          entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', footerEmu.cx, footerEmu.cy, 2, 'FooterBanner') });
+          entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', cx, cy) });
           entries.push({
             name: 'word/_rels/footer1.xml.rels',
             data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -6650,9 +6747,6 @@
           docRels.push('<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
           sectPrHeaderFooterRefs += '<w:footerReference w:type="default" r:id="rIdFtr1"/>';
         }
-
-        const pgTopTwips = headerEmu ? Math.max(1080, 360 + Math.round(headerEmu.cy / 635) + 180) : 1080;
-        const pgBottomTwips = footerEmu ? Math.max(1080, 360 + Math.round(footerEmu.cy / 635) + 180) : 1080;
 
         const itemsRowsXml = inv.items.map((item, idx) => `
           <w:tr>
@@ -6799,7 +6893,7 @@
               <w:sectPr>
                 ${sectPrHeaderFooterRefs}
                 <w:pgSz w:w="11906" w:h="16838"/>
-                <w:pgMar w:top="${pgTopTwips}" w:right="1080" w:bottom="${pgBottomTwips}" w:left="1080" w:header="360" w:footer="360" w:gutter="0"/>
+                <w:pgMar w:top="1440" w:right="1080" w:bottom="1440" w:left="1080" w:header="450" w:footer="450" w:gutter="0"/>
               </w:sectPr>
             </w:body>
           </w:document>
@@ -7909,54 +8003,594 @@
     }
 
     // ============================================================================
-    // 12. TOAST NOTIFICATIONS, INLINE KEYBOARD GUARD & WORKSPACE INITIALIZATION
+    // 11B. GLOBAL WORKSPACE SEARCH & COMMAND PALETTE (INVOICES, CLIENTS, SETTINGS)
     // ============================================================================
-    function showToast(message, variant = 'success') {
+    let globalSearchQuery = '';
+    let globalSearchCategory = 'all';
+    let globalSearchResults = [];
+    let globalSearchActiveIndex = 0;
+    let globalSearchScrollLockInit = false;
+
+    function initGlobalSearchScrollLock() {
+      if (globalSearchScrollLockInit) return;
+      const modal = document.getElementById('global-search-modal');
+      if (!modal) return;
+      globalSearchScrollLockInit = true;
+
+      let touchStartY = 0;
+
+      modal.addEventListener('wheel', (e) => {
+        const resultsEl = document.getElementById('global-search-results');
+        const dialogEl = document.getElementById('global-search-dialog');
+        const filtersEl = document.getElementById('global-search-filters');
+        if (!resultsEl) {
+          e.preventDefault();
+          return;
+        }
+
+        // Allow horizontal scrolling inside the category filter bar if overflowing
+        if (filtersEl && filtersEl.contains(e.target) && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          return;
+        }
+
+        const canScrollResults = resultsEl.scrollHeight > resultsEl.clientHeight + 1;
+        const deltaY = e.deltaY;
+
+        if (resultsEl.contains(e.target)) {
+          if (!canScrollResults) {
+            e.preventDefault();
+            return;
+          }
+          const atTop = resultsEl.scrollTop <= 0 && deltaY < 0;
+          const atBottom = resultsEl.scrollTop + resultsEl.clientHeight >= resultsEl.scrollHeight - 1 && deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+          }
+          return;
+        }
+
+        // Prevent scrolling the background page/panes when wheeling over backdrop or header
+        e.preventDefault();
+        if (dialogEl && dialogEl.contains(e.target) && canScrollResults) {
+          resultsEl.scrollTop += deltaY;
+        }
+      }, { passive: false });
+
+      modal.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      modal.addEventListener('touchmove', (e) => {
+        const resultsEl = document.getElementById('global-search-results');
+        const filtersEl = document.getElementById('global-search-filters');
+        if (filtersEl && filtersEl.contains(e.target)) return;
+
+        if (!resultsEl || !resultsEl.contains(e.target)) {
+          e.preventDefault();
+          return;
+        }
+
+        const canScrollResults = resultsEl.scrollHeight > resultsEl.clientHeight + 1;
+        if (!canScrollResults) {
+          e.preventDefault();
+          return;
+        }
+
+        const currentY = e.touches && e.touches[0] ? e.touches[0].clientY : touchStartY;
+        const pullingDown = currentY > touchStartY;
+        const pullingUp = currentY < touchStartY;
+        const atTop = resultsEl.scrollTop <= 0 && pullingDown;
+        const atBottom = resultsEl.scrollTop + resultsEl.clientHeight >= resultsEl.scrollHeight - 1 && pullingUp;
+        if (atTop || atBottom) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    }
+
+    function openGlobalSearchModal(initialQuery = '') {
+      closeThemedSelectPortal(false);
+      closeThemedDatePicker(false);
+      initGlobalSearchScrollLock();
+      const modal = document.getElementById('global-search-modal');
+      const input = document.getElementById('global-search-input');
+      const resultsEl = document.getElementById('global-search-results');
+      if (!modal || !input) return;
+
+      globalSearchQuery = initialQuery || '';
+      globalSearchCategory = 'all';
+      globalSearchActiveIndex = 0;
+      input.value = globalSearchQuery;
+      updateGlobalSearchFilterPillsUI();
+      updateGlobalSearchClearBtn();
+      renderGlobalSearchResults();
+
+      modal.classList.remove('hidden');
+      if (resultsEl) resultsEl.scrollTop = 0;
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeGlobalSearchModal() {
+      const modal = document.getElementById('global-search-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function clearGlobalSearchInput() {
+      const input = document.getElementById('global-search-input');
+      globalSearchQuery = '';
+      globalSearchActiveIndex = 0;
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      updateGlobalSearchClearBtn();
+      renderGlobalSearchResults();
+    }
+
+    function updateGlobalSearchClearBtn() {
+      const clearBtn = document.getElementById('global-search-clear-btn');
+      if (!clearBtn) return;
+      if (globalSearchQuery.trim()) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
+    function setGlobalSearchFilter(cat) {
+      globalSearchCategory = cat || 'all';
+      globalSearchActiveIndex = 0;
+      updateGlobalSearchFilterPillsUI();
+      renderGlobalSearchResults();
+      const input = document.getElementById('global-search-input');
+      if (input) input.focus();
+    }
+
+    function updateGlobalSearchFilterPillsUI() {
+      const container = document.getElementById('global-search-filters');
+      if (!container) return;
+      container.querySelectorAll('button[data-search-cat]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-search-cat') === globalSearchCategory;
+        btn.className = isSelected
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-800 text-white transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap';
+      });
+    }
+
+    function handleGlobalSearchInput(val) {
+      globalSearchQuery = String(val || '');
+      globalSearchActiveIndex = 0;
+      updateGlobalSearchClearBtn();
+      renderGlobalSearchResults();
+    }
+
+    function highlightSearchElement(el) {
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('anim-search-highlight');
+      void el.offsetWidth;
+      el.classList.add('anim-search-highlight');
+      setTimeout(() => el.classList.remove('anim-search-highlight'), 1450);
+    }
+
+    function jumpToWorkspaceSetting(tabName, elementId, focusId = null) {
+      closeGlobalSearchModal();
+      switchTab(tabName);
+      setTimeout(() => {
+        const targetEl = document.getElementById(elementId);
+        if (targetEl) {
+          const highlightBox = targetEl.closest('div.pb-6, div.p-3\\.5, div.p-3, div.space-y-4') || targetEl;
+          highlightSearchElement(highlightBox);
+        }
+        if (focusId) {
+          const focusEl = document.getElementById(focusId);
+          if (focusEl && typeof focusEl.focus === 'function') {
+            setTimeout(() => focusEl.focus(), 180);
+          }
+        }
+      }, 60);
+    }
+
+    function jumpToClientCardFromSearch(clientId) {
+      closeGlobalSearchModal();
+      if (clientsBinViewOpen) toggleClientsBinView();
+      expandedClientIds.add(clientId);
+      switchTab('clients');
+      setTimeout(() => {
+        const bodyEl = document.getElementById(`client-accordion-body-${clientId}`);
+        const card = bodyEl ? bodyEl.closest('.ui-interactive-card') : null;
+        if (card) highlightSearchElement(card);
+      }, 70);
+    }
+
+    function jumpToMonthCardFromSearch(monthKey) {
+      closeGlobalSearchModal();
+      if (monthsBinViewOpen) toggleMonthsBinView();
+      expandedMonthKeys.add(monthKey);
+      switchTab('months');
+      setTimeout(() => {
+        const bodyEl = document.getElementById(`month-accordion-body-${monthKey}`);
+        const card = bodyEl ? bodyEl.closest('.ui-interactive-card') : null;
+        if (card) highlightSearchElement(card);
+      }, 70);
+    }
+
+    function jumpToBinFromSearch(binType) {
+      closeGlobalSearchModal();
+      if (binType === 'clients') {
+        switchTab('clients');
+        if (!clientsBinViewOpen) toggleClientsBinView();
+        setTimeout(() => highlightSearchElement(document.getElementById('clients-bin-container')), 70);
+      } else {
+        switchTab('months');
+        if (!monthsBinViewOpen) toggleMonthsBinView();
+        setTimeout(() => highlightSearchElement(document.getElementById('months-bin-container')), 70);
+      }
+    }
+
+    function buildGlobalSearchIndex() {
+      const state = ensureWorkspaceState();
+      const items = [];
+
+      // 1. Saved Invoices
+      (state.savedInvoices || []).slice().reverse().forEach(inv => {
+        const totals = computeInvoiceTotals(inv);
+        const mInfo = getBillingMonthInfo(inv);
+        const itemDescs = (inv.items || []).map(it => it.description || '').join(' ');
+        const totalFmt = formatMoney(totals.grandTotal, inv.currency);
+        items.push({
+          category: 'invoices',
+          group: 'Saved Invoices',
+          badge: inv.currency || 'INR',
+          title: `${inv.invoiceNumber || 'Untitled'} — ${inv.clientName || 'Unnamed Client'}`,
+          subtitle: `${mInfo.label} · ${inv.displayDate || inv.invoiceDate || ''} · ${totalFmt} · ${totals.effectiveGstMode}`,
+          keywords: `${inv.invoiceNumber} ${inv.clientName} ${inv.clientAddress} ${inv.clientTaxId} ${mInfo.label} ${mInfo.key} ${inv.displayDate} ${inv.currency} ${totals.effectiveGstMode} ${totals.grandTotal} ${totalFmt} ${itemDescs} ${inv.lutNote} ${inv.notes}`,
+          run: () => {
+            closeGlobalSearchModal();
+            loadSavedInvoiceById(inv.id);
+          }
+        });
+      });
+
+      // 2. Clients & Presets
+      (state.clients || []).forEach(cli => {
+        const invCount = (state.savedInvoices || []).filter(inv =>
+          inv.clientId === cli.id || (inv.clientName || '').trim().toLowerCase() === (cli.name || '').trim().toLowerCase()
+        ).length;
+        items.push({
+          category: 'clients',
+          group: 'Clients & Presets',
+          badge: `${invCount} inv`,
+          title: cli.name || 'Unnamed Client',
+          subtitle: `${cli.currency || 'INR'} · ${cli.gstMode || 'IGST'}${cli.taxId ? ` · ${cli.taxId}` : ''}${cli.address ? ` · ${cli.address.replace(/\r?\n/g, ', ')}` : ''}`,
+          keywords: `${cli.name} ${cli.address} ${cli.taxId} ${cli.email} ${cli.currency} ${cli.gstMode} ${cli.invoicePrefix} ${cli.heading} ${cli.defaultDescription} ${cli.lutNote} client preset`,
+          run: () => jumpToClientCardFromSearch(cli.id)
+        });
+      });
+
+      // 3. Months (Monthly Ledger Groups)
+      const monthGroups = new Map();
+      (state.savedInvoices || []).forEach(inv => {
+        const mInfo = getBillingMonthInfo(inv);
+        if (!monthGroups.has(mInfo.key)) {
+          monthGroups.set(mInfo.key, { info: mInfo, count: 0, inr: 0, usd: 0 });
+        }
+        const g = monthGroups.get(mInfo.key);
+        const t = computeInvoiceTotals(inv);
+        g.count += 1;
+        if (inv.currency === 'USD') g.usd += t.grandTotal;
+        else g.inr += t.grandTotal;
+      });
+      Array.from(monthGroups.keys()).sort((a, b) => b.localeCompare(a)).forEach(key => {
+        const g = monthGroups.get(key);
+        const totalsText = [
+          g.inr > 0 ? formatMoney(g.inr, 'INR') : '',
+          g.usd > 0 ? formatMoney(g.usd, 'USD') : ''
+        ].filter(Boolean).join(' · ');
+        items.push({
+          category: 'months',
+          group: 'Month-wise Ledger',
+          badge: `${g.count} inv`,
+          title: g.info.label,
+          subtitle: totalsText || `${g.count} saved invoice(s)`,
+          keywords: `${g.info.label} ${key} month ledger summary monthly ${totalsText}`,
+          run: () => jumpToMonthCardFromSearch(key)
+        });
+      });
+
+      // 4. Binned Invoices & Clients (30-Day Recovery Bin)
+      (state.deletedInvoices || []).forEach(inv => {
+        const daysLeft = getDaysRemainingInBin(inv.deletedAt);
+        items.push({
+          category: 'invoices',
+          group: '30-Day Recovery Bin',
+          badge: `${daysLeft}d left`,
+          title: `[In Bin] ${inv.invoiceNumber || 'Invoice'} — ${inv.clientName || 'Client'}`,
+          subtitle: `Deleted invoice · Click to open Invoice Bin & restore`,
+          keywords: `bin trash deleted restore recover ${inv.invoiceNumber} ${inv.clientName} ${inv.displayDate}`,
+          run: () => jumpToBinFromSearch('invoices')
+        });
+      });
+      (state.deletedClients || []).forEach(cli => {
+        const daysLeft = getDaysRemainingInBin(cli.deletedAt);
+        items.push({
+          category: 'clients',
+          group: '30-Day Recovery Bin',
+          badge: `${daysLeft}d left`,
+          title: `[In Bin] ${cli.name || 'Client'}`,
+          subtitle: `Deleted client · Click to open Client Bin & restore`,
+          keywords: `bin trash deleted restore recover client ${cli.name} ${cli.address} ${cli.taxId}`,
+          run: () => jumpToBinFromSearch('clients')
+        });
+      });
+
+      // 5. Core Workspace Settings (Company/Bank fields are searchable together under one entry)
+      const companyFieldsKeywords = (state.companyFields || [])
+        .map(f => `${f.label || ''} ${f.value || ''}`)
+        .join(' ');
+
+      const settingsEntries = [
+        {
+          title: 'Website Name, Logo & Favicon',
+          subtitle: 'Rename workspace title or upload custom logo',
+          keywords: 'website name logo favicon icon brand title subtitle rename upload',
+          badge: 'Setting',
+          run: () => {
+            closeGlobalSearchModal();
+            openBrandEditModal();
+          }
+        },
+        {
+          title: 'Header & Footer Letterhead Banners',
+          subtitle: 'Upload or remove PNG/JPG letterhead images',
+          keywords: 'header footer letterhead banner image logo upload png jpg',
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'header-upload-status')
+        },
+        {
+          title: 'Invoice Font Resizer',
+          subtitle: 'Scale overall invoice font size or section sizes',
+          keywords: 'font size resizer scale bigger smaller typography heading table total notes calibri',
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'align-fontScale', 'align-fontScale')
+        },
+        {
+          title: 'Alignment & Spacing',
+          subtitle: 'Adjust Header, Main Content, columns & Footer spacing',
+          keywords: 'alignment spacing position margin offset gap negative top gap x y width height header footer columns',
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'align-mainTopGap', 'align-mainTopGap')
+        },
+        {
+          title: 'Bill From & Bank Details',
+          subtitle: 'Manage company, account, IFSC, Swift & custom fields',
+          keywords: `bill from bank details company account number ifsc swift pan gstin add field reorder ${companyFieldsKeywords}`,
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'company-fields-editor-list')
+        },
+        {
+          title: 'Google Drive Auto-Sync',
+          subtitle: 'Connect Drive, sync now, or restore cloud backup',
+          keywords: 'google drive cloud sync auto backup oauth client id multi device portable html restore',
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'drive-client-id-input', 'drive-client-id-input')
+        },
+        {
+          title: 'Backup, Restore (.json) & Ledger (.csv)',
+          subtitle: 'Download/restore offline backup or export CSV ledger',
+          keywords: 'backup restore json file offline export csv ledger download import',
+          badge: 'Setting',
+          run: () => jumpToWorkspaceSetting('letterhead', 'backup-file-input')
+        }
+      ];
+
+      settingsEntries.forEach(s => {
+        items.push({
+          category: 'settings',
+          group: 'Settings',
+          ...s
+        });
+      });
+
+      return items;
+    }
+
+    function collectGlobalSearchResults(query, category) {
+      const allItems = buildGlobalSearchIndex();
+      const filteredByCat = category === 'all'
+        ? allItems
+        : allItems.filter(it => it.category === category);
+
+      const cleanQ = String(query || '').trim().toLowerCase();
+      if (!cleanQ) {
+        if (category === 'all') {
+          const buckets = {
+            invoices: filteredByCat.filter(i => i.category === 'invoices').slice(0, 8),
+            clients: filteredByCat.filter(i => i.category === 'clients').slice(0, 6),
+            months: filteredByCat.filter(i => i.category === 'months').slice(0, 4),
+            settings: filteredByCat.filter(i => i.category === 'settings')
+          };
+          return [...buckets.invoices, ...buckets.clients, ...buckets.months, ...buckets.settings];
+        }
+        return filteredByCat.slice(0, 25);
+      }
+
+      const tokens = cleanQ.split(/\s+/).filter(Boolean);
+      const scored = [];
+
+      filteredByCat.forEach(item => {
+        const titleLower = String(item.title || '').toLowerCase();
+        const subLower = String(item.subtitle || '').toLowerCase();
+        const keyLower = String(item.keywords || '').toLowerCase();
+        const groupLower = String(item.group || '').toLowerCase();
+        const haystack = `${titleLower} ${subLower} ${keyLower} ${groupLower}`;
+
+        const allMatch = tokens.every(tok => haystack.includes(tok));
+        if (!allMatch) return;
+
+        let score = 0;
+        if (titleLower === cleanQ) score += 120;
+        else if (titleLower.startsWith(cleanQ)) score += 80;
+        else if (titleLower.includes(cleanQ)) score += 50;
+
+        tokens.forEach(tok => {
+          if (titleLower.includes(tok)) score += 20;
+          else if (subLower.includes(tok)) score += 10;
+          else score += 4;
+        });
+
+        scored.push({ item, score });
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 30).map(s => s.item);
+    }
+
+    function renderGlobalSearchResults() {
+      const container = document.getElementById('global-search-results');
+      if (!container) return;
+
+      globalSearchResults = collectGlobalSearchResults(globalSearchQuery, globalSearchCategory);
+      if (globalSearchActiveIndex >= globalSearchResults.length) {
+        globalSearchActiveIndex = Math.max(0, globalSearchResults.length - 1);
+      }
+
+      if (!globalSearchResults.length) {
+        container.innerHTML = `
+          <div class="py-10 px-4 text-center space-y-1.5">
+            <div class="text-sm font-bold text-neutral-800">No matching results found</div>
+            <p class="text-xs text-neutral-500">Try searching by invoice number, client name, month, or setting name.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      let lastGroup = '';
+
+      globalSearchResults.forEach((item, idx) => {
+        if (item.group && item.group !== lastGroup) {
+          lastGroup = item.group;
+          html += `
+            <div class="px-3 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 select-none">
+              ${escapeHtml(item.group)}
+            </div>
+          `;
+        }
+
+        const isActive = idx === globalSearchActiveIndex;
+        const rowCls = isActive
+          ? 'bg-neutral-800 text-white'
+          : 'text-neutral-800 hover:bg-neutral-100';
+        const subCls = isActive ? 'text-neutral-300' : 'text-neutral-500';
+        const badgeCls = isActive
+          ? 'bg-white/15 text-white border border-white/20'
+          : 'bg-neutral-100 text-neutral-600 border border-neutral-200/80';
+
+        html += `
+          <button type="button" data-search-idx="${idx}"
+            onmouseenter="setGlobalSearchActiveIndex(${idx}, false)"
+            onclick="executeGlobalSearchResult(${idx})"
+            class="w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition ${rowCls}">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs sm:text-[13px] font-bold truncate">${escapeHtml(item.title)}</div>
+              ${item.subtitle ? `<div class="text-[11px] truncate mt-0.5 ${subCls}">${escapeHtml(item.subtitle)}</div>` : ''}
+            </div>
+            ${item.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 ${badgeCls}">${escapeHtml(item.badge)}</span>` : ''}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setGlobalSearchActiveIndex(idx, shouldScroll = true) {
+      if (!globalSearchResults.length) return;
+      const clamped = Math.max(0, Math.min(globalSearchResults.length - 1, idx));
+      if (clamped === globalSearchActiveIndex && !shouldScroll) return;
+      globalSearchActiveIndex = clamped;
+      renderGlobalSearchResults();
+
+      if (shouldScroll) {
+        const container = document.getElementById('global-search-results');
+        const activeBtn = container ? container.querySelector(`button[data-search-idx="${globalSearchActiveIndex}"]`) : null;
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+
+    function moveGlobalSearchSelection(delta) {
+      if (!globalSearchResults.length) return;
+      const count = globalSearchResults.length;
+      const next = (globalSearchActiveIndex + delta + count) % count;
+      setGlobalSearchActiveIndex(next, true);
+    }
+
+    function executeGlobalSearchResult(idx) {
+      const target = globalSearchResults[idx];
+      if (target && typeof target.run === 'function') {
+        target.run();
+      }
+    }
+
+    // ============================================================================
+    // 12. TOAST NOTIFICATIONS, INLINE-EDIT KEY HANDLER & APP INITIALIZATION
+    // ============================================================================
+    function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
 
-      const colors = {
-        success: 'bg-neutral-800 text-white border-neutral-700',
-        info: 'bg-neutral-800 text-white border-neutral-700',
-        error: 'bg-rose-600 text-white border-rose-500'
+      const styles = {
+        success: 'bg-neutral-800 text-white border border-neutral-700',
+        info: 'bg-white text-neutral-800 border border-neutral-300',
+        error: 'bg-rose-600 text-white border border-rose-700'
       };
 
       const toast = document.createElement('div');
-      toast.className = `anim-toast-enter pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-200 ${colors[variant] || colors.success}`;
-      toast.textContent = message;
+      toast.className = `anim-toast-enter pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-lg max-w-sm ${styles[type] || styles.success}`;
+      toast.textContent = String(message || '');
       container.appendChild(toast);
 
       setTimeout(() => {
+        toast.style.transition = 'opacity 0.24s ease, transform 0.24s ease';
         toast.style.opacity = '0';
-        toast.style.transform = 'translateX(14px) scale(0.97)';
-        setTimeout(() => toast.remove(), 220);
-      }, 2800);
+        toast.style.transform = 'translateX(14px)';
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 250);
+      }, 3100);
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target && e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') {
+      if (e.key === 'Enter' && e.target && e.target.isContentEditable) {
         e.preventDefault();
         e.target.blur();
       }
     });
 
     function initWorkspaceApp() {
-      try {
-        const state = ensureWorkspaceState();
-        applyThemeUI();
-        updateBinCountersUI();
-        applyPreviewVisibilityUI();
-        applyBrandUI();
-        applySiteLogoAndFavicon();
-        syncInvoiceFormFromState();
-        syncLetterheadAndAlignmentUI();
-        enhanceAndSyncAllThemedControls();
-        renderA4Sheet();
-        switchTab(state.activeTab || 'invoice');
-        initGoogleDriveSync();
-      } catch (err) {
-        console.error('Workspace initialization error:', err);
+      const state = ensureWorkspaceState();
+
+      // Update search shortcut badge for macOS vs Windows/Linux
+      const kbdHint = document.getElementById('global-search-kbd-hint');
+      if (kbdHint && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')) {
+        kbdHint.textContent = '⌘ K';
       }
+
+      applyThemeUI();
+      applyBrandUI();
+      applyFormTitlesUI();
+      applyPreviewVisibilityUI();
+      syncLetterheadAndAlignmentUI();
+      syncInvoiceFormFromState();
+      renderA4Sheet();
+      updateBinCountersUI();
+      switchTab(state.activeTab || 'invoice');
+      enhanceAndSyncAllThemedControls(document);
+      initGlobalSearchScrollLock();
+      initGoogleDriveSync();
     }
 
     if (document.readyState === 'loading') {
