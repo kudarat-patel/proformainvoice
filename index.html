@@ -46,7 +46,7 @@
 
     body {
       font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
-      background-color: #f9fafb;
+      background-color: #ffffff;
       color: #303030;
       margin: 0;
       -webkit-font-smoothing: antialiased;
@@ -194,6 +194,7 @@
       color: #0f172a;
       margin: 0 auto;
       padding: 12mm 14mm;
+      border: 1px solid #e5e5e5;
       box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
       border-radius: 6px;
       display: flex;
@@ -286,286 +287,14 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #f4f4f5;
+      background: #ffffff;
     }
     ::-webkit-scrollbar-thumb {
       background: #d4d4d8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #a1a1aa;
-    }
-
-    /* ==========================================================================
-       DARK MODE WORKSPACE THEME (Keeps Printable A4 Sheet Pure White Paper)
-       ========================================================================== */
-    html.dark body {
-      background-color: #161616;
-      color: #ededed;
-    }
-
-    html.dark header.no-print {
-      background-color: #1e1e1e !important;
-      border-color: #303030 !important;
-    }
-
-    html.dark .no-print.bg-white,
-    html.dark .no-print .bg-white,
-    html.dark .no-print .bg-white\/80 {
-      background-color: #222222 !important;
-    }
-
-    html.dark .no-print .bg-neutral-50,
-    html.dark .no-print .bg-neutral-50\/60,
-    html.dark .no-print .bg-neutral-50\/70 {
-      background-color: #282828 !important;
-    }
-
-    html.dark .no-print .bg-neutral-100,
-    html.dark .no-print .bg-neutral-100\/70 {
-      background-color: #2f2f2f !important;
-    }
-
-    html.dark .no-print .bg-neutral-200,
-    html.dark .no-print .bg-neutral-200\/80 {
-      background-color: #3a3a3a !important;
-    }
-
-    /* Elevated High-Contrast Primary Controls in Dark Mode */
-    html.dark .no-print .bg-neutral-800 {
-      background-color: #e8e8e8 !important;
-      color: #181818 !important;
-      border-color: #e8e8e8 !important;
-    }
-
-    html.dark .no-print .bg-neutral-800 svg {
-      color: #181818 !important;
-    }
-
-    html.dark .no-print .hover\:bg-neutral-700:hover {
-      background-color: #ffffff !important;
-      color: #121212 !important;
-    }
-
-    html.dark .no-print .hover\:bg-neutral-50:hover,
-    html.dark .no-print .hover\:bg-neutral-100:hover {
-      background-color: #303030 !important;
-    }
-
-    html.dark .no-print .hover\:bg-neutral-200:hover,
-    html.dark .no-print .hover\:bg-neutral-300:hover {
-      background-color: #3d3d3d !important;
-    }
-
-    /* Dark Mode Borders & Dividers */
-    html.dark .no-print.border-neutral-200,
-    html.dark .no-print .border-neutral-100,
-    html.dark .no-print .border-neutral-200,
-    html.dark .no-print .border-neutral-200\/80,
-    html.dark .no-print .border-neutral-200\/90,
-    html.dark .no-print .border-slate-200 {
-      border-color: #343434 !important;
-    }
-
-    html.dark .no-print .border-neutral-300,
-    html.dark .no-print .border-neutral-400 {
-      border-color: #454545 !important;
-    }
-
-    html.dark .no-print .border-neutral-800 {
-      border-color: #e8e8e8 !important;
-    }
-
-    html.dark .no-print .hover\:border-neutral-400:hover {
-      border-color: #666666 !important;
-    }
-
-    html.dark .no-print .divide-neutral-100 > :not([hidden]) ~ :not([hidden]) {
-      border-color: #323232 !important;
-    }
-
-    /* Dark Mode Typography */
-    html.dark .no-print .text-neutral-800,
-    html.dark .no-print .text-neutral-900,
-    html.dark .no-print .text-slate-900,
-    html.dark .no-print .text-slate-800 {
-      color: #efefef !important;
-    }
-
-    html.dark .no-print .bg-neutral-800.text-white,
-    html.dark .no-print .bg-neutral-800 .text-white {
-      color: #181818 !important;
-    }
-
-    html.dark .no-print .text-neutral-700,
-    html.dark .no-print .text-neutral-600,
-    html.dark .no-print .text-slate-600 {
-      color: #bdbdbd !important;
-    }
-
-    html.dark .no-print .text-neutral-500,
-    html.dark .no-print .text-slate-500 {
-      color: #9b9b9b !important;
-    }
-
-    html.dark .no-print .text-neutral-400,
-    html.dark .no-print .text-neutral-400\/70 {
-      color: #777777 !important;
-    }
-
-    html.dark .no-print .text-neutral-300 {
-      color: #4a4a4a !important;
-    }
-
-    html.dark .no-print .hover\:text-neutral-800:hover,
-    html.dark .no-print .hover\:text-neutral-900:hover {
-      color: #ffffff !important;
-    }
-
-    /* Dark Mode Form Inputs, Triggers & Inline Editing */
-    html.dark .ui-underline-input,
-    html.dark .ui-underline-textarea,
-    html.dark .ui-underline-select,
-    html.dark .ui-select-trigger,
-    html.dark .ui-date-trigger {
-      color: #efefef;
-      border-bottom-color: #404040;
-    }
-
-    html.dark .ui-underline-input:focus,
-    html.dark .ui-underline-textarea:focus,
-    html.dark .ui-underline-select:focus,
-    html.dark .ui-select-trigger:focus,
-    html.dark .ui-select-trigger[aria-expanded="true"],
-    html.dark .ui-date-trigger:focus,
-    html.dark .ui-date-trigger[aria-expanded="true"] {
-      border-bottom-color: #e8e8e8;
-      box-shadow: 0 1px 0 0 #e8e8e8;
-    }
-
-    html.dark .ui-underline-input::placeholder,
-    html.dark .ui-underline-textarea::placeholder {
-      color: #707070;
-    }
-
-    html.dark .ui-underline-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e5e5e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    }
-
-    html.dark input[type="checkbox"],
-    html.dark input[type="range"] {
-      accent-color: #e5e5e5;
-    }
-
-    html.dark .no-print [contenteditable="true"]:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    html.dark .no-print [contenteditable="true"]:focus {
-      background-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 0 0 1.5px #d4d4d8;
-    }
-
-    /* Dark Mode Semantic Status Badges (Amber, Emerald, Rose, Sky) */
-    html.dark .no-print .bg-amber-50,
-    html.dark .no-print .bg-amber-50\/80,
-    html.dark .no-print .bg-amber-50\/40,
-    html.dark .no-print .bg-amber-100 {
-      background-color: rgba(245, 158, 11, 0.16) !important;
-    }
-
-    html.dark .no-print .border-amber-200,
-    html.dark .no-print .border-amber-300,
-    html.dark .no-print .border-amber-300\/80 {
-      border-color: rgba(245, 158, 11, 0.36) !important;
-    }
-
-    html.dark .no-print .text-amber-800,
-    html.dark .no-print .text-amber-900 {
-      color: #fcd34d !important;
-    }
-
-    html.dark .no-print .bg-amber-200 {
-      background-color: rgba(245, 158, 11, 0.28) !important;
-    }
-
-    html.dark .no-print .bg-emerald-50 {
-      background-color: rgba(16, 185, 129, 0.15) !important;
-    }
-
-    html.dark .no-print .border-emerald-200,
-    html.dark .no-print .border-emerald-300 {
-      border-color: rgba(16, 185, 129, 0.35) !important;
-    }
-
-    html.dark .no-print .text-emerald-600,
-    html.dark .no-print .text-emerald-700,
-    html.dark .no-print .text-emerald-800 {
-      color: #6ee7b7 !important;
-    }
-
-    html.dark .no-print .bg-rose-50,
-    html.dark .no-print .bg-rose-50\/70,
-    html.dark .no-print .bg-rose-100 {
-      background-color: rgba(244, 63, 94, 0.15) !important;
-    }
-
-    html.dark .no-print .hover\:bg-rose-50:hover,
-    html.dark .no-print .hover\:bg-rose-100:hover {
-      background-color: rgba(244, 63, 94, 0.25) !important;
-    }
-
-    html.dark .no-print .border-rose-200,
-    html.dark .no-print .border-rose-300 {
-      border-color: rgba(244, 63, 94, 0.35) !important;
-    }
-
-    html.dark .no-print .text-rose-600,
-    html.dark .no-print .text-rose-700,
-    html.dark .no-print .text-rose-800 {
-      color: #fda4af !important;
-    }
-
-    html.dark .no-print .bg-sky-50 {
-      background-color: rgba(14, 165, 233, 0.16) !important;
-    }
-
-    html.dark .no-print .text-sky-700 {
-      color: #7dd3fc !important;
-    }
-
-    /* Dark Mode Portals, Toasts, Logo Container & Scrollbars */
-    html.dark #themed-dropdown-portal,
-    html.dark #themed-datepicker-portal {
-      background-color: #242424 !important;
-      border-color: #3a3a3a !important;
-      box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.7), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
-    }
-
-    html.dark #toast-container > div.bg-neutral-800 {
-      background-color: #2c2c2c !important;
-      color: #f4f4f5 !important;
-      border-color: #454545 !important;
-    }
-
-    html.dark #brand-logo-img,
-    html.dark #site-logo-thumb-preview,
-    html.dark #modal-brand-logo-preview {
-      background-color: #ffffff !important;
-    }
-
-    html.dark #a4-sheet {
-      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.45);
-    }
-
-    html.dark ::-webkit-scrollbar-track {
-      background: #1b1b1b;
-    }
-    html.dark ::-webkit-scrollbar-thumb {
-      background: #3f3f46;
-    }
-    html.dark ::-webkit-scrollbar-thumb:hover {
-      background: #52525b;
+      background: #303030;
     }
 
     /* ==========================================================================
@@ -674,37 +403,11 @@
       }
     }
 
-    @keyframes themeIconSpin {
-      from {
-        opacity: 0.35;
-        transform: rotate(-85deg) scale(0.72);
-      }
-      to {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
-      }
-    }
-
-    /* Smooth Crossfade During Dark/Light Theme Switch */
-    html.theme-transitioning,
-    html.theme-transitioning body,
-    html.theme-transitioning .no-print,
-    html.theme-transitioning .no-print * {
-      transition: background-color 0.3s var(--fluid-ease),
-                  color 0.26s var(--fluid-ease),
-                  border-color 0.28s var(--fluid-ease),
-                  box-shadow 0.28s var(--fluid-ease) !important;
-    }
-
     /* Fluid Gliding Active Tab Indicator */
     #tab-active-indicator {
       background-color: #303030;
       transition: transform 0.36s var(--fluid-ease), width 0.36s var(--fluid-ease), opacity 0.2s ease;
       will-change: transform, width;
-    }
-
-    html.dark #tab-active-indicator {
-      background-color: #e8e8e8;
     }
 
     /* Directional Fluid Tab Panel Transitions */
@@ -794,10 +497,6 @@
       animation: searchTargetPulse 1.35s var(--fluid-ease) 1;
     }
 
-    html.dark .anim-search-highlight {
-      box-shadow: 0 0 0 2px rgba(232, 232, 232, 0.55);
-    }
-
     /* Custom Dropdowns, Autocomplete & Calendar Picker Popover Entrance */
     #themed-dropdown-portal:not(.hidden),
     #themed-datepicker-portal:not(.hidden),
@@ -840,10 +539,6 @@
       animation: valuePulse 0.28s var(--fluid-ease);
     }
 
-    .anim-theme-spin {
-      animation: themeIconSpin 0.36s var(--fluid-ease);
-    }
-
     .anim-sheet-refresh {
       animation: sheetReveal 0.32s var(--fluid-ease);
     }
@@ -856,11 +551,6 @@
     .ui-interactive-card:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.1), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
-    }
-
-    html.dark .ui-interactive-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.52);
     }
 
     /* Respect OS Reduced Motion Preference */
@@ -923,6 +613,7 @@
         min-height: 296mm !important;
         margin: 0 !important;
         padding: 12mm 14mm !important;
+        border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         page-break-after: avoid;
@@ -944,13 +635,13 @@
 
   <!-- Top Navigation & Action Bar -->
   <header class="no-print shrink-0 sticky top-0 z-30 bg-white border-b border-neutral-200">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Editable Brand Logo & Title -->
-      <div class="flex items-center gap-2.5">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+      <!-- 1. Editable Brand Logo & Title -->
+      <div class="flex items-center gap-2 shrink-0">
         <div class="relative shrink-0">
           <button type="button" id="brand-logo-box" onclick="triggerBrandLogoUpload()"
             title="Click to upload website logo &amp; browser tab icon"
-            class="group relative w-8 h-8 rounded-lg bg-neutral-800 text-white flex items-center justify-center font-bold text-sm shadow-xs overflow-hidden cursor-pointer ring-offset-1 hover:ring-2 hover:ring-neutral-400 transition">
+            class="group relative w-7 h-7 rounded-lg bg-neutral-800 text-white flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden cursor-pointer ring-offset-1 hover:ring-2 hover:ring-neutral-400 transition">
             <img id="brand-logo-img" alt="Website Logo" class="hidden w-full h-full object-contain bg-white p-0.5" />
             <span id="brand-logo-fallback">I</span>
             <span class="absolute inset-0 bg-neutral-900/70 text-white opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
@@ -967,10 +658,10 @@
             oninput="syncBrandText('title', this.innerText, false)"
             onblur="syncBrandText('title', this.innerText, true)"
             title="Click to rename website title (also updates browser tab title)"
-            class="text-[15px] sm:text-base font-bold text-neutral-800 tracking-tight leading-tight px-1 -mx-1 cursor-text">Invoice Generator Workspace</h1>
+            class="text-sm font-bold text-neutral-800 tracking-tight leading-tight whitespace-nowrap px-1 -mx-1 cursor-text">Invoice Generator Workspace</h1>
           <button type="button" onclick="openBrandEditModal()"
             title="Edit website logo, title &amp; subtitle"
-            class="p-1 rounded-md text-neutral-400 opacity-70 hover:opacity-100 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
+            class="p-0.5 rounded-md text-neutral-400 opacity-70 hover:opacity-100 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
             </svg>
@@ -982,85 +673,85 @@
         </div>
       </div>
 
-      <!-- Universal Global Search Trigger Box -->
+      <!-- 2. Dynamic Responsive Search Bar -->
       <button type="button" id="btn-global-search-trigger" onclick="openGlobalSearchModal()"
         title="Search invoices, clients, months &amp; settings (Ctrl+K or /)"
-        class="group flex-1 sm:flex-none sm:w-56 md:w-64 lg:w-72 inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs border border-neutral-200 bg-neutral-50/70 hover:bg-neutral-100 hover:border-neutral-300 text-neutral-500 transition text-left">
-        <span class="inline-flex items-center gap-2 min-w-0">
+        class="group w-full sm:flex-1 sm:min-w-[150px] sm:max-w-xs xl:max-w-sm inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs border border-neutral-200 bg-neutral-50/70 hover:bg-neutral-100 hover:border-neutral-300 text-neutral-500 transition text-left">
+        <span class="inline-flex items-center gap-1.5 min-w-0 flex-1">
           <svg class="w-3.5 h-3.5 text-neutral-500 group-hover:text-neutral-800 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <span class="truncate">Search invoices, clients, settings...</span>
         </span>
-        <kbd id="global-search-kbd-hint" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-neutral-200 text-[10px] font-bold text-neutral-500 shrink-0">Ctrl K</kbd>
+        <kbd id="global-search-kbd-hint" class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-neutral-200 text-[10px] font-bold text-neutral-500 shrink-0">Ctrl K</kbd>
       </button>
 
-      <!-- Primary Toolbar Controls -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <!-- Dark / Light Mode Toggle -->
-        <button type="button" id="btn-toggle-theme" onclick="toggleThemeMode()"
-          title="Switch between Light and Dark mode"
-          aria-label="Toggle Dark or Light Mode"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-          <svg id="theme-icon-moon" class="w-3.5 h-3.5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="theme-icon-sun" class="hidden w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <span id="theme-toggle-label">Dark</span>
-        </button>
-
-        <!-- Live Google Drive Sync Status Pill -->
-        <button type="button" id="drive-header-status-btn" onclick="handleHeaderDriveButtonClick()" title="Google Drive Auto-Sync Status — click to connect or sync now" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800">
-          <span id="drive-header-dot" class="w-2 h-2 rounded-full bg-neutral-400"></span>
-          <span id="drive-header-label">Connect Drive</span>
-        </button>
+      <!-- 3. All Action Controls in One Row -->
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-end gap-1.5 shrink-0">
+        <!-- System-Wide Undo / Redo Controls -->
+        <div class="inline-flex items-center rounded-lg border border-neutral-200 bg-white overflow-hidden shrink-0">
+          <button type="button" id="btn-undo-action" onclick="undoWorkspaceChange()" disabled
+            title="Undo last change (Ctrl+Z)"
+            aria-label="Undo"
+            class="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition border-r border-neutral-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M9 14L4 9l5-5"></path>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+            </svg>
+          </button>
+          <button type="button" id="btn-redo-action" onclick="redoWorkspaceChange()" disabled
+            title="Redo change (Ctrl+Y / Ctrl+Shift+Z)"
+            aria-label="Redo"
+            class="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M15 14l5-5-5-5"></path>
+              <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path>
+            </svg>
+          </button>
+        </div>
 
         <!-- Persistent Show / Hide Preview Toggle -->
-        <button type="button" id="btn-toggle-preview" onclick="togglePreviewVisibility()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-800 transition">
-          <svg class="w-3.5 h-3.5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" id="btn-toggle-preview" onclick="togglePreviewVisibility()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-800 transition">
+          <svg class="w-3.5 h-3.5 text-neutral-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
           </svg>
           <span id="preview-toggle-label">Hide Preview</span>
         </button>
 
-        <button type="button" onclick="createBlankInvoice()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+        <!-- Live Google Drive Sync Status Pill -->
+        <button type="button" id="drive-header-status-btn" onclick="handleHeaderDriveButtonClick()" title="Google Drive Auto-Sync Status — click to connect or sync now" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border transition border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800">
+          <span id="drive-header-dot" class="w-2 h-2 rounded-full bg-neutral-400"></span>
+          <span id="drive-header-label">Connect Drive</span>
+        </button>
+
+        <button type="button" onclick="createBlankInvoice()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
           + New
         </button>
 
-        <button type="button" onclick="saveToExistingInvoice()" title="Update the currently loaded or matching existing invoice" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+        <button type="button" onclick="saveToExistingInvoice()" title="Update the currently loaded or matching existing invoice" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 bg-neutral-800 hover:bg-neutral-700 text-white transition">
           Save to Existing
         </button>
 
-        <button type="button" onclick="openSaveAsNewModal()" title="Rename invoice, choose invoice month, and save as a new invoice" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+        <button type="button" onclick="openSaveAsNewModal()" title="Rename invoice, choose invoice month, and save as a new invoice" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 transition">
           Save as New
         </button>
 
-        <button type="button" onclick="copyCurrentInvoiceToNextMonth()" title="Duplicate this invoice to next month and update month in invoice number" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
-          Copy → Next Month
+        <button type="button" onclick="copyCurrentInvoiceToNextMonth()" title="Duplicate this invoice to next month and update month in invoice number" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+          Copy → Next
         </button>
 
-        <button type="button" onclick="exportInvoiceAsDOC()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-          Save as DOC
+        <button type="button" onclick="exportInvoiceAsDOC()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+          DOC
         </button>
 
-        <button type="button" onclick="exportInvoiceAsPDF()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
-          Save as PDF
+        <button type="button" onclick="exportInvoiceAsPDF()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 bg-neutral-800 hover:bg-neutral-700 text-white transition">
+          PDF
         </button>
 
-        <button type="button" onclick="triggerPrintA4()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-          Print A4
+        <button type="button" onclick="triggerPrintA4()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+          Print
         </button>
       </div>
     </div>
@@ -1167,12 +858,12 @@
                 <label for="input-display-date" class="block text-xs font-semibold text-neutral-800 mb-1">
                   <span id="form-title-displayDate" contenteditable="true" oninput="syncFormTitle('displayDate', this.innerText)" onblur="syncFormTitle('displayDate', this.innerText)" title="Click to rename title" class="px-0.5 -ml-0.5">Formatted Sheet Date</span>
                 </label>
-                <input type="text" id="input-display-date" oninput="handleInvoiceFieldChange('displayDate', this.value)" placeholder="1st Jan, 2027" class="ui-underline-input text-[15px]">
+                <input type="text" id="input-display-date" oninput="handleInvoiceFieldChange('displayDate', this.value)" placeholder="4th Dec, 2026" class="ui-underline-input text-[15px]">
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+              <div class="sm:col-span-4 min-w-0">
                 <label for="input-currency" class="block text-xs font-semibold text-neutral-800 mb-1">
                   <span id="form-title-currency" contenteditable="true" oninput="syncFormTitle('currency', this.innerText)" onblur="syncFormTitle('currency', this.innerText)" title="Click to rename title" class="px-0.5 -ml-0.5">Currency</span>
                 </label>
@@ -1181,7 +872,7 @@
                   <option value="USD">USD (Amount in USD / $)</option>
                 </select>
               </div>
-              <div>
+              <div class="sm:col-span-5 min-w-0">
                 <label for="input-gst-mode" class="block text-xs font-semibold text-neutral-800 mb-1">
                   <span id="form-title-gstMode" contenteditable="true" oninput="syncFormTitle('gstMode', this.innerText)" onblur="syncFormTitle('gstMode', this.innerText)" title="Click to rename title" class="px-0.5 -ml-0.5">Tax / GST Mode</span> <span id="gst-usd-hint" class="hidden font-normal text-neutral-500">(No tax applicable for USD)</span>
                 </label>
@@ -1190,6 +881,13 @@
                   <option value="CGST_SGST">CGST @ 9% + SGST @ 9%</option>
                   <option value="NONE">No GST / Export (0%)</option>
                 </select>
+              </div>
+              <div class="sm:col-span-3 min-w-0">
+                <label for="input-gst-rate" class="block text-xs font-semibold text-neutral-800 mb-1">
+                  <span id="form-title-gstRate" contenteditable="true" oninput="syncFormTitle('gstRate', this.innerText)" onblur="syncFormTitle('gstRate', this.innerText)" title="Click to rename title" class="px-0.5 -ml-0.5">GST %</span>
+                </label>
+                <input type="number" id="input-gst-rate" min="0" max="100" step="any" value="18" oninput="handleInvoiceFieldChange('gstRate', this.value)" placeholder="18" class="ui-underline-input text-[15px] font-semibold">
+                <p id="gst-rate-split-hint" class="text-[11px] text-neutral-500 mt-1">IGST: 18%</p>
               </div>
             </div>
 
@@ -1223,6 +921,37 @@
 
             <div id="items-editor-list" class="space-y-3"></div>
 
+            <!-- Optional Pre-Tax Discount (Percentage or Flat Amount) -->
+            <div class="p-3.5 rounded-xl border border-neutral-200 bg-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-neutral-800">Discount (Before Tax)</span>
+                  <span class="text-[11px] text-neutral-500 ml-1">Optional % or flat deduction</span>
+                </div>
+                <span id="discount-amount-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  -₹0.00
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div class="sm:col-span-4 min-w-0">
+                  <label for="input-discount-type" class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Discount Type</label>
+                  <select id="input-discount-type" onchange="handleInvoiceFieldChange('discountType', this.value)" class="ui-underline-select text-sm font-medium">
+                    <option value="NONE">No Discount</option>
+                    <option value="PERCENT">Percentage (%)</option>
+                    <option value="FLAT">Flat Amount</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-4 min-w-0">
+                  <label for="input-discount-value" id="discount-value-unit-label" class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Discount Value</label>
+                  <input type="number" id="input-discount-value" min="0" step="any" value="0" disabled="" oninput="handleInvoiceFieldChange('discountValue', this.value)" placeholder="0" class="ui-underline-input text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
+                </div>
+                <div class="sm:col-span-4 min-w-0">
+                  <label for="input-discount-label" class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Row Label</label>
+                  <input type="text" id="input-discount-label" value="Discount" disabled="" oninput="handleInvoiceFieldChange('discountLabel', this.value)" placeholder="Discount" class="ui-underline-input text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                </div>
+              </div>
+            </div>
+
             <!-- Calculation & Display Options -->
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90 sm:col-span-2">
@@ -1248,6 +977,18 @@
                 <input type="checkbox" id="opt-show-zero-gst" onchange="handleCalculationOptionChange('showZeroGstRow', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
                 <span class="font-medium text-neutral-800">Show GST @ 0% row when No GST</span>
               </label>
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-neutral-200/90 sm:col-span-2">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input type="checkbox" id="opt-show-gross-total" checked="" onchange="handleCalculationOptionChange('showGrossTotalRow', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                  <span class="font-medium text-neutral-800">Show Gross Total row before discount (when 2+ line items)</span>
+                </label>
+                <input type="text" id="input-gross-total-label" value="Gross Total"
+                  oninput="handleGrossTotalLabelChange(this.value)"
+                  onblur="if (!this.value.trim()) { this.value = DEFAULT_LABELS.grossTotalLabel; handleGrossTotalLabelChange(this.value); }"
+                  placeholder="Gross Total"
+                  title="Rename the Gross Total row title"
+                  class="ui-underline-input !w-36 !py-0.5 text-xs font-semibold text-right" />
+              </div>
             </div>
           </div>
 
@@ -1839,17 +1580,22 @@
           <label class="block font-semibold text-neutral-800 mb-1">
             <span id="modal-lbl-gstMode">Default Tax / GST Mode</span> <span id="modal-gst-usd-hint" class="hidden font-normal text-neutral-500">(No tax for USD)</span>
           </label>
-          <select id="modal-client-gst" class="ui-underline-select text-sm">
+          <select id="modal-client-gst" onchange="handleModalClientGstModeChange(this.value)" class="ui-underline-select text-sm">
             <option value="IGST">IGST @ 18%</option>
             <option value="CGST_SGST">CGST @ 9% + SGST @ 9%</option>
             <option value="NONE">No GST (0%)</option>
           </select>
         </div>
         <div>
+          <label for="modal-client-gst-rate" class="block font-semibold text-neutral-800 mb-1">Default GST %</label>
+          <input type="number" id="modal-client-gst-rate" min="0" max="100" step="any" value="18" oninput="handleModalClientGstRateChange(this.value)" placeholder="18" class="ui-underline-input text-sm font-semibold">
+          <p id="modal-gst-split-hint" class="text-[11px] text-neutral-500 mt-1">IGST: 18%</p>
+        </div>
+        <div>
           <label class="block font-semibold text-neutral-800 mb-1">Invoice Prefix</label>
           <input type="text" id="modal-client-prefix" placeholder="#INV_" class="ui-underline-input text-sm">
         </div>
-        <div>
+        <div class="sm:col-span-2">
           <label class="block font-semibold text-neutral-800 mb-1">Invoice Heading</label>
           <input type="text" id="modal-client-heading" placeholder="BUSINESS SERVICES INVOICE" class="ui-underline-input text-sm">
         </div>
@@ -2147,9 +1893,209 @@
     let clientsBinViewOpen = false;
     let lastAddedItemId = null;
     let lastActiveTabIndex = -1;
-    let themeTransitionTimer = null;
     const expandedClientIds = new Set();
     const expandedMonthKeys = new Set();
+
+    // ============================================================================
+    // SYSTEM-WIDE UNDO / REDO HISTORY ENGINE
+    // ============================================================================
+    const MAX_UNDO_HISTORY = 50;
+    let workspaceHistoryStack = [];
+    let workspaceHistoryIndex = -1;
+    let isApplyingHistory = false;
+    let historyDebounceTimer = null;
+    let historyHasPendingChanges = false;
+
+    function createWorkspaceHistorySnapshot(state) {
+      if (!state) return null;
+      const coreData = {
+        brand: state.brand || { ...DEFAULT_BRAND },
+        formTitles: state.formTitles || { ...DEFAULT_FORM_TITLES },
+        company: state.company || { ...DEFAULT_COMPANY },
+        companyFields: Array.isArray(state.companyFields) ? state.companyFields : [],
+        alignment: state.alignment || { ...DEFAULT_ALIGNMENT },
+        clients: Array.isArray(state.clients) ? state.clients : [],
+        deletedClients: Array.isArray(state.deletedClients) ? state.deletedClients : [],
+        savedInvoices: Array.isArray(state.savedInvoices) ? state.savedInvoices : [],
+        deletedInvoices: Array.isArray(state.deletedInvoices) ? state.deletedInvoices : [],
+        currentInvoice: state.currentInvoice || buildBlankInvoiceDraft(),
+        monthlyClipboard: state.monthlyClipboard || null
+      };
+      const coreJson = JSON.stringify(coreData);
+      const lh = state.letterhead || {};
+      const letterheadRefs = {
+        headerImg: lh.headerImg || '',
+        footerImg: lh.footerImg || '',
+        siteLogo: lh.siteLogo || ''
+      };
+      const lhSig = `${letterheadRefs.headerImg.length}:${letterheadRefs.headerImg.slice(0, 32)}|${letterheadRefs.footerImg.length}:${letterheadRefs.footerImg.slice(0, 32)}|${letterheadRefs.siteLogo.length}:${letterheadRefs.siteLogo.slice(0, 32)}`;
+      return {
+        coreJson,
+        letterhead: letterheadRefs,
+        fingerprint: `${coreJson}__LH__${lhSig}`
+      };
+    }
+
+    function updateUndoRedoButtonsUI() {
+      const undoBtn = document.getElementById('btn-undo-action');
+      const redoBtn = document.getElementById('btn-redo-action');
+      const canUndo = workspaceHistoryIndex > 0 || (historyHasPendingChanges && workspaceHistoryIndex >= 0);
+      const canRedo = !historyHasPendingChanges && workspaceHistoryIndex >= 0 && workspaceHistoryIndex < workspaceHistoryStack.length - 1;
+      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+
+      if (undoBtn) {
+        undoBtn.disabled = !canUndo;
+        undoBtn.title = canUndo
+          ? `Undo last change (${isMac ? '⌘Z' : 'Ctrl+Z'})`
+          : 'Nothing to undo';
+      }
+      if (redoBtn) {
+        redoBtn.disabled = !canRedo;
+        redoBtn.title = canRedo
+          ? `Redo change (${isMac ? '⇧⌘Z' : 'Ctrl+Y'})`
+          : 'Nothing to redo';
+      }
+    }
+
+    function resetWorkspaceHistoryBaseline() {
+      clearTimeout(historyDebounceTimer);
+      historyDebounceTimer = null;
+      historyHasPendingChanges = false;
+      const snap = createWorkspaceHistorySnapshot(window.workspaceState);
+      workspaceHistoryStack = snap ? [snap] : [];
+      workspaceHistoryIndex = snap ? 0 : -1;
+      updateUndoRedoButtonsUI();
+    }
+
+    function commitWorkspaceHistorySnapshot() {
+      clearTimeout(historyDebounceTimer);
+      historyDebounceTimer = null;
+      historyHasPendingChanges = false;
+      if (isApplyingHistory || !window.workspaceState) return false;
+
+      const snap = createWorkspaceHistorySnapshot(window.workspaceState);
+      if (!snap) return false;
+
+      const currentSnap = workspaceHistoryStack[workspaceHistoryIndex];
+      if (currentSnap && currentSnap.fingerprint === snap.fingerprint) {
+        updateUndoRedoButtonsUI();
+        return false;
+      }
+
+      if (workspaceHistoryIndex < workspaceHistoryStack.length - 1) {
+        workspaceHistoryStack = workspaceHistoryStack.slice(0, workspaceHistoryIndex + 1);
+      }
+
+      workspaceHistoryStack.push(snap);
+      if (workspaceHistoryStack.length > MAX_UNDO_HISTORY) {
+        workspaceHistoryStack.shift();
+      }
+      workspaceHistoryIndex = workspaceHistoryStack.length - 1;
+      updateUndoRedoButtonsUI();
+      return true;
+    }
+
+    function recordWorkspaceHistoryChange(immediate = false) {
+      if (isApplyingHistory || !window.workspaceState) return;
+      if (workspaceHistoryIndex < 0) {
+        resetWorkspaceHistoryBaseline();
+        return;
+      }
+
+      if (immediate) {
+        commitWorkspaceHistorySnapshot();
+        return;
+      }
+
+      const snap = createWorkspaceHistorySnapshot(window.workspaceState);
+      const currentSnap = workspaceHistoryStack[workspaceHistoryIndex];
+      if (!snap || (currentSnap && currentSnap.fingerprint === snap.fingerprint)) {
+        return;
+      }
+
+      if (workspaceHistoryIndex < workspaceHistoryStack.length - 1) {
+        workspaceHistoryStack = workspaceHistoryStack.slice(0, workspaceHistoryIndex + 1);
+      }
+      historyHasPendingChanges = true;
+      updateUndoRedoButtonsUI();
+
+      clearTimeout(historyDebounceTimer);
+      historyDebounceTimer = setTimeout(() => {
+        commitWorkspaceHistorySnapshot();
+      }, 500);
+    }
+
+    function applyWorkspaceHistorySnapshot(snap) {
+      if (!snap || !window.workspaceState) return;
+      isApplyingHistory = true;
+      try {
+        const parsed = JSON.parse(snap.coreJson);
+        const state = window.workspaceState;
+        state.brand = { ...DEFAULT_BRAND, ...(parsed.brand || {}) };
+        state.formTitles = { ...DEFAULT_FORM_TITLES, ...(parsed.formTitles || {}) };
+        state.company = { ...DEFAULT_COMPANY, ...(parsed.company || {}) };
+        state.companyFields = Array.isArray(parsed.companyFields) ? parsed.companyFields : [];
+        state.alignment = { ...DEFAULT_ALIGNMENT, ...(parsed.alignment || {}) };
+        state.letterhead = {
+          headerImg: (snap.letterhead && snap.letterhead.headerImg) || '',
+          footerImg: (snap.letterhead && snap.letterhead.footerImg) || '',
+          siteLogo: (snap.letterhead && snap.letterhead.siteLogo) || ''
+        };
+        state.clients = Array.isArray(parsed.clients) ? parsed.clients : [];
+        state.deletedClients = Array.isArray(parsed.deletedClients) ? parsed.deletedClients : [];
+        state.savedInvoices = Array.isArray(parsed.savedInvoices) ? parsed.savedInvoices : [];
+        state.deletedInvoices = Array.isArray(parsed.deletedInvoices) ? parsed.deletedInvoices : [];
+        state.currentInvoice = parsed.currentInvoice || buildBlankInvoiceDraft();
+        state.monthlyClipboard = parsed.monthlyClipboard || null;
+
+        syncLegacyCompanyObjectFromFields(state);
+        syncAutoTaxableOption(state.currentInvoice, false);
+        persistWorkspaceState({ skipHistory: true });
+
+        applyBrandUI();
+        applyFormTitlesUI();
+        syncLetterheadAndAlignmentUI();
+        syncInvoiceFormFromState();
+        renderA4Sheet();
+        updateBinCountersUI();
+
+        if (state.activeTab === 'clients') {
+          if (clientsBinViewOpen) renderClientsBin();
+          else renderClientsDirectory();
+        } else if (state.activeTab === 'months') {
+          if (monthsBinViewOpen) renderMonthsBin();
+          else renderMonthsLedger();
+        }
+      } finally {
+        isApplyingHistory = false;
+        updateUndoRedoButtonsUI();
+      }
+    }
+
+    function undoWorkspaceChange() {
+      if (isApplyingHistory) return;
+      if (historyHasPendingChanges) {
+        commitWorkspaceHistorySnapshot();
+      }
+      if (workspaceHistoryIndex <= 0) {
+        updateUndoRedoButtonsUI();
+        return;
+      }
+      workspaceHistoryIndex -= 1;
+      applyWorkspaceHistorySnapshot(workspaceHistoryStack[workspaceHistoryIndex]);
+      showToast('Undid last change', 'info');
+    }
+
+    function redoWorkspaceChange() {
+      if (isApplyingHistory || historyHasPendingChanges) return;
+      if (workspaceHistoryIndex < 0 || workspaceHistoryIndex >= workspaceHistoryStack.length - 1) {
+        updateUndoRedoButtonsUI();
+        return;
+      }
+      workspaceHistoryIndex += 1;
+      applyWorkspaceHistorySnapshot(workspaceHistoryStack[workspaceHistoryIndex]);
+      showToast('Redid change', 'info');
+    }
 
     function triggerSheetRefreshAnimation() {
       const sheet = document.getElementById('a4-sheet');
@@ -2247,6 +2193,29 @@
           openGlobalSearchModal();
         }
         return;
+      }
+
+      // System-Wide Undo (Ctrl+Z / Cmd+Z) & Redo (Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z)
+      const searchModalForHistory = document.getElementById('global-search-modal');
+      const isSearchOpen = Boolean(searchModalForHistory && !searchModalForHistory.classList.contains('hidden'));
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !isSearchOpen) {
+        const lowerKey = String(e.key || '').toLowerCase();
+        if (lowerKey === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          if (document.activeElement && document.activeElement.isContentEditable) {
+            document.activeElement.blur();
+          }
+          undoWorkspaceChange();
+          return;
+        }
+        if (lowerKey === 'y' || (lowerKey === 'z' && e.shiftKey)) {
+          e.preventDefault();
+          if (document.activeElement && document.activeElement.isContentEditable) {
+            document.activeElement.blur();
+          }
+          redoWorkspaceChange();
+          return;
+        }
       }
 
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -2938,7 +2907,8 @@
       accTypeLabel: 'Acc Type:',
       bankLabel: 'Bank:',
       ifscLabel: 'IFSC:',
-      swiftLabel: 'Swift Code:'
+      swiftLabel: 'Swift Code:',
+      grossTotalLabel: 'Gross Total'
     };
 
     const DEFAULT_FORM_TITLES = {
@@ -2952,6 +2922,7 @@
       displayDate: 'Formatted Sheet Date',
       currency: 'Currency',
       gstMode: 'Tax / GST Mode',
+      gstRate: 'GST %',
       bankFieldsTitle: 'Show / Hide Bill From & Bank Fields'
     };
 
@@ -2992,7 +2963,8 @@
       roundGrandTotalNearest: false,
       showTaxableRow: false,
       showTaxableRowManual: false,
-      showZeroGstRow: false
+      showZeroGstRow: false,
+      showGrossTotalRow: true
     };
 
     const MONTH_NAMES_FULL = [
@@ -3023,6 +2995,10 @@
         billingMonthKey: `${yyyy}-${mm}`,
         currency: 'INR',
         gstMode: 'IGST',
+        gstRate: 18,
+        discountType: 'NONE',
+        discountValue: 0,
+        discountLabel: 'Discount',
         lutNote: '',
         notes: '',
         labels: { ...DEFAULT_LABELS },
@@ -3152,7 +3128,6 @@
         updatedAt: (loaded && loaded.updatedAt) || '1970-01-01T00:00:00.000Z',
         activeTab: (loaded && loaded.activeTab) || 'invoice',
         previewVisible: loaded && typeof loaded.previewVisible === 'boolean' ? loaded.previewVisible : true,
-        theme: (loaded && loaded.theme === 'dark') ? 'dark' : 'light',
         brand: { ...DEFAULT_BRAND, ...((loaded && loaded.brand) || {}) },
         formTitles: { ...DEFAULT_FORM_TITLES, ...((loaded && loaded.formTitles) || {}) },
         company: { ...DEFAULT_COMPANY, ...((loaded && loaded.company) || {}) },
@@ -3194,6 +3169,9 @@
       updateBinCountersUI();
       if (typeof syncDriveUI === 'function') {
         syncDriveUI();
+      }
+      if (!options.skipHistory && !isApplyingHistory) {
+        recordWorkspaceHistoryChange(Boolean(options.immediateDriveSync));
       }
       if (!options.skipDriveSync) {
         scheduleDriveAutoSync(Boolean(options.immediateDriveSync));
@@ -3514,53 +3492,8 @@
     }
 
     // ============================================================================
-    // 3. TAB NAVIGATION, THEME, PREVIEW VISIBILITY & INLINE LABEL EDITING
+    // 3. TAB NAVIGATION, PREVIEW VISIBILITY & INLINE LABEL EDITING
     // ============================================================================
-    function applyThemeUI() {
-      const state = ensureWorkspaceState();
-      const isDark = state.theme === 'dark';
-      document.documentElement.classList.toggle('dark', isDark);
-
-      const moonIcon = document.getElementById('theme-icon-moon');
-      const sunIcon = document.getElementById('theme-icon-sun');
-      const labelEl = document.getElementById('theme-toggle-label');
-      const btnEl = document.getElementById('btn-toggle-theme');
-
-      if (moonIcon && sunIcon) {
-        if (isDark) {
-          moonIcon.classList.add('hidden');
-          sunIcon.classList.remove('hidden');
-        } else {
-          moonIcon.classList.remove('hidden');
-          sunIcon.classList.add('hidden');
-        }
-      }
-      if (labelEl) {
-        labelEl.textContent = isDark ? 'Light' : 'Dark';
-      }
-      if (btnEl) {
-        btnEl.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-      }
-    }
-
-    function toggleThemeMode() {
-      const state = ensureWorkspaceState();
-      clearTimeout(themeTransitionTimer);
-      document.documentElement.classList.add('theme-transitioning');
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      persistWorkspaceState();
-      applyThemeUI();
-      const activeIcon = document.getElementById(state.theme === 'dark' ? 'theme-icon-sun' : 'theme-icon-moon');
-      if (activeIcon) {
-        activeIcon.classList.remove('anim-theme-spin');
-        void activeIcon.offsetWidth;
-        activeIcon.classList.add('anim-theme-spin');
-      }
-      themeTransitionTimer = setTimeout(() => {
-        document.documentElement.classList.remove('theme-transitioning');
-      }, 340);
-    }
-
     function applyPreviewVisibilityUI() {
       const state = ensureWorkspaceState();
       const leftCol = document.getElementById('left-editor-column');
@@ -3670,7 +3603,26 @@
         state.formTitles[mappedFormKey] = cleanNoColon || DEFAULT_FORM_TITLES[mappedFormKey];
         applyFormTitlesUI();
       }
+      if (labelKey === 'grossTotalLabel') {
+        const grossInp = document.getElementById('input-gross-total-label');
+        if (grossInp && document.activeElement !== grossInp) {
+          grossInp.value = inv.labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel;
+        }
+      }
       persistWorkspaceState();
+    }
+
+    function handleGrossTotalLabelChange(rawVal) {
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
+      const cleaned = String(rawVal ?? '').replace(/\r?\n/g, ' ').trim();
+      inv.labels.grossTotalLabel = cleaned || DEFAULT_LABELS.grossTotalLabel;
+      persistWorkspaceState();
+      const sheetLbl = document.getElementById('sheet-lbl-grossTotal');
+      if (sheetLbl && document.activeElement !== sheetLbl) {
+        sheetLbl.textContent = inv.labels.grossTotalLabel;
+      }
     }
 
     function syncFormTitle(titleKey, rawText) {
@@ -3854,9 +3806,58 @@
     // ============================================================================
     // 4. CALCULATIONS, LINE ITEMS & INVOICE FORM STATE
     // ============================================================================
+    function parseGstRate(rawVal, fallback = 18) {
+      if (rawVal === undefined || rawVal === null || rawVal === '') return fallback;
+      const num = Number(rawVal);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.min(100, Math.max(0, Math.round(num * 10000) / 10000));
+    }
+
+    function formatGstPercent(rate) {
+      const num = Math.round((Number(rate) || 0) * 100) / 100;
+      return Number.isInteger(num) ? String(num) : String(num).replace(/\.?0+$/, '');
+    }
+
+    function updateGstModeOptionLabels(selectEl, rateVal) {
+      if (!selectEl) return;
+      const rate = parseGstRate(rateVal, 18);
+      const half = Math.round((rate / 2) * 10000) / 10000;
+      const rateLabel = formatGstPercent(rate);
+      const halfLabel = formatGstPercent(half);
+
+      Array.from(selectEl.options).forEach(opt => {
+        if (opt.value === 'IGST') {
+          opt.textContent = `IGST @ ${rateLabel}%`;
+        } else if (opt.value === 'CGST_SGST') {
+          opt.textContent = `CGST @ ${halfLabel}% + SGST @ ${halfLabel}%`;
+        }
+      });
+      syncThemedSelectUI(selectEl);
+    }
+
+    function updateGstSplitHintText(hintEl, currency, gstMode, rateVal) {
+      if (!hintEl) return;
+      const rate = parseGstRate(rateVal, 18);
+      if (currency === 'USD') {
+        hintEl.textContent = 'No tax for USD';
+        return;
+      }
+      if (gstMode === 'NONE' || rate <= 0) {
+        hintEl.textContent = 'No GST (0%)';
+        return;
+      }
+      if (gstMode === 'CGST_SGST') {
+        const halfLabel = formatGstPercent(rate / 2);
+        hintEl.textContent = `CGST ${halfLabel}% + SGST ${halfLabel}%`;
+        return;
+      }
+      hintEl.textContent = `IGST: ${formatGstPercent(rate)}%`;
+    }
+
     function shouldAutoShowTaxableRow(inv, subtotal) {
       if (!inv) return false;
-      const effectiveGstMode = inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST');
+      const gstRate = parseGstRate(inv.gstRate, 18);
+      const effectiveGstMode = (inv.currency === 'USD' || gstRate <= 0) ? 'NONE' : (inv.gstMode || 'IGST');
       return effectiveGstMode !== 'NONE' && (Number(subtotal) || 0) > 0;
     }
 
@@ -3879,6 +3880,36 @@
       return Math.round(rawAmount * 100) / 100;
     }
 
+    function computeDiscountDetails(inv, itemsSubtotal) {
+      const safeItemsSub = Math.max(0, Math.round((Number(itemsSubtotal) || 0) * 100) / 100);
+      const discountType = (inv && inv.discountType) || 'NONE';
+      const rawDiscountValue = Math.max(0, Number(inv && inv.discountValue) || 0);
+      const baseLabel = String((inv && inv.discountLabel) || 'Discount').trim() || 'Discount';
+
+      let discountAmount = 0;
+      let effectiveDiscountValue = rawDiscountValue;
+
+      if (discountType === 'PERCENT') {
+        effectiveDiscountValue = Math.min(100, rawDiscountValue);
+        discountAmount = Math.round(safeItemsSub * (effectiveDiscountValue / 100) * 100) / 100;
+      } else if (discountType === 'FLAT') {
+        discountAmount = Math.min(safeItemsSub, Math.round(rawDiscountValue * 100) / 100);
+      }
+
+      const taxableSubtotal = Math.max(0, Math.round((safeItemsSub - discountAmount) * 100) / 100);
+      const discountDisplayLabel = (discountType === 'PERCENT' && discountAmount > 0)
+        ? `${baseLabel} (${formatGstPercent(effectiveDiscountValue)}%)`
+        : baseLabel;
+
+      return {
+        discountType,
+        discountValue: effectiveDiscountValue,
+        discountAmount,
+        taxableSubtotal,
+        discountDisplayLabel
+      };
+    }
+
     function syncAutoTaxableOption(inv, forceAuto = false) {
       if (!inv) return;
       if (!inv.calculationOptions) {
@@ -3889,7 +3920,9 @@
       }
       const items = Array.isArray(inv.items) ? inv.items : [];
       const roundFloor = Boolean(inv.calculationOptions.roundLineItemsFloor);
-      const subtotal = Math.round(items.reduce((sum, it) => sum + computeLineItemAmount(it, roundFloor), 0) * 100) / 100;
+      const itemsSubtotal = Math.round(items.reduce((sum, it) => sum + computeLineItemAmount(it, roundFloor), 0) * 100) / 100;
+      const discountInfo = computeDiscountDetails(inv, itemsSubtotal);
+      const subtotal = discountInfo.taxableSubtotal;
       if (!inv.calculationOptions.showTaxableRowManual) {
         inv.calculationOptions.showTaxableRow = shouldAutoShowTaxableRow(inv, subtotal);
       }
@@ -3971,6 +4004,7 @@
 
       persistWorkspaceState();
       renderItemsEditor();
+      updateDiscountUI();
       renderA4Sheet();
     }
 
@@ -3981,21 +4015,28 @@
       };
       const items = Array.isArray(inv && inv.items) ? inv.items : [];
       const lineAmounts = items.map(item => computeLineItemAmount(item, Boolean(calcOpts.roundLineItemsFloor)));
-      const subtotal = Math.round(lineAmounts.reduce((sum, val) => sum + val, 0) * 100) / 100;
-      const effectiveGstMode = inv && inv.currency === 'USD' ? 'NONE' : ((inv && inv.gstMode) || 'IGST');
+      const itemsSubtotal = Math.round(lineAmounts.reduce((sum, val) => sum + val, 0) * 100) / 100;
+      const discountInfo = computeDiscountDetails(inv, itemsSubtotal);
+      const subtotal = discountInfo.taxableSubtotal;
+      const gstRate = parseGstRate(inv && inv.gstRate, 18);
+      const halfGstRate = Math.round((gstRate / 2) * 10000) / 10000;
+      const effectiveGstMode = (inv && inv.currency === 'USD') || gstRate <= 0
+        ? 'NONE'
+        : ((inv && inv.gstMode) || 'IGST');
       const effectiveShowTaxableRow = calcOpts.showTaxableRowManual
         ? Boolean(calcOpts.showTaxableRow)
         : shouldAutoShowTaxableRow(inv, subtotal);
+      const shouldShowGrossTotalRow = Boolean(calcOpts.showGrossTotalRow) && items.length > 1;
 
       let igst = 0;
       let cgst = 0;
       let sgst = 0;
 
       if (effectiveGstMode === 'IGST') {
-        igst = Math.round(subtotal * 0.18 * 100) / 100;
+        igst = Math.round(subtotal * (gstRate / 100) * 100) / 100;
       } else if (effectiveGstMode === 'CGST_SGST') {
-        cgst = Math.round(subtotal * 0.09 * 100) / 100;
-        sgst = Math.round(subtotal * 0.09 * 100) / 100;
+        cgst = Math.round(subtotal * (halfGstRate / 100) * 100) / 100;
+        sgst = Math.round(subtotal * (halfGstRate / 100) * 100) / 100;
       }
 
       let grandTotal = Math.round((subtotal + igst + cgst + sgst) * 100) / 100;
@@ -4005,7 +4046,15 @@
 
       return {
         lineAmounts,
+        itemsSubtotal,
+        shouldShowGrossTotalRow,
+        discountType: discountInfo.discountType,
+        discountValue: discountInfo.discountValue,
+        discountAmount: discountInfo.discountAmount,
+        discountDisplayLabel: discountInfo.discountDisplayLabel,
         subtotal,
+        gstRate,
+        halfGstRate,
         effectiveGstMode,
         igst,
         cgst,
@@ -4141,13 +4190,90 @@
       }
     }
 
+    function updateDiscountUI() {
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      const dType = inv.discountType || 'NONE';
+      const totals = computeInvoiceTotals(inv);
+
+      const typeSel = document.getElementById('input-discount-type');
+      const valInp = document.getElementById('input-discount-value');
+      const lblInp = document.getElementById('input-discount-label');
+      const unitLbl = document.getElementById('discount-value-unit-label');
+      const badgeEl = document.getElementById('discount-amount-badge');
+
+      if (typeSel) {
+        typeSel.value = dType;
+        syncThemedSelectUI(typeSel);
+      }
+      if (valInp) {
+        valInp.disabled = dType === 'NONE';
+        if (dType === 'PERCENT') {
+          valInp.max = '100';
+          valInp.placeholder = 'e.g. 10';
+        } else {
+          valInp.removeAttribute('max');
+          valInp.placeholder = 'e.g. 500';
+        }
+        if (document.activeElement !== valInp) {
+          valInp.value = inv.discountValue ?? 0;
+        }
+      }
+      if (lblInp) {
+        lblInp.disabled = dType === 'NONE';
+        if (document.activeElement !== lblInp) {
+          lblInp.value = inv.discountLabel !== undefined ? inv.discountLabel : 'Discount';
+        }
+      }
+      if (unitLbl) {
+        if (dType === 'PERCENT') unitLbl.textContent = 'Discount (%)';
+        else if (dType === 'FLAT') unitLbl.textContent = `Discount (${inv.currency || 'INR'})`;
+        else unitLbl.textContent = 'Discount Value';
+      }
+      if (badgeEl) {
+        if (totals.discountAmount > 0) {
+          badgeEl.textContent = `-${formatMoney(totals.discountAmount, inv.currency)}`;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+    }
+
     function handleInvoiceFieldChange(field, value) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
-      inv[field] = value;
+
+      if (field === 'gstRate') {
+        inv.gstRate = value === '' ? 0 : parseGstRate(value, 0);
+        const gstSelect = document.getElementById('input-gst-mode');
+        updateGstModeOptionLabels(gstSelect, inv.gstRate);
+        updateGstSplitHintText(document.getElementById('gst-rate-split-hint'), inv.currency, inv.gstMode, inv.gstRate);
+        syncAutoTaxableOption(inv, true);
+      } else if (field === 'discountType') {
+        inv.discountType = value || 'NONE';
+        if (inv.discountType === 'NONE') {
+          inv.discountValue = 0;
+        } else if (inv.discountType === 'PERCENT' && Number(inv.discountValue) > 100) {
+          inv.discountValue = 100;
+        }
+        syncAutoTaxableOption(inv, false);
+        updateDiscountUI();
+      } else if (field === 'discountValue') {
+        let num = value === '' ? 0 : Math.max(0, Number(value) || 0);
+        if (inv.discountType === 'PERCENT') num = Math.min(100, num);
+        inv.discountValue = num;
+        syncAutoTaxableOption(inv, false);
+        updateDiscountUI();
+      } else if (field === 'discountLabel') {
+        inv.discountLabel = value;
+      } else {
+        inv[field] = value;
+      }
 
       if (field === 'currency') {
         const gstSelect = document.getElementById('input-gst-mode');
+        const gstRateInp = document.getElementById('input-gst-rate');
         const usdHint = document.getElementById('gst-usd-hint');
         if (value === 'USD') {
           inv.gstMode = 'NONE';
@@ -4156,6 +4282,7 @@
             gstSelect.disabled = true;
             syncThemedSelectUI(gstSelect);
           }
+          if (gstRateInp) gstRateInp.disabled = true;
           if (usdHint) usdHint.classList.remove('hidden');
         } else {
           if (gstSelect) gstSelect.disabled = false;
@@ -4164,11 +4291,17 @@
             inv.gstMode = 'IGST';
             if (gstSelect) gstSelect.value = 'IGST';
           }
-          if (gstSelect) syncThemedSelectUI(gstSelect);
+          if (gstRateInp) gstRateInp.disabled = inv.gstMode === 'NONE';
+          if (gstSelect) updateGstModeOptionLabels(gstSelect, inv.gstRate);
         }
+        updateGstSplitHintText(document.getElementById('gst-rate-split-hint'), inv.currency, inv.gstMode, inv.gstRate);
         syncAutoTaxableOption(inv, true);
         renderItemsEditor();
+        updateDiscountUI();
       } else if (field === 'gstMode') {
+        const gstRateInp = document.getElementById('input-gst-rate');
+        if (gstRateInp) gstRateInp.disabled = (inv.currency === 'USD' || value === 'NONE');
+        updateGstSplitHintText(document.getElementById('gst-rate-split-hint'), inv.currency, inv.gstMode, inv.gstRate);
         syncAutoTaxableOption(inv, true);
       }
 
@@ -4229,6 +4362,7 @@
       syncAutoTaxableOption(inv, false);
       persistWorkspaceState();
       renderItemsEditor();
+      updateDiscountUI();
       renderA4Sheet();
     }
 
@@ -4251,6 +4385,7 @@
           syncAutoTaxableOption(inv, false);
           persistWorkspaceState();
           renderItemsEditor();
+          updateDiscountUI();
           renderA4Sheet();
           showToast('Removed line item', 'info');
         }
@@ -4295,6 +4430,7 @@
           badge.classList.add('anim-value-pulse');
         }
       }
+      updateDiscountUI();
       renderA4Sheet();
     }
 
@@ -4423,12 +4559,20 @@
       setVal('input-notes', inv.notes);
 
       const gstSelect = document.getElementById('input-gst-mode');
+      const gstRateInp = document.getElementById('input-gst-rate');
       const usdHint = document.getElementById('gst-usd-hint');
+      const currentGstRate = parseGstRate(inv.gstRate, 18);
+      inv.gstRate = currentGstRate;
+
       if (inv.currency === 'USD') {
         inv.gstMode = 'NONE';
         if (gstSelect) {
           gstSelect.value = 'NONE';
           gstSelect.disabled = true;
+        }
+        if (gstRateInp) {
+          gstRateInp.value = currentGstRate;
+          gstRateInp.disabled = true;
         }
         if (usdHint) usdHint.classList.remove('hidden');
       } else {
@@ -4436,8 +4580,15 @@
           gstSelect.disabled = false;
           gstSelect.value = inv.gstMode || 'IGST';
         }
+        if (gstRateInp) {
+          gstRateInp.value = currentGstRate;
+          gstRateInp.disabled = (inv.gstMode === 'NONE');
+        }
         if (usdHint) usdHint.classList.add('hidden');
       }
+
+      updateGstModeOptionLabels(gstSelect, currentGstRate);
+      updateGstSplitHintText(document.getElementById('gst-rate-split-hint'), inv.currency, inv.gstMode, currentGstRate);
 
       syncAutoTaxableOption(inv, false);
 
@@ -4447,12 +4598,18 @@
       const chkGrand = document.getElementById('opt-round-grand-total');
       const chkTaxable = document.getElementById('opt-show-taxable');
       const chkZeroGst = document.getElementById('opt-show-zero-gst');
+      const chkGrossTotal = document.getElementById('opt-show-gross-total');
+      const inpGrossTotalLbl = document.getElementById('input-gross-total-label');
       const badgeTaxable = document.getElementById('opt-taxable-auto-badge');
       if (chkAutoCalc) chkAutoCalc.checked = Boolean(opts.autoAppendCalcSubtext);
       if (chkFloor) chkFloor.checked = Boolean(opts.roundLineItemsFloor);
       if (chkGrand) chkGrand.checked = Boolean(opts.roundGrandTotalNearest);
       if (chkTaxable) chkTaxable.checked = Boolean(opts.showTaxableRow);
       if (chkZeroGst) chkZeroGst.checked = Boolean(opts.showZeroGstRow);
+      if (chkGrossTotal) chkGrossTotal.checked = Boolean(opts.showGrossTotalRow);
+      if (inpGrossTotalLbl && document.activeElement !== inpGrossTotalLbl) {
+        inpGrossTotalLbl.value = (inv.labels && inv.labels.grossTotalLabel) || DEFAULT_LABELS.grossTotalLabel;
+      }
       if (badgeTaxable) badgeTaxable.textContent = opts.showTaxableRowManual ? 'Manual' : 'Auto';
 
       updateInvoiceRecordStatusBadge();
@@ -4460,6 +4617,7 @@
       applyFormTitlesUI();
       renderInvoiceCompanyFieldsPills();
       renderItemsEditor();
+      updateDiscountUI();
       enhanceAndSyncAllThemedControls(document.getElementById('panel-invoice'));
     }
 
@@ -4529,6 +4687,7 @@
       inv.clientEmail = client.email || '';
       inv.currency = client.currency || 'INR';
       inv.gstMode = inv.currency === 'USD' ? 'NONE' : (client.gstMode || 'IGST');
+      inv.gstRate = parseGstRate(client.gstRate, 18);
       if (client.lutNote !== undefined) inv.lutNote = client.lutNote;
       if (client.heading) {
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
@@ -4588,6 +4747,7 @@
         if (inv.clientEmail) existing.email = inv.clientEmail;
         existing.currency = inv.currency || existing.currency || 'INR';
         existing.gstMode = inv.currency === 'USD' ? 'NONE' : (inv.gstMode || existing.gstMode || 'IGST');
+        existing.gstRate = parseGstRate(inv.gstRate, parseGstRate(existing.gstRate, 18));
         if (inv.lutNote) existing.lutNote = inv.lutNote;
         if (Array.isArray(inv.visibleCompanyFieldIds)) {
           existing.visibleCompanyFieldIds = [...inv.visibleCompanyFieldIds];
@@ -4605,6 +4765,7 @@
         email: inv.clientEmail || '',
         currency: inv.currency || 'INR',
         gstMode: inv.currency === 'USD' ? 'NONE' : (inv.gstMode || 'IGST'),
+        gstRate: parseGstRate(inv.gstRate, 18),
         invoicePrefix: '#INV_',
         heading: (inv.labels && inv.labels.heading) || DEFAULT_LABELS.heading,
         lutNote: inv.lutNote || '',
@@ -4650,22 +4811,47 @@
 
     function handleModalClientCurrencyChange(curr) {
       const gstSel = document.getElementById('modal-client-gst');
+      const rateInp = document.getElementById('modal-client-gst-rate');
       const hint = document.getElementById('modal-gst-usd-hint');
+      const splitHint = document.getElementById('modal-gst-split-hint');
+      const rateVal = rateInp ? parseGstRate(rateInp.value, 18) : 18;
+
       if (curr === 'USD') {
         if (gstSel) {
           gstSel.value = 'NONE';
           gstSel.disabled = true;
           syncThemedSelectUI(gstSel);
         }
+        if (rateInp) rateInp.disabled = true;
         if (hint) hint.classList.remove('hidden');
       } else {
         if (gstSel) {
           gstSel.disabled = false;
           if (gstSel.value === 'NONE') gstSel.value = 'IGST';
-          syncThemedSelectUI(gstSel);
+          updateGstModeOptionLabels(gstSel, rateVal);
         }
+        if (rateInp) rateInp.disabled = Boolean(gstSel && gstSel.value === 'NONE');
         if (hint) hint.classList.add('hidden');
       }
+      updateGstSplitHintText(splitHint, curr, gstSel ? gstSel.value : 'IGST', rateVal);
+    }
+
+    function handleModalClientGstModeChange(mode) {
+      const curr = document.getElementById('modal-client-currency').value || 'INR';
+      const rateInp = document.getElementById('modal-client-gst-rate');
+      const splitHint = document.getElementById('modal-gst-split-hint');
+      const rateVal = rateInp ? parseGstRate(rateInp.value, 18) : 18;
+      if (rateInp) rateInp.disabled = (curr === 'USD' || mode === 'NONE');
+      updateGstSplitHintText(splitHint, curr, mode, rateVal);
+    }
+
+    function handleModalClientGstRateChange(rawVal) {
+      const curr = document.getElementById('modal-client-currency').value || 'INR';
+      const gstSel = document.getElementById('modal-client-gst');
+      const splitHint = document.getElementById('modal-gst-split-hint');
+      const rateVal = rawVal === '' ? 0 : parseGstRate(rawVal, 0);
+      updateGstModeOptionLabels(gstSel, rateVal);
+      updateGstSplitHintText(splitHint, curr, gstSel ? gstSel.value : 'IGST', rateVal);
     }
 
     function openClientModal(editCurrent = false, specificClientId = '') {
@@ -4689,7 +4875,15 @@
       document.getElementById('modal-client-email').value = targetClient ? (targetClient.email || '') : (editCurrent ? (inv.clientEmail || '') : '');
 
       const curr = targetClient ? (targetClient.currency || 'INR') : (editCurrent ? (inv.currency || 'INR') : 'INR');
+      const gstRateVal = targetClient
+        ? parseGstRate(targetClient.gstRate, 18)
+        : (editCurrent ? parseGstRate(inv.gstRate, 18) : 18);
+
       document.getElementById('modal-client-currency').value = curr;
+      document.getElementById('modal-client-gst-rate').value = gstRateVal;
+      if (curr !== 'USD') {
+        document.getElementById('modal-client-gst').value = targetClient ? (targetClient.gstMode || 'IGST') : (editCurrent ? (inv.gstMode || 'IGST') : 'IGST');
+      }
       handleModalClientCurrencyChange(curr);
       if (curr !== 'USD') {
         document.getElementById('modal-client-gst').value = targetClient ? (targetClient.gstMode || 'IGST') : (editCurrent ? (inv.gstMode || 'IGST') : 'IGST');
@@ -4738,6 +4932,7 @@
       });
 
       const curr = document.getElementById('modal-client-currency').value || 'INR';
+      const gstRateVal = parseGstRate(document.getElementById('modal-client-gst-rate').value, 18);
       const payload = {
         id: id || `cli_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         name,
@@ -4746,6 +4941,7 @@
         email: document.getElementById('modal-client-email').value || '',
         currency: curr,
         gstMode: curr === 'USD' ? 'NONE' : (document.getElementById('modal-client-gst').value || 'IGST'),
+        gstRate: gstRateVal,
         invoicePrefix: document.getElementById('modal-client-prefix').value || '#INV_',
         heading: document.getElementById('modal-client-heading').value || DEFAULT_LABELS.heading,
         lutNote: document.getElementById('modal-client-lut').value || '',
@@ -4771,6 +4967,7 @@
         inv.clientEmail = payload.email;
         inv.currency = payload.currency;
         inv.gstMode = payload.gstMode;
+        inv.gstRate = payload.gstRate;
         inv.lutNote = payload.lutNote;
         inv.visibleCompanyFieldIds = [...checkedFieldIds];
         if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
@@ -5237,11 +5434,15 @@
         return;
       }
 
-      container.innerHTML = state.clients.map((cli, idx) => {
-        const clientInvoices = state.savedInvoices.filter(inv =>
+      const clientsWithInvoiceCounts = state.clients.map(cli => {
+        const invs = state.savedInvoices.filter(inv =>
           inv.clientId === cli.id ||
           (inv.clientName || '').trim().toLowerCase() === (cli.name || '').trim().toLowerCase()
         );
+        return { cli, clientInvoices: invs };
+      });
+
+      container.innerHTML = clientsWithInvoiceCounts.map(({ cli, clientInvoices }, idx) => {
         const visibleCount = Array.isArray(cli.visibleCompanyFieldIds)
           ? cli.visibleCompanyFieldIds.length
           : state.companyFields.filter(f => !f.hidden).length;
@@ -5249,8 +5450,21 @@
         const staggerMs = Math.min(idx * 35, 210);
 
         const invoicesInnerHtml = clientInvoices.length
-          ? `<div class="pt-3 mt-3 border-t border-neutral-100 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase text-neutral-400">Saved Invoices (${clientInvoices.length})</div>
+          ? `<div class="pt-3 mt-3 border-t border-neutral-100 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[11px] font-bold uppercase text-neutral-400">Saved Invoices (${clientInvoices.length})</div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'pdf')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                    Download All PDFs (.zip)
+                  </button>
+                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'docx')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                    Download All DOCXs (.zip)
+                  </button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
               ${clientInvoices.slice().reverse().map(inv => {
                 const t = computeInvoiceTotals(inv);
                 const mInfo = getBillingMonthInfo(inv);
@@ -5270,6 +5484,7 @@
                   </div>
                 `;
               }).join('')}
+              </div>
             </div>`
           : `<div class="pt-3 mt-3 border-t border-neutral-100 text-xs text-neutral-500">No saved invoices for this client yet.</div>`;
 
@@ -5292,6 +5507,18 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
+                ${clientInvoices.length > 0 ? `
+                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'pdf')"
+                    title="Download all ${clientInvoices.length} invoice(s) for ${escapeHtml(cli.name)} as a ZIP of PDFs"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                    ZIP PDFs
+                  </button>
+                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'docx')"
+                    title="Download all ${clientInvoices.length} invoice(s) for ${escapeHtml(cli.name)} as a ZIP of Word (.docx) files"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                    ZIP DOCXs
+                  </button>
+                ` : ''}
                 <button type="button" onclick="loadClientForNewInvoice('${escapeHtml(cli.id)}')"
                   class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   Use Preset
@@ -5665,7 +5892,7 @@
                 <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="min-w-0">
                     <div class="font-bold text-neutral-800">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</div>
-                    <div class="text-[11px] text-neutral-500">Date: ${escapeHtml(inv.displayDate || inv.invoiceDate)} · ${escapeHtml(t.effectiveGstMode)}</div>
+                    <div class="text-[11px] text-neutral-500">Date: ${escapeHtml(inv.displayDate || inv.invoiceDate)} · ${escapeHtml(t.effectiveGstMode === 'NONE' ? 'No GST' : `${t.effectiveGstMode === 'CGST_SGST' ? 'CGST+SGST' : 'IGST'} @ ${formatGstPercent(t.gstRate)}%`)}</div>
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-neutral-800 text-sm mr-1">${formatMoney(t.grandTotal, inv.currency)}</span>
@@ -5699,10 +5926,22 @@
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${group.invoices.length} invoice${group.invoices.length === 1 ? '' : 's'}</span>
                 ${totalsBadges}
               </div>
-              <button type="button" onclick="event.stopPropagation(); copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
-                class="px-3 py-1 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
-                Copy Month → Next
-              </button>
+              <div class="flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
+                <button type="button" onclick="batchDownloadMonthInvoices('${escapeHtml(key)}', 'pdf')"
+                  title="Download all ${group.invoices.length} invoice(s) in ${escapeHtml(group.info.label)} as a ZIP of PDFs"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                  ZIP PDFs
+                </button>
+                <button type="button" onclick="batchDownloadMonthInvoices('${escapeHtml(key)}', 'docx')"
+                  title="Download all ${group.invoices.length} invoice(s) in ${escapeHtml(group.info.label)} as a ZIP of Word (.docx) files"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                  ZIP DOCXs
+                </button>
+                <button type="button" onclick="copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
+                  class="px-3 py-1 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                  Copy Month → Next
+                </button>
+              </div>
             </div>
             <div id="month-accordion-body-${escapeHtml(key)}" class="ui-accordion-collapse ${isExpanded ? 'is-open' : ''}">
               <div class="ui-accordion-inner">
@@ -6275,6 +6514,30 @@
           </tr>
         `).join('');
 
+        if (totals.shouldShowGrossTotalRow) {
+          rowsHtml += `
+            <tr class="summary-row">
+              <td colspan="2" class="text-center font-bold text-slate-900">
+                <span id="sheet-lbl-grossTotal" contenteditable="true"
+                  oninput="syncInlineLabel('grossTotalLabel', this.innerText)"
+                  onblur="syncInlineLabel('grossTotalLabel', this.innerText); if (!this.innerText.trim()) this.textContent = DEFAULT_LABELS.grossTotalLabel;"
+                  title="Click to rename Gross Total title"
+                  class="inline-block px-1.5 py-0.5 cursor-text">${escapeHtml(labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel)}</span>
+              </td>
+              <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.itemsSubtotal, inv.currency)}</td>
+            </tr>
+          `;
+        }
+
+        if (totals.discountAmount > 0) {
+          rowsHtml += `
+            <tr class="summary-row">
+              <td colspan="2" class="text-center font-bold text-slate-900">${escapeHtml(totals.discountDisplayLabel)}</td>
+              <td class="text-center font-bold text-slate-900 whitespace-nowrap">-${formatMoney(totals.discountAmount, inv.currency)}</td>
+            </tr>
+          `;
+        }
+
         if (totals.calcOpts.showTaxableRow) {
           rowsHtml += `
             <tr class="summary-row">
@@ -6287,18 +6550,19 @@
         if (totals.effectiveGstMode === 'IGST') {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">IGST @ 18%</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">IGST @ ${escapeHtml(formatGstPercent(totals.gstRate))}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.igst, inv.currency)}</td>
             </tr>
           `;
         } else if (totals.effectiveGstMode === 'CGST_SGST') {
+          const halfPctLabel = escapeHtml(formatGstPercent(totals.halfGstRate));
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">CGST @ 9%</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">CGST @ ${halfPctLabel}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.cgst, inv.currency)}</td>
             </tr>
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">SGST @ 9%</td>
+              <td colspan="2" class="text-center font-bold text-slate-900">SGST @ ${halfPctLabel}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.sgst, inv.currency)}</td>
             </tr>
           `;
@@ -6407,7 +6671,7 @@
       return (crc ^ 0xffffffff) >>> 0;
     }
 
-    function buildZipBlob(entries) {
+    function buildZipBlob(entries, mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
       const encoder = new TextEncoder();
       const localChunks = [];
       const centralChunks = [];
@@ -6474,52 +6738,552 @@
       eView.setUint16(20, 0, true);
 
       return new Blob([...localChunks, ...centralChunks, endRecord], {
-        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        type: mimeType
       });
     }
 
     function dataUrlToUint8Array(dataUrl) {
-      if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.includes(',')) return null;
-      const [meta, b64] = dataUrl.split(',');
-      const mimeMatch = meta.match(/data:([^;]+);base64/i);
-      const mime = mimeMatch ? mimeMatch[1].toLowerCase() : 'image/png';
-      const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
+      if (!dataUrl || typeof dataUrl !== 'string') return null;
+      const match = dataUrl.match(/^data:image\/([a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (!match) return null;
+      let ext = match[1].toLowerCase();
+      if (ext === 'jpeg') ext = 'jpg';
+      if (ext !== 'png' && ext !== 'jpg') ext = 'png';
+      const binaryStr = atob(match[2]);
+      const bytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) {
+        bytes[i] = binaryStr.charCodeAt(i);
       }
-      return { bytes, ext, mime };
+      return { bytes, ext };
+    }
+
+    function parseImageDimensionsFromBytes(bytes, ext) {
+      if (!bytes || bytes.length < 24) return null;
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      // PNG signature: 89 50 4E 47 0D 0A 1A 0A
+      if (ext === 'png' || (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47)) {
+        const w = view.getUint32(16, false);
+        const h = view.getUint32(20, false);
+        if (w > 0 && h > 0) return { width: w, height: h };
+      }
+      // JPEG SOF0 / SOF2 markers
+      if (bytes[0] === 0xFF && bytes[1] === 0xD8) {
+        let offset = 2;
+        while (offset + 9 < bytes.length) {
+          if (bytes[offset] !== 0xFF) break;
+          const marker = bytes[offset + 1];
+          const segLen = view.getUint16(offset + 2, false);
+          if ((marker >= 0xC0 && marker <= 0xC3) || (marker >= 0xC5 && marker <= 0xC7) || (marker >= 0xC9 && marker <= 0xCB)) {
+            const h = view.getUint16(offset + 5, false);
+            const w = view.getUint16(offset + 7, false);
+            if (w > 0 && h > 0) return { width: w, height: h };
+            break;
+          }
+          if (segLen < 2) break;
+          offset += 2 + segLen;
+        }
+      }
+      return null;
     }
 
     function normalizeBannerDataUrlForDocx(dataUrl) {
       return new Promise((resolve) => {
-        if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.includes(',')) {
+        if (!dataUrl || typeof dataUrl !== 'string') {
           resolve(null);
-          return;
-        }
-        const mimeMatch = dataUrl.match(/^data:([^;]+);base64,/i);
-        const mime = mimeMatch ? mimeMatch[1].toLowerCase() : '';
-        if (mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/jpg') {
-          resolve(dataUrlToUint8Array(dataUrl));
           return;
         }
         const img = new Image();
         img.onload = () => {
           try {
-            const canvas = document.createElement('canvas');
-            canvas.width = img.naturalWidth || img.width || 800;
-            canvas.height = img.naturalHeight || img.height || 160;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(dataUrlToUint8Array(canvas.toDataURL('image/png')));
+            const w = img.naturalWidth || img.width || 0;
+            const h = img.naturalHeight || img.height || 0;
+            if (w > 0 && h > 0) {
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const pngUrl = canvas.toDataURL('image/png');
+              const decoded = dataUrlToUint8Array(pngUrl);
+              if (decoded) {
+                resolve({ bytes: decoded.bytes, ext: 'png', width: w, height: h });
+                return;
+              }
+            }
           } catch (e) {
-            resolve(null);
+            // Fall back to raw decoded bytes below
           }
+          const fallback = dataUrlToUint8Array(dataUrl);
+          if (!fallback) {
+            resolve(null);
+            return;
+          }
+          const dims = parseImageDimensionsFromBytes(fallback.bytes, fallback.ext) || { width: 1600, height: 300 };
+          resolve({ bytes: fallback.bytes, ext: fallback.ext, width: dims.width, height: dims.height });
         };
-        img.onerror = () => resolve(null);
+        img.onerror = () => {
+          const fallback = dataUrlToUint8Array(dataUrl);
+          if (!fallback) {
+            resolve(null);
+            return;
+          }
+          const dims = parseImageDimensionsFromBytes(fallback.bytes, fallback.ext) || { width: 1600, height: 300 };
+          resolve({ bytes: fallback.bytes, ext: fallback.ext, width: dims.width, height: dims.height });
+        };
         img.src = dataUrl;
       });
+    }
+
+    function computeDocxBannerEmu(decoded, widthPct = 100, maxHeightPx = 110) {
+      const printableWidthEmu = 6223000; // ~9800 twips (A4 width minus margins)
+      const safeWidthPct = Math.min(120, Math.max(20, Number(widthPct) || 100));
+      const safeMaxHeightPx = Math.min(300, Math.max(30, Number(maxHeightPx) || 110));
+      const maxCx = Math.min(6500000, Math.round(printableWidthEmu * (safeWidthPct / 100)));
+      const maxCy = Math.round(safeMaxHeightPx * 9525); // 1 CSS px = 9525 EMU at 96 DPI
+
+      const imgW = (decoded && decoded.width > 0) ? decoded.width : 1600;
+      const imgH = (decoded && decoded.height > 0) ? decoded.height : 300;
+      const scale = Math.min(maxCx / imgW, maxCy / imgH);
+
+      return {
+        cx: Math.max(9525, Math.round(imgW * scale)),
+        cy: Math.max(9525, Math.round(imgH * scale))
+      };
+    }
+
+    async function buildInvoiceDocxBlob(inv, cachedBanners = null) {
+      const state = ensureWorkspaceState();
+      const totals = computeInvoiceTotals(inv);
+      const labels = { ...DEFAULT_LABELS, ...(inv.labels || {}) };
+      const align = { ...DEFAULT_ALIGNMENT, ...(state.alignment || {}) };
+      const lh = state.letterhead || {};
+      const amountHeaderLabel = inv.currency === 'USD' ? 'Amount (in USD)' : 'Amount (in Rs)';
+
+      const leftPct = Math.min(80, Math.max(25, Number(align.leftMetaWidth) || 52));
+      const docLeftColW = Math.round((9800 * leftPct) / 100);
+      const docRightColW = 9800 - docLeftColW;
+      const docInvToBillAfterTwips = Math.max(0, (Number(align.invNoToBillToGap) || 12) * 15);
+      const docRightLabelW = Math.max(900, 1250 + (Number(align.rightMetaColGap) || 10) * 15);
+      const docRightValW = Math.max(1200, (Number(align.rightMetaValWidth) || 135) * 15);
+      const docRowAfterTwips = Math.max(0, (Number(align.rightMetaRowGap) || 2) * 15);
+
+      const docFontScale = Math.min(160, Math.max(65, Number(align.fontScale) || 100)) / 100;
+      const pxToHalfPts = (px, minHp = 12) => Math.max(minHp, Math.round(px * docFontScale * 1.5));
+      const docHeadingHp = pxToHalfPts(Number(align.headingFontSize) || 19, 18);
+      const docMetaHp = pxToHalfPts(Number(align.metaFontSize) || 13, 14);
+      const docMetaSubHp = Math.max(12, Math.round(docMetaHp * 0.9));
+      const docTableHp = pxToHalfPts(Number(align.tableFontSize) || 13.5, 14);
+      const docTableSubHp = Math.max(12, Math.round(docTableHp * 0.9));
+      const docTotalHp = pxToHalfPts(Number(align.totalFontSize) || 15, 16);
+      const docNotesHp = pxToHalfPts(Number(align.notesFontSize) || 12, 13);
+
+      const singleLineCellP = (text, bold = false, alignDir = 'left', szHalfPts = docTableHp) => `
+        <w:p>
+          <w:pPr><w:jc w:val="${alignDir}"/><w:spacing w:before="0" w:after="0"/></w:pPr>
+          <w:r>
+            <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
+            <w:t xml:space="preserve">${escapeXml(text)}</w:t>
+          </w:r>
+        </w:p>
+      `;
+
+      const dateOrdinalCellP = (dateStr, szHalfPts = docMetaHp) => {
+        const parts = String(dateStr || '').split(/\b(\d{1,2})(st|nd|rd|th)\b/gi);
+        let runsXml = '';
+        for (let i = 0; i < parts.length; i += 3) {
+          if (parts[i]) {
+            runsXml += `
+              <w:r>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
+                <w:t xml:space="preserve">${escapeXml(parts[i])}</w:t>
+              </w:r>
+            `;
+          }
+          if (parts[i + 1] !== undefined && parts[i + 2] !== undefined) {
+            runsXml += `
+              <w:r>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
+                <w:t xml:space="preserve">${escapeXml(parts[i + 1])}</w:t>
+              </w:r>
+              <w:r>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/><w:vertAlign w:val="superscript"/></w:rPr>
+                <w:t xml:space="preserve">${escapeXml(parts[i + 2])}</w:t>
+              </w:r>
+            `;
+          }
+        }
+        return `
+          <w:p>
+            <w:pPr><w:jc w:val="left"/><w:spacing w:before="0" w:after="0"/></w:pPr>
+            ${runsXml}
+          </w:p>
+        `;
+      };
+
+      const multilineParagraphsXml = (text, bold = false, szHalfPts = 20) => {
+        const lines = String(text || '').split(/\r?\n/);
+        return lines.map(line => `
+          <w:p>
+            <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
+            <w:r>
+              <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
+              <w:t xml:space="preserve">${escapeXml(line)}</w:t>
+            </w:r>
+          </w:p>
+        `).join('');
+      };
+
+      const descriptionParagraphsXml = (desc) => {
+        const lines = String(desc || '').split(/\r?\n/);
+        return lines.map((line, idx) => `
+          <w:p>
+            <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
+            <w:r>
+              <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : ''}<w:sz w:val="${idx === 0 ? docTableHp : docTableSubHp}"/><w:szCs w:val="${idx === 0 ? docTableHp : docTableSubHp}"/></w:rPr>
+              <w:t xml:space="preserve">${escapeXml(line)}</w:t>
+            </w:r>
+          </w:p>
+        `).join('');
+      };
+
+      const tableCellXml = (widthDxa, innerXml, alignDir = 'left', vAlign = 'top', gridSpan = 1, padV = 120) => `
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="${widthDxa}" w:type="dxa"/>
+            ${gridSpan > 1 ? `<w:gridSpan w:val="${gridSpan}"/>` : ''}
+            <w:tcMar>
+              <w:top w:w="${padV}" w:type="dxa"/>
+              <w:bottom w:w="${padV}" w:type="dxa"/>
+              <w:left w:w="160" w:type="dxa"/>
+              <w:right w:w="160" w:type="dxa"/>
+            </w:tcMar>
+            <w:vAlign w:val="${vAlign}"/>
+          </w:tcPr>
+          ${innerXml}
+        </w:tc>
+      `;
+
+      const borderlessMetaRowXml = (labelText, valueParagraphXml) => `
+        <w:tr>
+          <w:tc>
+            <w:tcPr>
+              <w:tcW w:w="${docRightLabelW}" w:type="dxa"/>
+              <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar>
+            </w:tcPr>
+            ${singleLineCellP(labelText, true, 'left', docMetaHp)}
+          </w:tc>
+          <w:tc>
+            <w:tcPr>
+              <w:tcW w:w="${docRightValW}" w:type="dxa"/>
+              <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar>
+            </w:tcPr>
+            ${valueParagraphXml}
+          </w:tc>
+        </w:tr>
+      `;
+
+      const visibleSet = getEffectiveVisibleCompanyFieldIds(inv);
+      const visibleFields = state.companyFields.filter(f => visibleSet.has(f.id));
+      const bankRowsXml =
+        borderlessMetaRowXml(labels.dateLabel || DEFAULT_LABELS.dateLabel, dateOrdinalCellP(inv.displayDate || '', docMetaHp)) +
+        visibleFields.map(f =>
+          borderlessMetaRowXml(formatMetadataLabelWithColon(f.label), singleLineCellP(f.value || '', Boolean(f.boldValue), 'left', docMetaHp))
+        ).join('');
+
+      const entries = [];
+      const contentTypeDefaults = [
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+        '<Default Extension="xml" ContentType="application/xml"/>',
+        '<Default Extension="png" ContentType="image/png"/>',
+        '<Default Extension="jpg" ContentType="image/jpeg"/>',
+        '<Default Extension="jpeg" ContentType="image/jpeg"/>'
+      ];
+      const contentTypeOverrides = [
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      ];
+      const docRels = [];
+      let sectPrHeaderFooterRefs = '';
+
+      const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu, docPrId) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <w:${tagRoot} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+                      xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+                      xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+                      xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                      xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>
+            <w:r>
+              <w:rPr><w:noProof/></w:rPr>
+              <w:drawing>
+                <wp:inline distT="0" distB="0" distL="0" distR="0">
+                  <wp:extent cx="${cxEmu}" cy="${cyEmu}"/>
+                  <wp:effectExtent l="0" t="0" r="0" b="0"/>
+                  <wp:docPr id="${docPrId}" name="Banner_${docPrId}"/>
+                  <wp:cNvGraphicFramePr>
+                    <a:graphicFrameLocks noChangeAspect="1"/>
+                  </wp:cNvGraphicFramePr>
+                  <a:graphic>
+                    <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                      <pic:pic>
+                        <pic:nvPicPr>
+                          <pic:cNvPr id="${docPrId}" name="Banner_${docPrId}"/>
+                          <pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>
+                        </pic:nvPicPr>
+                        <pic:blipFill>
+                          <a:blip r:embed="${relId}"/>
+                          <a:srcRect/>
+                          <a:stretch><a:fillRect/></a:stretch>
+                        </pic:blipFill>
+                        <pic:spPr>
+                          <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm>
+                          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                        </pic:spPr>
+                      </pic:pic>
+                    </a:graphicData>
+                  </a:graphic>
+                </wp:inline>
+              </w:drawing>
+            </w:r>
+          </w:p>
+        </w:${tagRoot}>
+      `;
+
+      const headerDecoded = cachedBanners && cachedBanners.headerDecoded !== undefined
+        ? cachedBanners.headerDecoded
+        : await normalizeBannerDataUrlForDocx(lh.headerImg);
+      if (headerDecoded) {
+        const mediaName = `header_banner.${headerDecoded.ext}`;
+        const { cx, cy } = computeDocxBannerEmu(headerDecoded, align.headerWidth, align.headerHeight);
+        entries.push({ name: `word/media/${mediaName}`, data: headerDecoded.bytes });
+        entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', cx, cy, 1) });
+        entries.push({
+          name: 'word/_rels/header1.xml.rels',
+          data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+              <Relationship Id="rIdImgH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${mediaName}"/>
+            </Relationships>`
+        });
+        contentTypeOverrides.push('<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>');
+        docRels.push('<Relationship Id="rIdHdr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>');
+        sectPrHeaderFooterRefs += '<w:headerReference w:type="default" r:id="rIdHdr1"/>';
+      }
+
+      const footerDecoded = cachedBanners && cachedBanners.footerDecoded !== undefined
+        ? cachedBanners.footerDecoded
+        : await normalizeBannerDataUrlForDocx(lh.footerImg);
+      if (footerDecoded) {
+        const mediaName = `footer_banner.${footerDecoded.ext}`;
+        const { cx, cy } = computeDocxBannerEmu(footerDecoded, align.footerWidth, align.footerHeight);
+        entries.push({ name: `word/media/${mediaName}`, data: footerDecoded.bytes });
+        entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', cx, cy, 2) });
+        entries.push({
+          name: 'word/_rels/footer1.xml.rels',
+          data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+              <Relationship Id="rIdImgF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${mediaName}"/>
+            </Relationships>`
+        });
+        contentTypeOverrides.push('<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>');
+        docRels.push('<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
+        sectPrHeaderFooterRefs += '<w:footerReference w:type="default" r:id="rIdFtr1"/>';
+      }
+
+      const itemsRowsXml = (inv.items || []).map((item, idx) => `
+        <w:tr>
+          ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', docTableHp), 'center', 'top', 1, 140)}
+          ${tableCellXml(6400, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
+          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', docTableHp), 'center', 'top', 1, 140)}
+        </w:tr>
+      `).join('');
+
+      let summaryRowsXml = '';
+      if (totals.shouldShowGrossTotalRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP(labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel, true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.itemsSubtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.discountAmount > 0) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP(totals.discountDisplayLabel, true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(`-${formatMoney(totals.discountAmount, inv.currency)}`, true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.calcOpts.showTaxableRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.effectiveGstMode === 'IGST') {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP(`IGST @ ${formatGstPercent(totals.gstRate)}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      } else if (totals.effectiveGstMode === 'CGST_SGST') {
+        const halfPctLabel = formatGstPercent(totals.halfGstRate);
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP(`CGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP(`SGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      } else if (totals.calcOpts.showZeroGstRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
+            ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      summaryRowsXml += `
+        <w:tr>
+          ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', docTotalHp), 'center', 'center', 2, 150)}
+          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', docTotalHp), 'center', 'center', 1, 150)}
+        </w:tr>
+      `;
+
+      const topGapTwips = Math.max(0, ((Number(align.headerToTitleGap) || 0) + (Number(align.mainTopGap) || 0)) * 15);
+      const docTaxPrefix = getMappedFieldPrefix('clientTaxId');
+      const docEmailPrefix = getMappedFieldPrefix('clientEmail');
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+                    xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+          <w:body>
+            <w:p>
+              <w:pPr><w:jc w:val="center"/><w:spacing w:before="${topGapTwips}" w:after="240"/></w:pPr>
+              <w:r>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docHeadingHp}"/><w:szCs w:val="${docHeadingHp}"/></w:rPr>
+                <w:t xml:space="preserve">${escapeXml((labels.heading || DEFAULT_LABELS.heading).toUpperCase())}</w:t>
+              </w:r>
+            </w:p>
+
+            <w:tbl>
+              <w:tblPr>
+                <w:tblW w:w="9800" w:type="dxa"/>
+                <w:tblBorders>
+                  <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>
+                  <w:insideH w:val="none"/><w:insideV w:val="none"/>
+                </w:tblBorders>
+              </w:tblPr>
+              <w:tr>
+                <w:tc>
+                  <w:tcPr><w:tcW w:w="${docLeftColW}" w:type="dxa"/></w:tcPr>
+                  <w:p><w:pPr><w:spacing w:before="0" w:after="${docInvToBillAfterTwips}"/></w:pPr>
+                    <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
+                      <w:t xml:space="preserve">${escapeXml(labels.invoiceNumberLabel)} ${escapeXml(inv.invoiceNumber)}</w:t>
+                    </w:r>
+                  </w:p>
+                  <w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>
+                    <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
+                      <w:t xml:space="preserve">${escapeXml(labels.billToLabel)}</w:t>
+                    </w:r>
+                  </w:p>
+                  ${multilineParagraphsXml((inv.clientName || '').toUpperCase(), true, docMetaHp)}
+                  ${multilineParagraphsXml(inv.clientAddress || '', false, docMetaHp)}
+                  ${inv.clientTaxId ? multilineParagraphsXml(`${docTaxPrefix} ${inv.clientTaxId}`, false, docMetaSubHp) : ''}
+                  ${inv.clientEmail ? multilineParagraphsXml(`${docEmailPrefix} ${inv.clientEmail}`, false, docMetaSubHp) : ''}
+                </w:tc>
+                <w:tc>
+                  <w:tcPr><w:tcW w:w="${docRightColW}" w:type="dxa"/></w:tcPr>
+                  <w:tbl>
+                    <w:tblPr>
+                      <w:tblW w:w="${docRightLabelW + docRightValW}" w:type="dxa"/>
+                      <w:jc w:val="right"/>
+                      <w:tblBorders>
+                        <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>
+                        <w:insideH w:val="none"/><w:insideV w:val="none"/>
+                      </w:tblBorders>
+                    </w:tblPr>
+                    ${bankRowsXml}
+                  </w:tbl>
+                  <w:p/>
+                </w:tc>
+              </w:tr>
+            </w:tbl>
+
+            <w:p><w:pPr><w:spacing w:before="0" w:after="140"/></w:pPr></w:p>
+
+            <w:tbl>
+              <w:tblPr>
+                <w:tblW w:w="9800" w:type="dxa"/>
+                <w:tblBorders>
+                  <w:top w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                  <w:left w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                  <w:bottom w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                  <w:right w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                  <w:insideH w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                  <w:insideV w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
+                </w:tblBorders>
+              </w:tblPr>
+              <w:tr>
+                ${tableCellXml(1000, multilineParagraphsXml('Sr.\nNo.', true, docTableHp), 'center', 'center')}
+                ${tableCellXml(6400, singleLineCellP('Description', true, 'center', docTableHp), 'center', 'center')}
+                ${tableCellXml(2400, singleLineCellP(amountHeaderLabel, true, 'center', docTableHp), 'center', 'center')}
+              </w:tr>
+              ${itemsRowsXml}
+              ${summaryRowsXml}
+            </w:tbl>
+
+            ${inv.lutNote ? `
+              <w:p><w:pPr><w:spacing w:before="220" w:after="60"/></w:pPr>
+                <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${docNotesHp}"/><w:szCs w:val="${docNotesHp}"/></w:rPr>
+                  <w:t xml:space="preserve">${escapeXml(inv.lutNote)}</w:t>
+                </w:r>
+              </w:p>` : ''}
+
+            ${inv.notes ? multilineParagraphsXml(inv.notes, false, docNotesHp) : ''}
+
+            <w:sectPr>
+              ${sectPrHeaderFooterRefs}
+              <w:pgSz w:w="11906" w:h="16838"/>
+              <w:pgMar w:top="1440" w:right="1080" w:bottom="1440" w:left="1080" w:header="450" w:footer="450" w:gutter="0"/>
+            </w:sectPr>
+          </w:body>
+        </w:document>
+      `;
+
+      entries.push({
+        name: '[Content_Types].xml',
+        data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+            ${contentTypeDefaults.join('\n')}
+            ${contentTypeOverrides.join('\n')}
+          </Types>`
+      });
+
+      entries.push({
+        name: '_rels/.rels',
+        data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+            <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+          </Relationships>`
+      });
+
+      entries.push({
+        name: 'word/_rels/document.xml.rels',
+        data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+            ${docRels.join('\n')}
+          </Relationships>`
+      });
+
+      entries.push({ name: 'word/document.xml', data: documentXml });
+
+      return buildZipBlob(entries);
     }
 
     async function exportInvoiceAsDOC() {
@@ -6531,402 +7295,7 @@
           return;
         }
 
-        const totals = computeInvoiceTotals(inv);
-        const labels = { ...DEFAULT_LABELS, ...(inv.labels || {}) };
-        const align = { ...DEFAULT_ALIGNMENT, ...(state.alignment || {}) };
-        const lh = state.letterhead || {};
-        const amountHeaderLabel = inv.currency === 'USD' ? 'Amount (in USD)' : 'Amount (in Rs)';
-
-        const leftPct = Math.min(80, Math.max(25, Number(align.leftMetaWidth) || 52));
-        const docLeftColW = Math.round((9800 * leftPct) / 100);
-        const docRightColW = 9800 - docLeftColW;
-        const docInvToBillAfterTwips = Math.max(0, (Number(align.invNoToBillToGap) || 12) * 15);
-        const docRightLabelW = Math.max(900, 1250 + (Number(align.rightMetaColGap) || 10) * 15);
-        const docRightValW = Math.max(1200, (Number(align.rightMetaValWidth) || 135) * 15);
-        const docRowAfterTwips = Math.max(0, (Number(align.rightMetaRowGap) || 2) * 15);
-
-        const docFontScale = Math.min(160, Math.max(65, Number(align.fontScale) || 100)) / 100;
-        const pxToHalfPts = (px, minHp = 12) => Math.max(minHp, Math.round(px * docFontScale * 1.5));
-        const docHeadingHp = pxToHalfPts(Number(align.headingFontSize) || 19, 18);
-        const docMetaHp = pxToHalfPts(Number(align.metaFontSize) || 13, 14);
-        const docMetaSubHp = Math.max(12, Math.round(docMetaHp * 0.9));
-        const docTableHp = pxToHalfPts(Number(align.tableFontSize) || 13.5, 14);
-        const docTableSubHp = Math.max(12, Math.round(docTableHp * 0.9));
-        const docTotalHp = pxToHalfPts(Number(align.totalFontSize) || 15, 16);
-        const docNotesHp = pxToHalfPts(Number(align.notesFontSize) || 12, 13);
-
-        const singleLineCellP = (text, bold = false, alignDir = 'left', szHalfPts = docTableHp) => `
-          <w:p>
-            <w:pPr><w:jc w:val="${alignDir}"/><w:spacing w:before="0" w:after="0"/></w:pPr>
-            <w:r>
-              <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
-              <w:t xml:space="preserve">${escapeXml(text)}</w:t>
-            </w:r>
-          </w:p>
-        `;
-
-        const dateOrdinalCellP = (dateStr, szHalfPts = docMetaHp) => {
-          const parts = String(dateStr || '').split(/\b(\d{1,2})(st|nd|rd|th)\b/gi);
-          let runsXml = '';
-          for (let i = 0; i < parts.length; i += 3) {
-            if (parts[i]) {
-              runsXml += `
-                <w:r>
-                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
-                  <w:t xml:space="preserve">${escapeXml(parts[i])}</w:t>
-                </w:r>
-              `;
-            }
-            if (parts[i + 1] !== undefined && parts[i + 2] !== undefined) {
-              runsXml += `
-                <w:r>
-                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
-                  <w:t xml:space="preserve">${escapeXml(parts[i + 1])}</w:t>
-                </w:r>
-                <w:r>
-                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/><w:vertAlign w:val="superscript"/></w:rPr>
-                  <w:t xml:space="preserve">${escapeXml(parts[i + 2])}</w:t>
-                </w:r>
-              `;
-            }
-          }
-          return `
-            <w:p>
-              <w:pPr><w:jc w:val="left"/><w:spacing w:before="0" w:after="0"/></w:pPr>
-              ${runsXml}
-            </w:p>
-          `;
-        };
-
-        const multilineParagraphsXml = (text, bold = false, szHalfPts = 20) => {
-          const lines = String(text || '').split(/\r?\n/);
-          return lines.map(line => `
-            <w:p>
-              <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
-              <w:r>
-                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
-                <w:t xml:space="preserve">${escapeXml(line)}</w:t>
-              </w:r>
-            </w:p>
-          `).join('');
-        };
-
-        const descriptionParagraphsXml = (desc) => {
-          const lines = String(desc || '').split(/\r?\n/);
-          return lines.map((line, idx) => `
-            <w:p>
-              <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
-              <w:r>
-                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : ''}<w:sz w:val="${idx === 0 ? docTableHp : docTableSubHp}"/><w:szCs w:val="${idx === 0 ? docTableHp : docTableSubHp}"/></w:rPr>
-                <w:t xml:space="preserve">${escapeXml(line)}</w:t>
-              </w:r>
-            </w:p>
-          `).join('');
-        };
-
-        const tableCellXml = (widthDxa, innerXml, alignDir = 'left', vAlign = 'top', gridSpan = 1, padV = 120) => `
-          <w:tc>
-            <w:tcPr>
-              <w:tcW w:w="${widthDxa}" w:type="dxa"/>
-              ${gridSpan > 1 ? `<w:gridSpan w:val="${gridSpan}"/>` : ''}
-              <w:tcMar>
-                <w:top w:w="${padV}" w:type="dxa"/>
-                <w:bottom w:w="${padV}" w:type="dxa"/>
-                <w:left w:w="160" w:type="dxa"/>
-                <w:right w:w="160" w:type="dxa"/>
-              </w:tcMar>
-              <w:vAlign w:val="${vAlign}"/>
-            </w:tcPr>
-            ${innerXml}
-          </w:tc>
-        `;
-
-        const borderlessMetaRowXml = (labelText, valueParagraphXml) => `
-          <w:tr>
-            <w:tc>
-              <w:tcPr>
-                <w:tcW w:w="${docRightLabelW}" w:type="dxa"/>
-                <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar>
-              </w:tcPr>
-              ${singleLineCellP(labelText, true, 'left', docMetaHp)}
-            </w:tc>
-            <w:tc>
-              <w:tcPr>
-                <w:tcW w:w="${docRightValW}" w:type="dxa"/>
-                <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar>
-              </w:tcPr>
-              ${valueParagraphXml}
-            </w:tc>
-          </w:tr>
-        `;
-
-        const visibleSet = getEffectiveVisibleCompanyFieldIds(inv);
-        const visibleFields = state.companyFields.filter(f => visibleSet.has(f.id));
-        const bankRowsXml =
-          borderlessMetaRowXml(labels.dateLabel || DEFAULT_LABELS.dateLabel, dateOrdinalCellP(inv.displayDate || '', docMetaHp)) +
-          visibleFields.map(f =>
-            borderlessMetaRowXml(formatMetadataLabelWithColon(f.label), singleLineCellP(f.value || '', Boolean(f.boldValue), 'left', docMetaHp))
-          ).join('');
-
-        const entries = [];
-        const contentTypeDefaults = [
-          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
-          '<Default Extension="xml" ContentType="application/xml"/>',
-          '<Default Extension="png" ContentType="image/png"/>',
-          '<Default Extension="jpg" ContentType="image/jpeg"/>'
-        ];
-        const contentTypeOverrides = [
-          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-        ];
-        const docRels = [];
-        let sectPrHeaderFooterRefs = '';
-
-        const buildBannerPartXml = (tagRoot, relId, cxEmu, cyEmu) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-          <w:${tagRoot} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-                        xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-                        xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-                        xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
-                        xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <w:p>
-              <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr>
-              <w:r>
-                <w:drawing>
-                  <wp:inline distT="0" distB="0" distL="0" distR="0">
-                    <wp:extent cx="${cxEmu}" cy="${cyEmu}"/>
-                    <wp:docPr id="1" name="Banner"/>
-                    <a:graphic>
-                      <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                        <pic:pic>
-                          <pic:nvPicPr><pic:cNvPr id="0" name="Banner"/><pic:cNvPicPr/></pic:nvPicPr>
-                          <pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
-                          <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
-                        </pic:pic>
-                      </a:graphicData>
-                    </a:graphic>
-                  </wp:inline>
-                </w:drawing>
-              </w:r>
-            </w:p>
-          </w:${tagRoot}>
-        `;
-
-        const headerDecoded = await normalizeBannerDataUrlForDocx(lh.headerImg);
-        if (headerDecoded) {
-          const mediaName = `header_banner.${headerDecoded.ext}`;
-          const cx = Math.round(6200000 * ((Number(align.headerWidth) || 100) / 100));
-          const cy = Math.round((Number(align.headerHeight) || 110) * 9525);
-          entries.push({ name: `word/media/${mediaName}`, data: headerDecoded.bytes });
-          entries.push({ name: 'word/header1.xml', data: buildBannerPartXml('hdr', 'rIdImgH', cx, cy) });
-          entries.push({
-            name: 'word/_rels/header1.xml.rels',
-            data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-              <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-                <Relationship Id="rIdImgH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${mediaName}"/>
-              </Relationships>`
-          });
-          contentTypeOverrides.push('<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>');
-          docRels.push('<Relationship Id="rIdHdr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>');
-          sectPrHeaderFooterRefs += '<w:headerReference w:type="default" r:id="rIdHdr1"/>';
-        }
-
-        const footerDecoded = await normalizeBannerDataUrlForDocx(lh.footerImg);
-        if (footerDecoded) {
-          const mediaName = `footer_banner.${footerDecoded.ext}`;
-          const cx = Math.round(6200000 * ((Number(align.footerWidth) || 100) / 100));
-          const cy = Math.round((Number(align.footerHeight) || 90) * 9525);
-          entries.push({ name: `word/media/${mediaName}`, data: footerDecoded.bytes });
-          entries.push({ name: 'word/footer1.xml', data: buildBannerPartXml('ftr', 'rIdImgF', cx, cy) });
-          entries.push({
-            name: 'word/_rels/footer1.xml.rels',
-            data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-              <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-                <Relationship Id="rIdImgF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${mediaName}"/>
-              </Relationships>`
-          });
-          contentTypeOverrides.push('<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>');
-          docRels.push('<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
-          sectPrHeaderFooterRefs += '<w:footerReference w:type="default" r:id="rIdFtr1"/>';
-        }
-
-        const itemsRowsXml = inv.items.map((item, idx) => `
-          <w:tr>
-            ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', docTableHp), 'center', 'top', 1, 140)}
-            ${tableCellXml(6400, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', docTableHp), 'center', 'top', 1, 140)}
-          </w:tr>
-        `).join('');
-
-        let summaryRowsXml = '';
-        if (totals.calcOpts.showTaxableRow) {
-          summaryRowsXml += `
-            <w:tr>
-              ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-            </w:tr>
-          `;
-        }
-        if (totals.effectiveGstMode === 'IGST') {
-          summaryRowsXml += `
-            <w:tr>
-              ${tableCellXml(7400, singleLineCellP('IGST @ 18%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-            </w:tr>
-          `;
-        } else if (totals.effectiveGstMode === 'CGST_SGST') {
-          summaryRowsXml += `
-            <w:tr>
-              ${tableCellXml(7400, singleLineCellP('CGST @ 9%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-            </w:tr>
-            <w:tr>
-              ${tableCellXml(7400, singleLineCellP('SGST @ 9%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-            </w:tr>
-          `;
-        } else if (totals.calcOpts.showZeroGstRow) {
-          summaryRowsXml += `
-            <w:tr>
-              ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-              ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-            </w:tr>
-          `;
-        }
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', docTotalHp), 'center', 'center', 2, 150)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', docTotalHp), 'center', 'center', 1, 150)}
-          </w:tr>
-        `;
-
-        const topGapTwips = Math.max(0, ((Number(align.headerToTitleGap) || 0) + (Number(align.mainTopGap) || 0)) * 15);
-        const docTaxPrefix = getMappedFieldPrefix('clientTaxId');
-        const docEmailPrefix = getMappedFieldPrefix('clientEmail');
-
-        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-          <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-                      xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-            <w:body>
-              <w:p>
-                <w:pPr><w:jc w:val="center"/><w:spacing w:before="${topGapTwips}" w:after="240"/></w:pPr>
-                <w:r>
-                  <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docHeadingHp}"/><w:szCs w:val="${docHeadingHp}"/></w:rPr>
-                  <w:t xml:space="preserve">${escapeXml((labels.heading || DEFAULT_LABELS.heading).toUpperCase())}</w:t>
-                </w:r>
-              </w:p>
-
-              <w:tbl>
-                <w:tblPr>
-                  <w:tblW w:w="9800" w:type="dxa"/>
-                  <w:tblBorders>
-                    <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>
-                    <w:insideH w:val="none"/><w:insideV w:val="none"/>
-                  </w:tblBorders>
-                </w:tblPr>
-                <w:tr>
-                  <w:tc>
-                    <w:tcPr><w:tcW w:w="${docLeftColW}" w:type="dxa"/></w:tcPr>
-                    <w:p><w:pPr><w:spacing w:before="0" w:after="${docInvToBillAfterTwips}"/></w:pPr>
-                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
-                        <w:t xml:space="preserve">${escapeXml(labels.invoiceNumberLabel)} ${escapeXml(inv.invoiceNumber)}</w:t>
-                      </w:r>
-                    </w:p>
-                    <w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr>
-                      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:sz w:val="${docMetaHp}"/><w:szCs w:val="${docMetaHp}"/></w:rPr>
-                        <w:t xml:space="preserve">${escapeXml(labels.billToLabel)}</w:t>
-                      </w:r>
-                    </w:p>
-                    ${multilineParagraphsXml((inv.clientName || '').toUpperCase(), true, docMetaHp)}
-                    ${multilineParagraphsXml(inv.clientAddress || '', false, docMetaHp)}
-                    ${inv.clientTaxId ? multilineParagraphsXml(`${docTaxPrefix} ${inv.clientTaxId}`, false, docMetaSubHp) : ''}
-                    ${inv.clientEmail ? multilineParagraphsXml(`${docEmailPrefix} ${inv.clientEmail}`, false, docMetaSubHp) : ''}
-                  </w:tc>
-                  <w:tc>
-                    <w:tcPr><w:tcW w:w="${docRightColW}" w:type="dxa"/></w:tcPr>
-                    <w:tbl>
-                      <w:tblPr>
-                        <w:tblW w:w="${docRightLabelW + docRightValW}" w:type="dxa"/>
-                        <w:jc w:val="right"/>
-                        <w:tblBorders>
-                          <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>
-                          <w:insideH w:val="none"/><w:insideV w:val="none"/>
-                        </w:tblBorders>
-                      </w:tblPr>
-                      ${bankRowsXml}
-                    </w:tbl>
-                    <w:p/>
-                  </w:tc>
-                </w:tr>
-              </w:tbl>
-
-              <w:p><w:pPr><w:spacing w:before="0" w:after="140"/></w:pPr></w:p>
-
-              <w:tbl>
-                <w:tblPr>
-                  <w:tblW w:w="9800" w:type="dxa"/>
-                  <w:tblBorders>
-                    <w:top w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                    <w:left w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                    <w:bottom w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                    <w:right w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                    <w:insideH w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                    <w:insideV w:val="single" w:sz="8" w:space="0" w:color="1E293B"/>
-                  </w:tblBorders>
-                </w:tblPr>
-                <w:tr>
-                  ${tableCellXml(1000, multilineParagraphsXml('Sr.\nNo.', true, docTableHp), 'center', 'center')}
-                  ${tableCellXml(6400, singleLineCellP('Description', true, 'center', docTableHp), 'center', 'center')}
-                  ${tableCellXml(2400, singleLineCellP(amountHeaderLabel, true, 'center', docTableHp), 'center', 'center')}
-                </w:tr>
-                ${itemsRowsXml}
-                ${summaryRowsXml}
-              </w:tbl>
-
-              ${inv.lutNote ? `
-                <w:p><w:pPr><w:spacing w:before="220" w:after="60"/></w:pPr>
-                  <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${docNotesHp}"/><w:szCs w:val="${docNotesHp}"/></w:rPr>
-                    <w:t xml:space="preserve">${escapeXml(inv.lutNote)}</w:t>
-                  </w:r>
-                </w:p>` : ''}
-
-              ${inv.notes ? multilineParagraphsXml(inv.notes, false, docNotesHp) : ''}
-
-              <w:sectPr>
-                ${sectPrHeaderFooterRefs}
-                <w:pgSz w:w="11906" w:h="16838"/>
-                <w:pgMar w:top="1440" w:right="1080" w:bottom="1440" w:left="1080" w:header="450" w:footer="450" w:gutter="0"/>
-              </w:sectPr>
-            </w:body>
-          </w:document>
-        `;
-
-        entries.push({
-          name: '[Content_Types].xml',
-          data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-            <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-              ${contentTypeDefaults.join('\n')}
-              ${contentTypeOverrides.join('\n')}
-            </Types>`
-        });
-
-        entries.push({
-          name: '_rels/.rels',
-          data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-              <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-            </Relationships>`
-        });
-
-        entries.push({
-          name: 'word/_rels/document.xml.rels',
-          data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-              ${docRels.join('\n')}
-            </Relationships>`
-        });
-
-        entries.push({ name: 'word/document.xml', data: documentXml });
-
-        const docxBlob = buildZipBlob(entries);
+        const docxBlob = await buildInvoiceDocxBlob(inv);
         const url = URL.createObjectURL(docxBlob);
         const a = document.createElement('a');
         const filename = `${(inv.invoiceNumber || 'Invoice').replace(/[^a-zA-Z0-9_-]/g, '_')}_${(inv.clientName || 'Client').replace(/[^a-zA-Z0-9_-]/g, '_')}.docx`;
@@ -6945,19 +7314,182 @@
       }
     }
 
-    function exportWorkspaceJSON() {
+    let batchExportInProgress = false;
+
+    function sanitizeFilePart(str, fallback = 'Item') {
+      const cleaned = String(str || '').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+      return cleaned || fallback;
+    }
+
+    function buildUniqueZipEntryName(baseName, ext, usedNamesSet) {
+      let candidate = `${baseName}.${ext}`;
+      let counter = 2;
+      while (usedNamesSet.has(candidate.toLowerCase())) {
+        candidate = `${baseName}_${counter}.${ext}`;
+        counter++;
+      }
+      usedNamesSet.add(candidate.toLowerCase());
+      return candidate;
+    }
+
+    async function batchDownloadInvoices(invoices, archiveLabel, format = 'pdf') {
+      if (batchExportInProgress) {
+        showToast('Another batch ZIP download is already in progress...', 'info');
+        return;
+      }
+      if (!Array.isArray(invoices) || !invoices.length) {
+        showToast('No saved invoices available to export', 'info');
+        return;
+      }
+
+      const isPdf = format === 'pdf';
+      if (isPdf && typeof window.html2pdf === 'undefined') {
+        showToast('PDF engine is still loading — please try again in a moment', 'error');
+        return;
+      }
+
+      batchExportInProgress = true;
       const state = ensureWorkspaceState();
-      const payload = buildFullBackupPayload(state);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `invoice_workspace_backup_${formatLocalISO(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded full JSON backup');
+      const count = invoices.length;
+      const fmtUpper = isPdf ? 'PDF' : 'DOCX';
+      showToast(`Building ${fmtUpper} ZIP for ${archiveLabel} (${count} invoice${count === 1 ? '' : 's'})...`, 'info');
+
+      const zipEntries = [];
+      const usedNames = new Set();
+
+      try {
+        if (!isPdf) {
+          const lh = state.letterhead || {};
+          const cachedBanners = {
+            headerDecoded: await normalizeBannerDataUrlForDocx(lh.headerImg),
+            footerDecoded: await normalizeBannerDataUrlForDocx(lh.footerImg)
+          };
+
+          for (let i = 0; i < invoices.length; i++) {
+            const inv = invoices[i];
+            const docxBlob = await buildInvoiceDocxBlob(inv, cachedBanners);
+            const buf = await docxBlob.arrayBuffer();
+            const baseName = `${sanitizeFilePart(inv.invoiceNumber, `Invoice_${i + 1}`)}_${sanitizeFilePart(inv.clientName, 'Client')}`;
+            const entryName = buildUniqueZipEntryName(baseName, 'docx', usedNames);
+            zipEntries.push({ name: entryName, data: new Uint8Array(buf) });
+          }
+        } else {
+          const sheet = document.getElementById('a4-sheet');
+          const previewCol = document.getElementById('preview-column');
+          if (!sheet || !previewCol) throw new Error('Invoice preview container not found');
+
+          const originalInvoice = state.currentInvoice;
+          const wasHidden = previewCol.classList.contains('hidden');
+          const prevInline = {
+            position: previewCol.style.position,
+            left: previewCol.style.left,
+            top: previewCol.style.top,
+            width: previewCol.style.width,
+            display: previewCol.style.display,
+            opacity: previewCol.style.opacity,
+            zIndex: previewCol.style.zIndex,
+            pointerEvents: previewCol.style.pointerEvents
+          };
+          const prevShadow = sheet.style.boxShadow;
+          const prevRadius = sheet.style.borderRadius;
+
+          try {
+            if (wasHidden) {
+              previewCol.classList.remove('hidden');
+              previewCol.style.position = 'fixed';
+              previewCol.style.left = '0';
+              previewCol.style.top = '0';
+              previewCol.style.width = '220mm';
+              previewCol.style.display = 'block';
+              previewCol.style.opacity = '0';
+              previewCol.style.zIndex = '-1';
+              previewCol.style.pointerEvents = 'none';
+            }
+            sheet.style.boxShadow = 'none';
+            sheet.style.borderRadius = '0';
+
+            for (let i = 0; i < invoices.length; i++) {
+              const inv = invoices[i];
+              state.currentInvoice = inv;
+              renderA4Sheet();
+              await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 45)));
+
+              const pdfArrayBuf = await window.html2pdf()
+                .set({
+                  margin: 0,
+                  image: { type: 'jpeg', quality: 0.96 },
+                  html2canvas: { scale: 2, useCORS: true, logging: false },
+                  jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                })
+                .from(sheet)
+                .outputPdf('arraybuffer');
+
+              const baseName = `${sanitizeFilePart(inv.invoiceNumber, `Invoice_${i + 1}`)}_${sanitizeFilePart(inv.clientName, 'Client')}`;
+              const entryName = buildUniqueZipEntryName(baseName, 'pdf', usedNames);
+              zipEntries.push({ name: entryName, data: new Uint8Array(pdfArrayBuf) });
+            }
+          } finally {
+            state.currentInvoice = originalInvoice;
+            sheet.style.boxShadow = prevShadow;
+            sheet.style.borderRadius = prevRadius;
+            previewCol.style.position = prevInline.position;
+            previewCol.style.left = prevInline.left;
+            previewCol.style.top = prevInline.top;
+            previewCol.style.width = prevInline.width;
+            previewCol.style.display = prevInline.display;
+            previewCol.style.opacity = prevInline.opacity;
+            previewCol.style.zIndex = prevInline.zIndex;
+            previewCol.style.pointerEvents = prevInline.pointerEvents;
+            if (wasHidden) previewCol.classList.add('hidden');
+            renderA4Sheet();
+          }
+        }
+
+        const zipBlob = buildZipBlob(zipEntries, 'application/zip');
+        const zipFilename = `${sanitizeFilePart(archiveLabel, 'Invoices')}_${fmtUpper}s.zip`;
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = zipFilename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 300);
+
+        showToast(`Downloaded ${zipFilename} (${zipEntries.length} ${fmtUpper}${zipEntries.length === 1 ? '' : 's'})`);
+      } catch (err) {
+        console.error('Batch ZIP export error:', err);
+        showToast(`Batch ${fmtUpper} export failed: ${err && err.message ? err.message : 'Unexpected error'}`, 'error');
+      } finally {
+        batchExportInProgress = false;
+      }
+    }
+
+    function batchDownloadMonthInvoices(monthKey, format = 'pdf') {
+      const state = ensureWorkspaceState();
+      const matching = state.savedInvoices.filter(inv => getBillingMonthInfo(inv).key === monthKey);
+      if (!matching.length) {
+        showToast('No saved invoices found for this month', 'info');
+        return;
+      }
+      batchDownloadInvoices(matching, formatMonthKeyLabel(monthKey), format);
+    }
+
+    function batchDownloadClientInvoices(clientId, format = 'pdf') {
+      const state = ensureWorkspaceState();
+      const cli = state.clients.find(c => c.id === clientId);
+      if (!cli) return;
+      const matching = state.savedInvoices.filter(inv =>
+        inv.clientId === cli.id ||
+        (inv.clientName || '').trim().toLowerCase() === (cli.name || '').trim().toLowerCase()
+      );
+      if (!matching.length) {
+        showToast(`No saved invoices found for ${cli.name}`, 'info');
+        return;
+      }
+      batchDownloadInvoices(matching, cli.name, format);
     }
 
     function importWorkspaceJSON(event) {
@@ -6992,7 +7524,7 @@
 
     function exportLedgerCSV() {
       const state = ensureWorkspaceState();
-      const headers = ['Month', 'Invoice Number', 'Client Name', 'Invoice Date', 'Currency', 'GST Mode', 'Taxable Amount', 'IGST', 'CGST', 'SGST', 'Total Amount'];
+      const headers = ['Month', 'Invoice Number', 'Client Name', 'Invoice Date', 'Currency', 'GST Mode', 'GST %', 'Discount', 'Taxable Amount', 'IGST', 'CGST', 'SGST', 'Total Amount'];
       const rows = state.savedInvoices.map(inv => {
         const mInfo = getBillingMonthInfo(inv);
         const t = computeInvoiceTotals(inv);
@@ -7003,6 +7535,8 @@
           inv.displayDate || inv.invoiceDate,
           inv.currency,
           t.effectiveGstMode,
+          t.effectiveGstMode === 'NONE' ? 0 : t.gstRate,
+          t.discountAmount,
           t.subtotal,
           t.igst,
           t.cgst,
@@ -7556,7 +8090,6 @@
         updatedAt: stateObj.updatedAt || new Date().toISOString(),
         activeTab: stateObj.activeTab || 'invoice',
         previewVisible: typeof stateObj.previewVisible === 'boolean' ? stateObj.previewVisible : true,
-        theme: stateObj.theme === 'dark' ? 'dark' : 'light',
         brand: { ...DEFAULT_BRAND, ...(stateObj.brand || {}) },
         formTitles: { ...DEFAULT_FORM_TITLES, ...(stateObj.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(stateObj.company || {}) },
@@ -7708,7 +8241,6 @@
         updatedAt: new Date(Math.max(localTime, remoteTime, Date.now())).toISOString(),
         activeTab: localState.activeTab || remoteState.activeTab || 'invoice',
         previewVisible: typeof localState.previewVisible === 'boolean' ? localState.previewVisible : true,
-        theme: localState.theme || remoteState.theme || 'light',
         brand: { ...DEFAULT_BRAND, ...(secondary.brand || {}), ...(primary.brand || {}) },
         formTitles: { ...DEFAULT_FORM_TITLES, ...(secondary.formTitles || {}), ...(primary.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(secondary.company || {}), ...(primary.company || {}) },
@@ -7797,7 +8329,6 @@
         updatedAt: remoteData.updatedAt || new Date().toISOString(),
         activeTab: window.workspaceState ? window.workspaceState.activeTab : (remoteData.activeTab || 'invoice'),
         previewVisible: window.workspaceState ? window.workspaceState.previewVisible : true,
-        theme: window.workspaceState && window.workspaceState.theme ? window.workspaceState.theme : (remoteData.theme === 'dark' ? 'dark' : 'light'),
         brand: { ...DEFAULT_BRAND, ...(remoteData.brand || {}) },
         formTitles: { ...DEFAULT_FORM_TITLES, ...(remoteData.formTitles || {}) },
         company: { ...DEFAULT_COMPANY, ...(remoteData.company || {}) },
@@ -7821,7 +8352,6 @@
       syncLegacyCompanyObjectFromFields(window.workspaceState);
       syncAutoTaxableOption(window.workspaceState.currentInvoice);
       persistWorkspaceState({ skipDriveSync: true });
-      applyThemeUI();
       applyBrandUI();
       syncLetterheadAndAlignmentUI();
       syncInvoiceFormFromState();
@@ -7941,7 +8471,6 @@
       }
 
       const clonedDoc = document.documentElement.cloneNode(true);
-      clonedDoc.classList.remove('dark');
       clonedDoc.querySelectorAll('head > style').forEach(st => {
         if (st.textContent && st.textContent.includes('tailwindcss')) {
           st.remove();
@@ -8579,7 +9108,7 @@
         kbdHint.textContent = '⌘ K';
       }
 
-      applyThemeUI();
+      document.documentElement.classList.remove('dark');
       applyBrandUI();
       applyFormTitlesUI();
       applyPreviewVisibilityUI();
@@ -8590,6 +9119,7 @@
       switchTab(state.activeTab || 'invoice');
       enhanceAndSyncAllThemedControls(document);
       initGlobalSearchScrollLock();
+      resetWorkspaceHistoryBaseline();
       initGoogleDriveSync();
     }
 
