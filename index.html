@@ -1415,6 +1415,31 @@
               </div>
             </div>
 
+            <!-- Shared Drive File ID / Link for Multi-Account Live Sync -->
+            <div class="p-3 rounded-xl border border-neutral-200 bg-neutral-50/70 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label for="drive-shared-file-input" class="block text-xs font-bold text-neutral-800">
+                    Shared Drive File ID or Link (Optional — For 2+ Email IDs)
+                  </label>
+                  <p class="text-[11px] text-neutral-500">Paste the shared <code>invoice_workspace_cloud.json</code> link/ID from Account #1 so both accounts update the exact same file live.</p>
+                </div>
+                <button type="button" id="btn-copy-drive-file-id" onclick="copyActiveDriveFileId()" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 transition shrink-0">
+                  Copy File ID
+                </button>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <input type="text" id="drive-shared-file-input"
+                  oninput="handleDriveSharedFileIdInput(this.value)"
+                  placeholder="Paste Google Drive file link or File ID (e.g. 1AbC2dEfGhIjKlMnOpQrStUvWxYz...)"
+                  class="ui-underline-input text-xs font-mono flex-1" />
+                <button type="button" id="btn-clear-shared-file-id" onclick="clearDriveSharedFileId()" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">
+                  Clear
+                </button>
+              </div>
+              <p id="drive-active-file-info" class="text-[11px] text-neutral-500">Using personal Drive file: <code>invoice_workspace_cloud.json</code></p>
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <label for="opt-drive-auto-sync" class="inline-flex items-center gap-2 cursor-pointer select-none">
                 <input type="checkbox" id="opt-drive-auto-sync" checked="" onchange="handleDriveAutoSyncToggle(this.checked)" class="w-4 h-4 rounded border-neutral-300 accent-neutral-800 cursor-pointer">
@@ -7545,7 +7570,7 @@
     // ============================================================================
     // 11. GOOGLE DRIVE AUTO-CONNECT & MULTI-DEVICE CLOUD SYNC
     // ============================================================================
-    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly';
     let driveTokenClient = null;
     let driveAccessToken = null;
     let driveTokenExpiresAt = 0;
@@ -7558,14 +7583,20 @@
     let pendingDriveAfterAuth = null;
     let googleGisLoadPromise = null;
 
+    function extractGoogleDriveFileId(rawInput) {
+      const str = String(rawInput || '').trim();
+      if (!str) return '';
+      const filePathMatch = str.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (filePathMatch) return filePathMatch[1];
+      const idParamMatch = str.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (idParamMatch) return idParamMatch[1];
+      const cleanToken = str.replace(/[^a-zA-Z0-9_-]/g, '');
+      return cleanToken.length >= 10 ? cleanToken : str;
+    }
+
     function isSupportedDriveOrigin() {
-      try {
-        const proto = window.location.protocol;
-        const origin = window.location.origin;
-        return (proto === 'https:' || proto === 'http:') && Boolean(origin) && origin !== 'null';
-      } catch (e) {
-        return false;
-      }
+      const proto = window.location && window.location.protocol;
+      return proto === 'http:' || proto === 'https:';
     }
 
     function ensureGoogleGisLoaded() {
@@ -7630,6 +7661,7 @@
       }
       return {
         clientId: (saved.clientId || EMBEDDED_GOOGLE_CLIENT_ID || '').trim(),
+        sharedFileId: (saved.sharedFileId || '').trim(),
         autoSync: saved.autoSync !== undefined ? Boolean(saved.autoSync) : true,
         wasConnected: Boolean(saved.wasConnected),
         lastSyncedAt: saved.lastSyncedAt || ''
@@ -7768,6 +7800,31 @@
       if (inputEl && document.activeElement !== inputEl) {
         inputEl.value = cfg.clientId;
       }
+      const sharedInp = document.getElementById('drive-shared-file-input');
+      if (sharedInp && document.activeElement !== sharedInp) {
+        sharedInp.value = cfg.sharedFileId;
+      }
+      const clearSharedBtn = document.getElementById('btn-clear-shared-file-id');
+      if (clearSharedBtn) {
+        if (cfg.sharedFileId) clearSharedBtn.classList.remove('hidden');
+        else clearSharedBtn.classList.add('hidden');
+      }
+      const activeFileId = cfg.sharedFileId || driveCloudFileId || '';
+      const copyFileBtn = document.getElementById('btn-copy-drive-file-id');
+      if (copyFileBtn) {
+        if (activeFileId) copyFileBtn.classList.remove('hidden');
+        else copyFileBtn.classList.add('hidden');
+      }
+      const fileInfoEl = document.getElementById('drive-active-file-info');
+      if (fileInfoEl) {
+        if (cfg.sharedFileId) {
+          fileInfoEl.innerHTML = `Syncing to <strong>Shared Drive File ID</strong>: <code class="font-mono text-neutral-800">${escapeHtml(cfg.sharedFileId)}</code>`;
+        } else if (driveCloudFileId) {
+          fileInfoEl.innerHTML = `Active Drive File ID: <code class="font-mono text-neutral-800">${escapeHtml(driveCloudFileId)}</code> (click <strong>Copy File ID</strong> to share with 2nd email ID)`;
+        } else {
+          fileInfoEl.innerHTML = `Using personal Drive file: <code>invoice_workspace_cloud.json</code>`;
+        }
+      }
       const autoToggle = document.getElementById('opt-drive-auto-sync');
       if (autoToggle) {
         autoToggle.checked = cfg.autoSync;
@@ -7843,9 +7900,43 @@
       syncDriveUI();
     }
 
-    function handleDriveAutoSyncToggle(checked) {
-      saveDriveConfig({ autoSync: Boolean(checked) });
-      showToast(checked ? 'Google Drive auto-sync enabled' : 'Google Drive auto-sync paused', 'info');
+    function handleDriveSharedFileIdInput(val) {
+      const extracted = extractGoogleDriveFileId(val);
+      saveDriveConfig({ sharedFileId: extracted });
+      driveCloudFileId = extracted || null;
+      syncDriveUI();
+      if (extracted && hasValidDriveToken()) {
+        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true }).catch(() => {});
+      }
+    }
+
+    function clearDriveSharedFileId() {
+      saveDriveConfig({ sharedFileId: '' });
+      driveCloudFileId = null;
+      syncDriveUI();
+      showToast('Cleared Shared Drive File ID — using personal My Drive file', 'info');
+    }
+
+    function copyActiveDriveFileId() {
+      const cfg = loadDriveConfig();
+      const idToCopy = cfg.sharedFileId || driveCloudFileId || '';
+      if (!idToCopy) {
+        showToast('Connect Google Drive and sync once first to generate a File ID', 'info');
+        return;
+      }
+      const temp = document.createElement('textarea');
+      temp.value = idToCopy;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied Drive File ID — paste it on your 2nd email ID');
+      } catch (e) {
+        showToast(`Drive File ID: ${idToCopy}`, 'info');
+      }
+      document.body.removeChild(temp);
     }
 
     function handleHeaderDriveButtonClick() {
@@ -8016,6 +8107,11 @@
     });
 
     async function findOrGetCloudDriveFile() {
+      const cfg = loadDriveConfig();
+      if (cfg.sharedFileId) {
+        driveCloudFileId = cfg.sharedFileId;
+        return { id: cfg.sharedFileId, isSharedTarget: true };
+      }
       if (driveCloudFileId) {
         return { id: driveCloudFileId };
       }
@@ -8247,9 +8343,13 @@
     }
 
     async function uploadCloudWorkspaceFile(existingFileId, stateObj) {
+      const cfg = loadDriveConfig();
+      const targetFileId = cfg.sharedFileId || existingFileId;
       const fullPayload = buildFullBackupPayload(stateObj);
       const boundary = '-------qrious_drive_sync_boundary_' + Date.now();
-      const metadata = { name: DRIVE_WORKSPACE_FILENAME, mimeType: 'application/json' };
+      const metadata = targetFileId
+        ? { mimeType: 'application/json' }
+        : { name: DRIVE_WORKSPACE_FILENAME, mimeType: 'application/json' };
 
       const multipartBody =
         `--${boundary}\r\n` +
@@ -8260,12 +8360,12 @@
         `${JSON.stringify(fullPayload)}\r\n` +
         `--${boundary}--`;
 
-      const url = existingFileId
-        ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existingFileId)}?uploadType=multipart&fields=id,modifiedTime`
+      const url = targetFileId
+        ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(targetFileId)}?uploadType=multipart&supportsAllDrives=true&fields=id,modifiedTime`
         : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime`;
 
       const res = await fetch(url, {
-        method: existingFileId ? 'PATCH' : 'POST',
+        method: targetFileId ? 'PATCH' : 'POST',
         headers: {
           Authorization: `Bearer ${driveAccessToken}`,
           'Content-Type': `multipart/related; boundary=${boundary}`
@@ -8276,6 +8376,11 @@
       if (res.status === 401) {
         clearDriveSessionToken();
         throw new Error('TOKEN_EXPIRED');
+      }
+      if (res.status === 403 || res.status === 404) {
+        if (cfg.sharedFileId) {
+          throw new Error('Cannot write to Shared File ID — ensure Account #1 shared it with Editor access');
+        }
       }
       if (!res.ok) throw new Error(`Drive upload failed (${res.status})`);
       const savedMeta = await res.json();
