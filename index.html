@@ -7577,9 +7577,13 @@
     let driveCloudFileId = null;
     let driveAutoSyncTimer = null;
     let driveTokenRenewalTimer = null;
+    let driveLivePollTimer = null;
+    let driveLastSeenRemoteModifiedTime = '';
+    let driveLastPushedHash = '';
     let driveSilentReconnectAttempted = false;
     let driveSyncInFlight = false;
     let driveSyncQueued = false;
+    let driveQueuedMode = 'push';
     let pendingDriveAfterAuth = null;
     let googleGisLoadPromise = null;
 
@@ -7878,102 +7882,151 @@
       if (!hasValidDriveToken()) return;
 
       clearTimeout(driveAutoSyncTimer);
+      const runPush = () => {
+        // When syncing a shared Drive file across multiple accounts, merge remote changes before pushing so neither person overwrites the other
+        const effectiveMode = cfg.sharedFileId ? 'smart' : 'push';
+        syncWorkspaceWithGoogleDrive({ mode: effectiveMode, interactive: false }).catch(() => {});
+      };
       if (immediate) {
-        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false }).catch(() => {});
+        runPush();
         return;
       }
-      driveAutoSyncTimer = setTimeout(() => {
-        syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: false }).catch(() => {});
-      }, 900);
+      driveAutoSyncTimer = setTimeout(runPush, 900);
     }
 
-    function handleDriveClientIdInput(val) {
-      const cleaned = (val || '').trim();
-      saveDriveConfig({ clientId: cleaned });
-      driveTokenClient = null;
-      driveCloudFileId = null;
-      if (cleaned && isSupportedDriveOrigin()) {
-        ensureGoogleGisLoaded().then((loaded) => {
-          if (loaded) initGoogleTokenClient();
-        }).catch(() => {});
+    function startDriveLivePolling() {
+      stopDriveLivePolling();
+      driveLivePollTimer = setInterval(() => {
+        checkForRemoteDriveUpdates(false);
+      }, 6000);
+    }
+
+    function stopDriveLivePolling() {
+      if (driveLivePollTimer) {
+        clearInterval(driveLivePollTimer);
+        driveLivePollTimer = null;
       }
+    }
+
+    async function checkForRemoteDriveUpdates(forceCheck = false) {
+      if (!forceCheck && document.hidden) return;
+      const cfg = loadDriveConfig();
+      if (!cfg.autoSync || !cfg.clientId || !hasValidDriveToken()) return;
+      if (driveSyncInFlight) return;
+
+      // Avoid interrupting the user mid-keystroke; poll again on the next cycle
+      const activeEl = document.activeElement;
+      if (!forceCheck && activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
+        return;
+      }
+
+      try {
+        const meta = await fetchCloudDriveFileMeta();
+        if (!meta || !meta.id) return;
+        const remoteMod = meta.modifiedTime || '';
+        if (remoteMod && remoteMod !== driveLastSeenRemoteModifiedTime) {
+          await syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false });
+        }
+      } catch (e) {
+        // Silent background check; errors are handled on explicit sync
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        checkForRemoteDriveUpdates(true);
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      checkForRemoteDriveUpdates(true);
+    });
+
+    function handleDriveClientIdInput(val) {
+      saveDriveConfig({ clientId: String(val || '').trim() });
       syncDriveUI();
     }
 
     function handleDriveSharedFileIdInput(val) {
       const extracted = extractGoogleDriveFileId(val);
-      saveDriveConfig({ sharedFileId: extracted });
       driveCloudFileId = extracted || null;
+      driveLastSeenRemoteModifiedTime = '';
+      saveDriveConfig({ sharedFileId: extracted });
       syncDriveUI();
       if (extracted && hasValidDriveToken()) {
-        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true }).catch(() => {});
+        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false }).catch(() => {});
       }
     }
 
     function clearDriveSharedFileId() {
-      saveDriveConfig({ sharedFileId: '' });
       driveCloudFileId = null;
+      driveLastSeenRemoteModifiedTime = '';
+      saveDriveConfig({ sharedFileId: '' });
+      const inp = document.getElementById('drive-shared-file-input');
+      if (inp) inp.value = '';
       syncDriveUI();
-      showToast('Cleared Shared Drive File ID — using personal My Drive file', 'info');
+      showToast('Cleared Shared Drive File ID — using personal Drive file', 'info');
     }
 
     function copyActiveDriveFileId() {
       const cfg = loadDriveConfig();
-      const idToCopy = cfg.sharedFileId || driveCloudFileId || '';
-      if (!idToCopy) {
+      const fileId = cfg.sharedFileId || driveCloudFileId || '';
+      if (!fileId) {
         showToast('Connect Google Drive and sync once first to generate a File ID', 'info');
         return;
       }
-      const temp = document.createElement('textarea');
-      temp.value = idToCopy;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
+      const tempInp = document.createElement('input');
+      tempInp.value = fileId;
+      document.body.appendChild(tempInp);
+      tempInp.select();
       try {
         document.execCommand('copy');
-        showToast('Copied Drive File ID — paste it on your 2nd email ID');
+        showToast('Copied Drive File ID — paste it into Account #2 after sharing');
       } catch (e) {
-        showToast(`Drive File ID: ${idToCopy}`, 'info');
+        showToast(`Drive File ID: ${fileId}`, 'info');
       }
-      document.body.removeChild(temp);
+      document.body.removeChild(tempInp);
     }
 
     function handleHeaderDriveButtonClick() {
       const cfg = loadDriveConfig();
-      if (hasValidDriveToken()) {
-        syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true }).catch(() => {});
-        return;
-      }
       if (!cfg.clientId) {
         switchTab('letterhead');
-        const inputEl = document.getElementById('drive-client-id-input');
-        if (inputEl) inputEl.focus();
-        showToast('Paste your Google OAuth Client ID to connect Google Drive', 'info');
+        showToast('Paste your Google OAuth Client ID to enable auto-sync across devices', 'info');
+        setTimeout(() => {
+          const inp = document.getElementById('drive-client-id-input');
+          if (inp) inp.focus();
+        }, 120);
         return;
       }
-      connectGoogleDrive(true);
+      if (!hasValidDriveToken()) {
+        connectGoogleDrive(true);
+        return;
+      }
+      syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: true });
     }
 
-    function connectGoogleDrive(interactive = true) {
+    async function connectGoogleDrive(interactive = true) {
+      if (!isSupportedDriveOrigin()) {
+        showToast('Open this page via http://localhost or https:// (not file://) to connect Google Drive', 'error');
+        return;
+      }
+
       const cfg = loadDriveConfig();
       if (!cfg.clientId) {
         switchTab('letterhead');
-        showToast('Please enter your Google OAuth 2.0 Web Client ID first', 'error');
+        showToast('Enter your Google OAuth Client ID first', 'error');
         return;
       }
 
-      if (!isSupportedDriveOrigin()) {
-        switchTab('letterhead');
-        showToast('Google Drive sign-in requires http:// or https:// (such as GitHub Pages)', 'error');
+      const gisReady = await ensureGoogleGisLoaded();
+      if (!gisReady) {
+        showToast('Could not load Google Sign-In script — check your internet connection', 'error');
         return;
       }
 
       if (!driveTokenClient && !initGoogleTokenClient()) {
-        showToast('Loading Google Sign-In... please click Connect again in 1 second', 'info');
-        ensureGoogleGisLoaded().then((loaded) => {
-          if (loaded) initGoogleTokenClient();
-        }).catch(() => {});
+        showToast('Invalid Google OAuth Client ID format', 'error');
         return;
       }
 
@@ -7983,7 +8036,7 @@
 
       try {
         driveTokenClient.requestAccessToken({
-          prompt: cfg.wasConnected ? '' : 'consent'
+          prompt: interactive ? 'consent' : ''
         });
       } catch (err) {
         console.error('Google OAuth popup error:', err);
@@ -8006,7 +8059,10 @@
             // Ignore revoke errors
           }
           clearDriveSessionToken();
+          stopDriveLivePolling();
           driveCloudFileId = null;
+          driveLastSeenRemoteModifiedTime = '';
+          driveLastPushedHash = '';
           saveDriveConfig({ wasConnected: false });
           syncDriveUI();
           showToast('Disconnected from Google Drive', 'info');
@@ -8085,6 +8141,9 @@
       loadDriveSessionToken();
       const cfg = loadDriveConfig();
       syncDriveUI();
+      if (cfg.autoSync) {
+        startDriveLivePolling();
+      }
 
       if (!supportedOrigin || !cfg.clientId) return;
 
@@ -8099,31 +8158,52 @@
       }).catch(() => {});
     }
 
-    window.addEventListener('storage', (e) => {
-      if (e.key === DRIVE_SESSION_TOKEN_KEY) {
-        loadDriveSessionToken();
-        syncDriveUI();
+    function handleDriveAutoSyncToggle(checked) {
+      saveDriveConfig({ autoSync: Boolean(checked) });
+      if (checked) {
+        startDriveLivePolling();
+        if (hasValidDriveToken()) {
+          syncWorkspaceWithGoogleDrive({ mode: 'smart', interactive: false }).catch(() => {});
+        }
+      } else {
+        stopDriveLivePolling();
       }
-    });
-
-    async function findOrGetCloudDriveFile() {
+      syncDriveUI();
+    }
+    async function fetchCloudDriveFileMeta() {
       const cfg = loadDriveConfig();
       if (cfg.sharedFileId) {
         driveCloudFileId = cfg.sharedFileId;
-        return { id: cfg.sharedFileId, isSharedTarget: true };
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(cfg.sharedFileId)}?supportsAllDrives=true&fields=id,name,modifiedTime`;
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${driveAccessToken}` }
+        });
+        if (res.status === 401) {
+          clearDriveSessionToken();
+          throw new Error('TOKEN_EXPIRED');
+        }
+        if (!res.ok) return null;
+        return await res.json();
       }
+
       if (driveCloudFileId) {
-        return { id: driveCloudFileId };
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(driveCloudFileId)}?fields=id,name,modifiedTime`;
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${driveAccessToken}` }
+        });
+        if (res.status === 401) {
+          clearDriveSessionToken();
+          throw new Error('TOKEN_EXPIRED');
+        }
+        if (res.ok) return await res.json();
+        driveCloudFileId = null;
       }
 
       const query = encodeURIComponent(`name='${DRIVE_WORKSPACE_FILENAME}' and trashed=false`);
       const url = `https://www.googleapis.com/drive/v3/files?q=${query}&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=1`;
       const res = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${driveAccessToken}`
-        }
+        headers: { Authorization: `Bearer ${driveAccessToken}` }
       });
-
       if (res.status === 401) {
         clearDriveSessionToken();
         throw new Error('TOKEN_EXPIRED');
@@ -8131,7 +8211,6 @@
       if (!res.ok) {
         throw new Error(`Drive search failed (${res.status})`);
       }
-
       const data = await res.json();
       const files = Array.isArray(data.files) ? data.files : [];
       if (files.length > 0) {
@@ -8141,8 +8220,12 @@
       return null;
     }
 
+    async function findOrGetCloudDriveFile() {
+      return await fetchCloudDriveFileMeta();
+    }
+
     async function downloadCloudWorkspaceFile(fileId) {
-      const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`;
+      const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?supportsAllDrives=true&alt=media`;
       const res = await fetch(url, {
         headers: {
           Authorization: `Bearer ${driveAccessToken}`
@@ -8387,7 +8470,18 @@
       if (savedMeta && savedMeta.id) {
         driveCloudFileId = savedMeta.id;
       }
+      if (savedMeta && savedMeta.modifiedTime) {
+        driveLastSeenRemoteModifiedTime = savedMeta.modifiedTime;
+      }
       return savedMeta;
+    }
+
+    function computeStateSyncFingerprint(stateObj) {
+      if (!stateObj) return '';
+      const payload = buildFullBackupPayload(stateObj);
+      delete payload.exportedAt;
+      delete payload.updatedAt;
+      return JSON.stringify(payload);
     }
 
     function applyRemoteWorkspaceSnapshot(remoteData) {
@@ -8484,10 +8578,13 @@
 
       if (driveSyncInFlight) {
         driveSyncQueued = true;
+        if (mode === 'smart' || mode === 'pull') driveQueuedMode = mode;
         return;
       }
       driveSyncInFlight = true;
-      setDriveStatusBadge('syncing', 'Syncing Full Backup...');
+      if (interactive || mode === 'push') {
+        setDriveStatusBadge('syncing', 'Syncing Full Backup...');
+      }
 
       try {
         const state = ensureWorkspaceState();
@@ -8499,7 +8596,9 @@
             await uploadCloudWorkspaceFile(null, state);
           } else {
             const remoteData = await downloadCloudWorkspaceFile(cloudFile.id);
+            if (cloudFile.modifiedTime) driveLastSeenRemoteModifiedTime = cloudFile.modifiedTime;
             applyRemoteWorkspaceSnapshot(remoteData);
+            driveLastPushedHash = computeStateSyncFingerprint(window.workspaceState);
             if (interactive) {
               const invCount = Array.isArray(remoteData.savedInvoices) ? remoteData.savedInvoices.length : 0;
               const cliCount = Array.isArray(remoteData.clients) ? remoteData.clients.length : 0;
@@ -8508,18 +8607,35 @@
           }
         } else if (mode === 'push') {
           await uploadCloudWorkspaceFile(cloudFile ? cloudFile.id : null, state);
+          driveLastPushedHash = computeStateSyncFingerprint(state);
           if (interactive) {
             showToast(`Backed up everything (${state.savedInvoices.length} invoices, ${state.clients.length} clients & settings) to Drive`);
           }
         } else {
           if (!cloudFile) {
             await uploadCloudWorkspaceFile(null, state);
+            driveLastPushedHash = computeStateSyncFingerprint(state);
             if (interactive) showToast('Created full cloud backup on Google Drive');
           } else {
+            const beforeFingerprint = computeStateSyncFingerprint(state);
             const remoteData = await downloadCloudWorkspaceFile(cloudFile.id);
+            if (cloudFile.modifiedTime) driveLastSeenRemoteModifiedTime = cloudFile.modifiedTime;
             const merged = mergeWorkspaceSnapshots(state, remoteData);
-            applyRemoteWorkspaceSnapshot(merged);
-            await uploadCloudWorkspaceFile(cloudFile.id, window.workspaceState);
+            const afterFingerprint = computeStateSyncFingerprint(merged);
+            const remoteFingerprint = computeStateSyncFingerprint(remoteData);
+
+            if (afterFingerprint !== beforeFingerprint) {
+              applyRemoteWorkspaceSnapshot(merged);
+              if (!interactive) {
+                showToast('Synced latest changes from Google Drive', 'info');
+              }
+            }
+
+            if (afterFingerprint !== remoteFingerprint) {
+              setDriveStatusBadge('syncing', 'Syncing Full Backup...');
+              await uploadCloudWorkspaceFile(cloudFile.id, window.workspaceState);
+            }
+            driveLastPushedHash = afterFingerprint;
             if (interactive) {
               showToast(`Synced all data (${window.workspaceState.savedInvoices.length} invoices, ${window.workspaceState.clients.length} clients & settings)`);
             }
@@ -8545,8 +8661,10 @@
       } finally {
         driveSyncInFlight = false;
         if (driveSyncQueued) {
+          const nextMode = driveQueuedMode;
           driveSyncQueued = false;
-          scheduleDriveAutoSync(true);
+          driveQueuedMode = 'push';
+          syncWorkspaceWithGoogleDrive({ mode: nextMode, interactive: false }).catch(() => {});
         }
       }
     }
