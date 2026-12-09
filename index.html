@@ -5448,19 +5448,7 @@
 
         const invoicesInnerHtml = clientInvoices.length
           ? `<div class="pt-3 mt-3 border-t border-neutral-100 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-[11px] font-bold uppercase text-neutral-400">Saved Invoices (${clientInvoices.length})</div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'pdf')"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
-                    Download All PDFs (.zip)
-                  </button>
-                  <button type="button" onclick="batchDownloadClientInvoices('${escapeHtml(cli.id)}', 'docx')"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 transition">
-                    Download All DOCXs (.zip)
-                  </button>
-                </div>
-              </div>
+              <div class="text-[11px] font-bold uppercase text-neutral-400">Saved Invoices (${clientInvoices.length})</div>
               <div class="space-y-1.5">
               ${clientInvoices.slice().reverse().map(inv => {
                 const t = computeInvoiceTotals(inv);
