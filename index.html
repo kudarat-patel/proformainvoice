@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invoice Generator Workspace</title>
-  <!-- Browser Tab Logo (Favicon) — default charcoal dark grey icon; auto-updates when you upload a custom Website Logo -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23303030'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='36'%3EI%3C/text%3E%3C/svg%3E" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23303030'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='36'%3EI%3C/text%3E%3C/svg%3E" />
+  <!-- Browser Tab Logo (Favicon) — default light grey icon; auto-updates when you upload a custom Website Logo -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23f3f3f3' stroke='%23d4d4d8' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23303030' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='34'%3EI%3C/text%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23f3f3f3' stroke='%23d4d4d8' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23303030' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='34'%3EI%3C/text%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -99,7 +99,7 @@
       padding: 0.45rem 0;
       line-height: 1.4;
       color: #303030;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.22s var(--fluid-ease), box-shadow 0.22s var(--fluid-ease), background-color 0.2s ease, opacity 0.2s ease;
     }
 
     .ui-underline-input,
@@ -186,9 +186,101 @@
       transform: rotate(180deg);
     }
 
-    input[type="checkbox"],
+    /* Light-Grey Checkboxes with Crisp Dark Checkmark */
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1rem;
+      height: 1rem;
+      border: 1.5px solid #d4d4d8;
+      border-radius: 0.3rem;
+      background-color: #ffffff;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.2s var(--fluid-ease), border-color 0.2s var(--fluid-ease), box-shadow 0.2s var(--fluid-ease), transform 0.18s var(--fluid-spring);
+    }
+
+    input[type="checkbox"]:hover {
+      border-color: #a1a1aa;
+      background-color: #fafafa;
+    }
+
+    input[type="checkbox"]:active {
+      transform: scale(0.9);
+    }
+
+    input[type="checkbox"]:hover {
+      border-color: #a1a1aa;
+      background-color: #fafafa;
+    }
+
+    input[type="checkbox"]:checked {
+      background-color: #f3f3f3;
+      border-color: #c4c4c9;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23303030' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+
+    input[type="checkbox"]:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #e4e4e7;
+    }
+
+    /* Light-Grey Range Slider */
     input[type="range"] {
-      accent-color: #303030;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #e9e9ec;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f3f3f3;
+      border: 1.5px solid #a1a1aa;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #e7e7e7;
+      border-color: #71717a;
+      transform: scale(1.06);
+    }
+
+    input[type="range"]::-moz-range-track {
+      background: #e9e9ec;
+      height: 6px;
+      border-radius: 9999px;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f3f3f3;
+      border: 1.5px solid #a1a1aa;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb:hover {
+      background: #e7e7e7;
+      border-color: #71717a;
+      transform: scale(1.06);
     }
 
     /* A4 Sheet Canvas Dimensions & Styling */
@@ -332,8 +424,227 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(10px) scale(0.992);
       }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-7px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeSlideUpMenu {
+      from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fluidTabFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fluidTabFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes backdropFadeIn {
+      from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+      }
+      to {
+        opacity: 1;
+        backdrop-filter: blur(4px);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.955);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popoverDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes sheetReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes valuePulse {
+      0% {
+        transform: scale(1);
+      }
+      45% {
+        transform: scale(1.065);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes itemCollapseOut {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.975);
+      }
+    }
+
+    .anim-item-exit {
+      animation: itemCollapseOut 0.2s var(--fluid-ease) forwards;
+      pointer-events: none;
+    }
+
+    /* Fluid Gliding Active Tab Indicator */
+    #tab-active-indicator {
+      background-color: #303030;
+      transition: transform 0.36s var(--fluid-ease), width 0.36s var(--fluid-ease), opacity 0.2s ease;
+      will-change: transform, width;
+    }
+
+    #workspace-tabs-bar button {
+      transition: color 0.22s var(--fluid-ease), background-color 0.2s ease, transform 0.16s var(--fluid-ease);
+    }
+
+    #workspace-tabs-bar button iconify-icon {
+      transition: transform 0.24s var(--fluid-spring);
+    }
+
+    #workspace-tabs-bar button:hover iconify-icon {
+      transform: translateY(-1px) scale(1.05);
+    }
+
+    /* Directional Fluid Tab Panel Transitions */
+    .anim-tab-right {
+      animation: fluidTabFromRight 0.36s var(--fluid-ease) both;
+    }
+
+    .anim-tab-left {
+      animation: fluidTabFromLeft 0.36s var(--fluid-ease) both;
+    }
+
+    .anim-tab-fade {
+      animation: fadeSlideUp 0.32s var(--fluid-ease) both;
+    }
+
+    /* True Fluid Height Accordion (Smooth Open & Close) */
+    .ui-accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s var(--fluid-ease), opacity 0.28s ease;
+    }
+
+    .ui-accordion-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .ui-accordion-inner {
+      overflow: hidden;
+    }
+
+    .ui-accordion-chevron {
+      transition: transform 0.34s var(--fluid-ease), color 0.2s ease;
+    }
+
+    .ui-accordion-chevron.is-open {
+      transform: rotate(90deg);
+    }
+
+    /* Header & Card Action Dropdown Menus */
+    [data-header-menu-group] > [role="menu"]:not(.hidden) {
+      animation: fadeSlideDown 0.22s var(--fluid-ease) both;
+      transform-origin: top right;
+    }
+
+    [data-header-menu-group] > [role="menu"][data-flipped-up="true"]:not(.hidden) {
+      animation: fadeSlideUpMenu 0.22s var(--fluid-ease) both;
+      transform-origin: bottom right;
+    }
+
+    /* Smooth Modal Backdrop & Card Pop-In */
+    #client-modal:not(.hidden),
+    #existing-invoice-modal:not(.hidden),
+    #save-new-invoice-modal:not(.hidden),
+    #brand-edit-modal:not(.hidden),
+    #app-confirm-modal:not(.hidden),
+    #global-search-modal:not(.hidden) {
+      animation: backdropFadeIn 0.24s var(--fluid-ease) both;
+    }
+
+    #client-modal:not(.hidden) > div,
+    #existing-invoice-modal:not(.hidden) > div,
+    #save-new-invoice-modal:not(.hidden) > div,
+    #brand-edit-modal:not(.hidden) > div,
+    #app-confirm-modal:not(.hidden) > div,
+    #global-search-modal:not(.hidden) > div {
+      animation: modalPopIn 0.32s var(--fluid-spring) both;
+    }
       to {
         opacity: 1;
         transform: none;
@@ -530,8 +841,83 @@
     }
 
     /* Live A4 Preview Sheet Entrance & Fluid Layout Updates */
+    #left-editor-column,
+    #preview-column {
+      transition: opacity 0.28s var(--fluid-ease), transform 0.32s var(--fluid-ease);
+    }
+
     #preview-column:not(.hidden) #a4-sheet {
-      animation: sheetReveal 0.34s var(--fluid-ease) both;
+      animation: sheetReveal 0.36s var(--fluid-ease) both;
+    }
+
+    #a4-sheet {
+      transition: box-shadow 0.3s var(--fluid-ease), border-color 0.25s ease;
+    }
+
+    #sheet-header-img,
+    #sheet-footer-img,
+    #sheet-main-zone,
+    #sheet-left-meta-col,
+    #sheet-right-meta-col,
+    #sheet-bill-to-block,
+    #sheet-heading,
+    #sheet-meta-grid,
+    #sheet-invoice-table {
+      transition: transform 0.26s var(--fluid-ease), margin 0.26s var(--fluid-ease), width 0.26s var(--fluid-ease), font-size 0.22s var(--fluid-ease);
+    }
+
+    /* Smooth Field Visibility Pills & Status Badges */
+    #invoice-company-fields-pills button,
+    #invoice-record-status-badge,
+    #discount-amount-badge,
+    #drive-header-status-btn,
+    #drive-panel-badge {
+      transition: background-color 0.22s var(--fluid-ease), border-color 0.22s var(--fluid-ease), color 0.22s var(--fluid-ease), transform 0.18s var(--fluid-spring), box-shadow 0.22s var(--fluid-ease);
+    }
+
+    #invoice-company-fields-pills button:active {
+      transform: scale(0.95);
+    }
+
+    /* Smooth Details / Summary Disclosure & Search Rows */
+    details > summary {
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    details[open] > *:not(summary) {
+      animation: fadeSlideUp 0.28s var(--fluid-ease) both;
+    }
+
+    #global-search-results button,
+    #client-dropdown button {
+      transition: background-color 0.16s var(--fluid-ease), color 0.16s ease, transform 0.16s var(--fluid-ease);
+    }
+
+    /* Tactile Button Press & Interactive Utility Animations */
+    .no-print button,
+    .no-print label[class*="cursor-pointer"] {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.24s var(--fluid-ease), transform 0.18s var(--fluid-spring), opacity 0.2s ease;
+    }
+
+    .no-print button:not(:disabled):active,
+    .no-print label[class*="cursor-pointer"]:active {
+      transform: scale(0.965);
+    }
+
+    .anim-item-enter {
+      animation: fadeSlideUp 0.34s var(--fluid-spring) both;
+    }
+
+    .anim-toast-enter {
+      animation: toastSlideIn 0.32s var(--fluid-spring) both;
+    }
+
+    .anim-value-pulse {
+      animation: valuePulse 0.3s var(--fluid-spring);
+    }
+
+    .anim-sheet-refresh {
+      animation: sheetReveal 0.34s var(--fluid-ease);
     }
 
     #sheet-header-img,
@@ -672,10 +1058,10 @@
         <div class="relative shrink-0">
           <button type="button" id="brand-logo-box" onclick="triggerBrandLogoUpload()"
             title="Click to upload website logo &amp; browser tab icon"
-            class="group relative w-8 h-8 rounded-lg bg-neutral-800 text-white flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden cursor-pointer ring-offset-1 hover:ring-2 hover:ring-neutral-400 transition">
+            class="group relative w-8 h-8 rounded-lg bg-[#f3f3f3] border border-neutral-200 text-neutral-800 flex items-center justify-center font-bold text-xs overflow-hidden cursor-pointer hover:bg-[#e7e7e7] transition">
             <img id="brand-logo-img" alt="Website Logo" class="hidden w-full h-full object-contain bg-white p-0.5" />
             <span id="brand-logo-letter">I</span>
-            <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition-opacity">
+            <span class="absolute inset-0 bg-neutral-200/85 opacity-0 group-hover:opacity-100 flex items-center justify-center text-neutral-800 transition-opacity">
               <iconify-icon icon="material-symbols-rounded:photo-camera-outline" width="14" height="14"></iconify-icon>
             </span>
           </button>
@@ -779,10 +1165,10 @@
           <button type="button" id="btn-header-save-menu" onclick="toggleHeaderActionMenu('header-save-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="Save Invoice Options"
-            class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 bg-neutral-800 hover:bg-neutral-700 text-white transition">
+            class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
             <iconify-icon icon="material-symbols-rounded:save-outline" width="15" height="15"></iconify-icon>
             <span class="hidden sm:inline">Save</span>
-            <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="opacity-80"></iconify-icon>
+            <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
           <div id="header-save-menu" role="menu"
             class="hidden absolute right-0 top-full mt-1.5 w-52 bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 z-50 space-y-0.5">
@@ -839,7 +1225,7 @@
               <iconify-icon icon="material-symbols-rounded:print-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Print A4</div>
-                <div class="text-[10px] font-normal text-neutral-500">System print dialog</div>
+                <div class="text-[10px] font-normal text-neutral-500">Direct 1:1 browser print</div>
               </div>
             </button>
           </div>
@@ -847,21 +1233,33 @@
       </div>
     </div>
 
-    <!-- 4-Section Navigation Tabs -->
-    <div id="workspace-tabs-bar" class="relative max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
-      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')" class="h-10 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
-        1. Invoice &amp; Items
+    <!-- 4-Section Navigation Tabs (Icons + Concise Labels) -->
+    <div id="workspace-tabs-bar" class="relative max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-1 sm:gap-2 overflow-x-auto border-t border-neutral-100">
+      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')"
+        title="Invoice &amp; Items" aria-label="Invoice"
+        class="h-10 px-2.5 text-xs font-bold text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5">
+        <iconify-icon icon="material-symbols-rounded:description-outline" width="16" height="16"></iconify-icon>
+        <span>Invoice</span>
       </button>
-      <button type="button" id="tab-btn-clients" onclick="switchTab('clients')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
-        <span>2. Clients</span>
+      <button type="button" id="tab-btn-clients" onclick="switchTab('clients')"
+        title="Clients &amp; Presets" aria-label="Clients"
+        class="h-10 px-2.5 text-xs font-medium text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5">
+        <iconify-icon icon="material-symbols-rounded:group-outline" width="16" height="16"></iconify-icon>
+        <span>Clients</span>
         <span id="tab-clients-bin-pill" class="hidden inline-flex items-center justify-center h-4 px-1.5 text-[10px] leading-none font-bold rounded-full bg-rose-100 text-rose-700"></span>
       </button>
-      <button type="button" id="tab-btn-months" onclick="switchTab('months')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
-        <span>3. Month-wise Invoices</span>
+      <button type="button" id="tab-btn-months" onclick="switchTab('months')"
+        title="Month-wise Invoices Ledger" aria-label="Ledger"
+        class="h-10 px-2.5 text-xs font-medium text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5">
+        <iconify-icon icon="material-symbols-rounded:calendar-month-outline" width="16" height="16"></iconify-icon>
+        <span>Ledger</span>
         <span id="tab-bin-pill" class="hidden inline-flex items-center justify-center h-4 px-1.5 text-[10px] leading-none font-bold rounded-full bg-rose-100 text-rose-700"></span>
       </button>
-      <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
-        4. Letterhead &amp; Drive
+      <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')"
+        title="Settings, Letterhead &amp; Drive" aria-label="Settings"
+        class="h-10 px-2.5 text-xs font-medium text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5">
+        <iconify-icon icon="material-symbols-rounded:settings-outline" width="16" height="16"></iconify-icon>
+        <span>Settings</span>
       </button>
       <span id="tab-active-indicator" class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full opacity-0" style="width: 0; transform: translateX(0px);"></span>
     </div>
@@ -1024,7 +1422,7 @@
                 <h2 class="text-[15px] font-bold text-neutral-800">Line Items &amp; Proration</h2>
                 <p class="text-xs text-neutral-500 mt-0.5">Monthly proration, hourly billing, or fixed amounts</p>
               </div>
-              <button type="button" onclick="addLineItem()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white shadow-xs transition">
+              <button type="button" onclick="addLineItem()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                 <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="15" height="15"></iconify-icon>
                 <span>Add Line Item</span>
               </button>
@@ -1066,31 +1464,35 @@
             <!-- Calculation & Display Options -->
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90 sm:col-span-2">
-                <input type="checkbox" id="opt-auto-calc-subtext" checked="" onchange="handleCalculationOptionChange('autoAppendCalcSubtext', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                <input type="checkbox" id="opt-auto-calc-subtext" checked="" onchange="handleCalculationOptionChange('autoAppendCalcSubtext', this.checked)">
                 <span class="font-medium text-neutral-800">Auto-add calculation subtext on 2nd line of description</span>
               </label>
               <label class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90">
-                <input type="checkbox" id="opt-round-line-items" onchange="handleCalculationOptionChange('roundLineItemsFloor', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                <input type="checkbox" id="opt-round-line-items" onchange="handleCalculationOptionChange('roundLineItemsFloor', this.checked)">
                 <span class="font-medium text-neutral-800">Floor-round line items</span>
               </label>
               <label class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90">
-                <input type="checkbox" id="opt-round-grand-total" onchange="handleCalculationOptionChange('roundGrandTotalNearest', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                <input type="checkbox" id="opt-round-grand-total" onchange="handleCalculationOptionChange('roundGrandTotalNearest', this.checked)">
                 <span class="font-medium text-neutral-800">Round grand total to nearest integer</span>
               </label>
               <label class="flex items-center justify-between gap-2 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90">
                 <span class="inline-flex items-center gap-2.5">
-                  <input type="checkbox" id="opt-show-taxable" checked="" onchange="handleCalculationOptionChange('showTaxableRow', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                  <input type="checkbox" id="opt-show-taxable" checked="" onchange="handleCalculationOptionChange('showTaxableRow', this.checked)">
                   <span class="font-medium text-neutral-800">Show Taxable Amount row</span>
                 </span>
                 <span id="opt-taxable-auto-badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600">Auto</span>
               </label>
               <label class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90">
-                <input type="checkbox" id="opt-show-zero-gst" onchange="handleCalculationOptionChange('showZeroGstRow', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                <input type="checkbox" id="opt-show-zero-gst" onchange="handleCalculationOptionChange('showZeroGstRow', this.checked)">
                 <span class="font-medium text-neutral-800">Show GST @ 0% row when No GST</span>
+              </label>
+              <label id="opt-show-hsn-sac-wrapper" class="flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-lg bg-white border border-neutral-200/90 sm:col-span-2">
+                <input type="checkbox" id="opt-show-hsn-sac" onchange="handleCalculationOptionChange('showHsnSacColumn', this.checked)">
+                <span class="font-medium text-neutral-800">Show HSN / SAC code column <span class="font-normal text-neutral-400">(optional, INR with GST &gt; 0%)</span></span>
               </label>
               <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-neutral-200/90 sm:col-span-2">
                 <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                  <input type="checkbox" id="opt-show-gross-total" checked="" onchange="handleCalculationOptionChange('showGrossTotalRow', this.checked)" class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800">
+                  <input type="checkbox" id="opt-show-gross-total" checked="" onchange="handleCalculationOptionChange('showGrossTotalRow', this.checked)">
                   <span class="font-medium text-neutral-800">Show Gross Total row before discount (when 2+ line items)</span>
                 </label>
                 <input type="text" id="input-gross-total-label" value="Gross Total"
@@ -1131,7 +1533,7 @@
                 <iconify-icon icon="material-symbols-rounded:delete-outline" width="15" height="15"></iconify-icon>
                 <span id="clients-bin-btn-label">Client Bin (0)</span>
               </button>
-              <button type="button" onclick="openClientModal(false)" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+              <button type="button" onclick="openClientModal(false)" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                 <iconify-icon icon="material-symbols-rounded:person-add-outline" width="15" height="15"></iconify-icon>
                 <span>Add New Client</span>
               </button>
@@ -1190,11 +1592,11 @@
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg border border-neutral-200 bg-neutral-50 flex items-center justify-center overflow-hidden shrink-0">
                   <img id="site-logo-thumb-preview" alt="Website Logo Preview" class="hidden w-full h-full object-contain p-1" />
-                  <span id="site-logo-thumb-fallback" class="w-8 h-8 rounded-md bg-neutral-800 text-white font-bold flex items-center justify-center text-sm">I</span>
+                  <span id="site-logo-thumb-fallback" class="w-8 h-8 rounded-md bg-[#f3f3f3] border border-neutral-200 text-neutral-800 font-bold flex items-center justify-center text-sm">I</span>
                 </div>
                 <div>
                   <div class="font-bold text-neutral-800">Browser Tab Favicon &amp; Navbar Logo</div>
-                  <p id="site-logo-upload-status" class="text-[11px] text-neutral-500">Using default dark grey icon</p>
+                  <p id="site-logo-upload-status" class="text-[11px] text-neutral-500">Using default light grey icon</p>
                 </div>
               </div>
               <label class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
@@ -1285,7 +1687,7 @@
                   </button>
                 </div>
               </div>
-              <input type="range" id="align-fontScale-range" min="65" max="160" step="1" oninput="updateAlignmentVal('fontScale', this.value)" class="w-full accent-neutral-800 cursor-pointer h-1.5 bg-neutral-200 rounded-lg">
+              <input type="range" id="align-fontScale-range" min="65" max="160" step="1" oninput="updateAlignmentVal('fontScale', this.value)" class="w-full cursor-pointer">
             </div>
 
             <!-- Section-Specific Base Font Sizes (px) -->
@@ -1364,8 +1766,8 @@
                 <div class="flex gap-1">
                   <button type="button" onclick="nudgeAlignment('mainX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
                   <button type="button" onclick="nudgeAlignment('mainX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('mainTopGap', -5)" class="h-6 px-2 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑ (-px)</button>
-                  <button type="button" onclick="nudgeAlignment('mainTopGap', 5)" class="h-6 px-2 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓ (+px)</button>
+                  <button type="button" onclick="nudgeAlignment('mainTopGap', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('mainTopGap', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1498,11 +1900,11 @@
                   <iconify-icon icon="material-symbols-rounded:visibility-outline" width="14" height="14"></iconify-icon>
                   <span>Show All</span>
                 </button>
-                <button type="button" onclick="resetDefaultCompanyFields()" title="Restore standard Bill From &amp; Bank fields" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                <button type="button" onclick="resetDefaultCompanyFields()" title="Restore standard Bill From &amp; Bank fields" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:restart-alt" width="14" height="14"></iconify-icon>
                   <span>Reset Fields</span>
                 </button>
-                <button type="button" onclick="addCompanyField()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                <button type="button" onclick="addCompanyField()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="14" height="14"></iconify-icon>
                   <span>Add Field</span>
                 </button>
@@ -1515,7 +1917,7 @@
           <div class="pb-6 border-b border-neutral-200 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-neutral-800 text-white flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-[#f3f3f3] border border-neutral-200 text-neutral-800 flex items-center justify-center shrink-0">
                   <iconify-icon icon="material-symbols-rounded:cloud-done-outline" width="17" height="17"></iconify-icon>
                 </div>
                 <div>
@@ -1543,7 +1945,7 @@
                 <input type="text" id="drive-client-id-input" oninput="handleDriveClientIdInput(this.value)" placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com" class="ui-underline-input text-xs font-mono">
               </div>
               <div class="sm:col-span-4 flex items-center gap-1.5">
-                <button type="button" id="btn-drive-connect" onclick="connectGoogleDrive(true)" class="h-9 w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                <button type="button" id="btn-drive-connect" onclick="connectGoogleDrive(true)" class="h-9 w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:add-to-drive" width="15" height="15"></iconify-icon>
                   <span>Connect Google Drive</span>
                 </button>
@@ -1579,14 +1981,14 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <label for="opt-drive-auto-sync" class="inline-flex items-center gap-2 cursor-pointer select-none">
-                <input type="checkbox" id="opt-drive-auto-sync" checked="" onchange="handleDriveAutoSyncToggle(this.checked)" class="w-4 h-4 rounded border-neutral-300 accent-neutral-800 cursor-pointer">
+                <input type="checkbox" id="opt-drive-auto-sync" checked="" onchange="handleDriveAutoSyncToggle(this.checked)">
                 <span class="text-xs font-semibold text-neutral-800">Auto-connect &amp; auto-backup every single change to Google Drive</span>
               </label>
               <span id="drive-last-sync-text" class="text-[11px] text-neutral-500">Never synced</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-2">
-              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: true })" class="h-8 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition inline-flex items-center gap-1.5">
+              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: true })" class="h-8 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition inline-flex items-center gap-1.5">
                 <iconify-icon icon="material-symbols-rounded:cloud-upload-outline" width="15" height="15"></iconify-icon>
                 <span>Backup Now</span>
               </button>
@@ -1695,9 +2097,9 @@
                 </div>
               </div>
 
-              <!-- Full-Bordered 3-Column Table with Integrated Totals -->
+              <!-- Full-Bordered 3/4-Column Table with Integrated Totals -->
               <table id="sheet-invoice-table" class="invoice-bordered-table" style="font-size: 13.5px;">
-                <thead>
+                <thead id="sheet-invoice-thead">
                   <tr>
                     <th style="width: 11%;">Sr.<br>No.</th>
                     <th style="width: 63%;">Description</th>
@@ -1809,7 +2211,7 @@
         <button type="button" onclick="closeClientModal()" class="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-200 text-neutral-800 hover:bg-neutral-50">
           Cancel
         </button>
-        <button type="button" onclick="saveClientPresetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white">
+        <button type="button" onclick="saveClientPresetModal()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
           Save Client Presets
         </button>
       </div>
@@ -1898,7 +2300,7 @@
         <button type="button" onclick="closeSaveAsNewModal()" class="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-200 text-neutral-800 hover:bg-neutral-50">
           Cancel
         </button>
-        <button type="button" onclick="confirmSaveInvoiceAsNew()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white">
+        <button type="button" onclick="confirmSaveInvoiceAsNew()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
           Save New Invoice
         </button>
       </div>
@@ -1922,7 +2324,7 @@
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-11 h-11 rounded-lg border border-neutral-200 bg-white flex items-center justify-center overflow-hidden shrink-0">
               <img id="modal-brand-logo-preview" alt="Logo Preview" class="hidden w-full h-full object-contain p-1" />
-              <span id="modal-brand-logo-fallback" class="w-8 h-8 rounded-md bg-neutral-800 text-white font-bold flex items-center justify-center text-sm">I</span>
+              <span id="modal-brand-logo-fallback" class="w-8 h-8 rounded-md bg-[#f3f3f3] border border-neutral-200 text-neutral-800 font-bold flex items-center justify-center text-sm">I</span>
             </div>
             <div class="min-w-0">
               <div class="font-bold text-neutral-800">Website Logo</div>
@@ -1931,7 +2333,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="triggerBrandLogoUpload()"
-              class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-semibold transition">
+              class="px-3 py-1.5 rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 font-semibold transition">
               Upload Logo
             </button>
             <button type="button" id="modal-brand-logo-remove" onclick="clearLetterheadImage('siteLogo')"
@@ -1966,7 +2368,7 @@
           Reset Defaults
         </button>
         <button type="button" onclick="closeBrandEditModal()"
-          class="px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+          class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
           Done
         </button>
       </div>
@@ -2026,7 +2428,7 @@
 
       <!-- Category Filter Pills -->
       <div id="global-search-filters" class="shrink-0 px-4 py-2 border-b border-neutral-100 bg-neutral-50/70 flex items-center gap-1.5 overflow-x-auto">
-        <button type="button" data-search-cat="all" onclick="setGlobalSearchFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-800 text-white transition whitespace-nowrap">All</button>
+        <button type="button" data-search-cat="all" onclick="setGlobalSearchFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f3f3f3] text-neutral-800 ring-1 ring-neutral-300/80 transition whitespace-nowrap">All</button>
         <button type="button" data-search-cat="invoices" onclick="setGlobalSearchFilter('invoices')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Invoices</button>
         <button type="button" data-search-cat="clients" onclick="setGlobalSearchFilter('clients')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Clients</button>
         <button type="button" data-search-cat="months" onclick="setGlobalSearchFilter('months')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap">Months</button>
@@ -2063,7 +2465,7 @@
     };
     function buildDefaultFaviconUri(letter = 'I') {
       const safeChar = encodeURIComponent(String(letter || 'I').trim().charAt(0).toUpperCase() || 'I');
-      return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23303030'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='36'%3E${safeChar}%3C/text%3E%3C/svg%3E`;
+      return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23f3f3f3' stroke='%23d4d4d8' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23303030' font-family='Calibri,Carlito,sans-serif' font-weight='700' font-size='34'%3E${safeChar}%3C/text%3E%3C/svg%3E`;
     }
     const BIN_RETENTION_DAYS = 30;
     const BIN_RETENTION_MS = BIN_RETENTION_DAYS * 24 * 60 * 60 * 1000;
@@ -2337,7 +2739,7 @@
         okBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition';
       } else if (variant === 'primary') {
         if (iconEl) iconEl.className = 'w-10 h-10 rounded-xl bg-neutral-100 text-neutral-800 flex items-center justify-center shrink-0';
-        okBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white shadow-sm transition';
+        okBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition';
       } else {
         if (iconEl) iconEl.className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
         okBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition';
@@ -2538,12 +2940,12 @@
         const isSelected = opt.value === currentVal;
         const isHighlighted = idx === activeThemedSelectHighlightIdx;
         const baseCls = isSelected
-          ? 'bg-neutral-800 text-white font-semibold'
+          ? 'bg-[#f3f3f3] text-neutral-900 font-semibold'
           : (isHighlighted
             ? 'bg-neutral-100 text-neutral-900 font-medium'
             : 'text-neutral-800 hover:bg-neutral-100 font-medium');
         const checkSvg = isSelected
-          ? '<svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          ? '<svg class="w-3.5 h-3.5 text-neutral-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
           : '';
         return `
           <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}"
@@ -2744,7 +3146,7 @@
                 <button type="button" data-pick-month="${mIdx}"
                   class="py-2 rounded-lg text-xs font-semibold transition ${
                     isActiveMonth
-                      ? 'bg-neutral-800 text-white'
+                      ? 'bg-[#f3f3f3] text-neutral-900 ring-1 ring-neutral-300'
                       : 'text-neutral-800 hover:bg-neutral-100'
                   }">
                   ${mName}
@@ -2807,7 +3209,7 @@
               const isToday = c.iso === todayIso;
               let cls = 'h-8 w-full rounded-lg text-xs flex items-center justify-center transition ';
               if (isSelected) {
-                cls += 'bg-neutral-800 text-white font-bold shadow-xs';
+                cls += 'bg-[#f3f3f3] text-neutral-900 font-bold ring-1 ring-neutral-300';
               } else if (isToday) {
                 cls += 'ring-1 ring-neutral-500 font-bold text-neutral-900 hover:bg-neutral-100';
               } else if (c.inMonth) {
@@ -3144,7 +3546,8 @@
       showTaxableRow: false,
       showTaxableRowManual: false,
       showZeroGstRow: false,
-      showGrossTotalRow: true
+      showGrossTotalRow: true,
+      showHsnSacColumn: false
     };
 
     const MONTH_NAMES_FULL = [
@@ -3188,6 +3591,7 @@
             id: 'item_default_1',
             billingType: 'MONTHLY',
             description: '',
+            hsnSac: '',
             monthlyRate: 0,
             totalDaysInMonth: getDaysInMonth(yyyy, today.getMonth() + 1),
             billableDays: getDaysInMonth(yyyy, today.getMonth() + 1),
@@ -3764,8 +4168,8 @@
         }
         if (btn) {
           btn.className = isTarget
-            ? 'h-10 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5'
-            : 'h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5';
+            ? 'h-10 px-2.5 text-xs font-bold text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5'
+            : 'h-10 px-2.5 text-xs font-medium text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent whitespace-nowrap transition inline-flex items-center justify-center gap-1.5';
         }
       });
 
@@ -4161,7 +4565,7 @@
           <button type="button" onclick="toggleInvoiceCompanyFieldVisibility('${escapeHtml(f.id)}')"
             class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
               isVisible
-                ? 'bg-neutral-800 text-white border-neutral-800 hover:bg-neutral-700'
+                ? 'bg-[#f3f3f3] text-neutral-800 border-neutral-300 hover:bg-[#e7e7e7]'
                 : 'bg-white text-neutral-500 border-neutral-200 hover:border-neutral-400 line-through'
             }">
             ${escapeHtml(f.label || 'Field')}
@@ -4191,6 +4595,21 @@
     function formatGstPercent(rate) {
       const num = Number(rate) || 0;
       return Number.isInteger(num) ? String(num) : String(Math.round(num * 100) / 100);
+    }
+
+    function isHsnSacEligible(inv) {
+      if (!inv) return false;
+      const isInr = (inv.currency || 'INR') === 'INR';
+      const effectiveGstMode = isInr ? (inv.gstMode || 'IGST') : 'NONE';
+      const gstRate = effectiveGstMode === 'NONE'
+        ? 0
+        : Math.min(100, Math.max(0, inv.gstRate !== undefined ? Number(inv.gstRate) : 18));
+      return isInr && effectiveGstMode !== 'NONE' && gstRate > 0;
+    }
+
+    function shouldShowHsnSacColumn(inv) {
+      if (!isHsnSacEligible(inv)) return false;
+      return Boolean(inv && inv.calculationOptions && inv.calculationOptions.showHsnSacColumn);
     }
 
     function syncAutoTaxableOption(inv, forceAuto = false) {
@@ -4345,6 +4764,12 @@
       const splitHint = document.getElementById('gst-rate-split-hint');
 
       if (gstSel) {
+        const pctStr = formatGstPercent(rate);
+        const halfPctStr = formatGstPercent(rate / 2);
+        const igstOpt = gstSel.querySelector('option[value="IGST"]');
+        const cgstOpt = gstSel.querySelector('option[value="CGST_SGST"]');
+        if (igstOpt) igstOpt.textContent = `IGST @ ${pctStr}%`;
+        if (cgstOpt) cgstOpt.textContent = `CGST @ ${halfPctStr}% + SGST @ ${halfPctStr}%`;
         gstSel.disabled = isUsd;
         gstSel.value = effectiveMode;
         syncThemedSelectUI(gstSel);
@@ -4362,6 +4787,16 @@
         if (effectiveMode === 'NONE') splitHint.textContent = 'No GST (0%)';
         else if (effectiveMode === 'CGST_SGST') splitHint.textContent = `CGST ${formatGstPercent(rate / 2)}% + SGST ${formatGstPercent(rate / 2)}%`;
         else splitHint.textContent = `IGST: ${formatGstPercent(rate)}%`;
+      }
+
+      const hsnWrapper = document.getElementById('opt-show-hsn-sac-wrapper');
+      const hsnChk = document.getElementById('opt-show-hsn-sac');
+      const eligible = isHsnSacEligible(inv);
+      if (hsnWrapper) {
+        hsnWrapper.classList.toggle('hidden', !eligible);
+      }
+      if (hsnChk) {
+        hsnChk.checked = Boolean(inv.calculationOptions && inv.calculationOptions.showHsnSacColumn);
       }
     }
 
@@ -4426,6 +4861,8 @@
           inv.gstMode = 'IGST';
         }
         (inv.items || []).forEach(it => syncAutoItemCalculationLine(it, inv));
+        renderItemsEditor();
+      } else if (field === 'gstMode' || field === 'gstRate') {
         renderItemsEditor();
       }
 
@@ -4502,6 +4939,7 @@
         id: newId,
         billingType: 'MONTHLY',
         description: '',
+        hsnSac: '',
         monthlyRate: 0,
         totalDaysInMonth: maxDays,
         billableDays: maxDays,
@@ -4521,10 +4959,19 @@
         showToast('At least one line item is required', 'info');
         return;
       }
-      inv.items = inv.items.filter(it => it.id !== itemId);
-      persistWorkspaceState({ immediateDriveSync: true });
-      renderItemsEditor();
-      renderA4Sheet();
+      const finalizeRemoval = () => {
+        inv.items = inv.items.filter(it => it.id !== itemId);
+        persistWorkspaceState({ immediateDriveSync: true });
+        renderItemsEditor();
+        renderA4Sheet();
+      };
+      const cardEl = document.getElementById(`item-card-${itemId}`);
+      if (cardEl) {
+        cardEl.classList.add('anim-item-exit');
+        setTimeout(finalizeRemoval, 185);
+      } else {
+        finalizeRemoval();
+      }
     }
 
     function handleLineItemChange(itemId, field, rawValue) {
@@ -4533,13 +4980,13 @@
       const item = (inv.items || []).find(it => it.id === itemId);
       if (!item) return;
 
-      if (field === 'description' || field === 'billingType') {
+      if (field === 'description' || field === 'billingType' || field === 'hsnSac') {
         item[field] = rawValue;
       } else {
         item[field] = rawValue === '' ? 0 : Math.max(0, Number(rawValue) || 0);
       }
 
-      if (field !== 'description') {
+      if (field !== 'description' && field !== 'hsnSac') {
         syncAutoItemCalculationLine(item, inv);
         const descTa = document.getElementById(`item-desc-${itemId}`);
         if (descTa && document.activeElement !== descTa) {
@@ -4549,7 +4996,13 @@
 
       const amtEl = document.getElementById(`item-amount-${itemId}`);
       if (amtEl) {
-        amtEl.textContent = formatMoney(computeLineItemAmount(item, inv), inv.currency);
+        const nextText = formatMoney(computeLineItemAmount(item, inv), inv.currency);
+        if (amtEl.textContent !== nextText) {
+          amtEl.textContent = nextText;
+          amtEl.classList.remove('anim-value-pulse');
+          void amtEl.offsetWidth;
+          amtEl.classList.add('anim-value-pulse');
+        }
       }
 
       if (field === 'billingType') {
@@ -4567,6 +5020,7 @@
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       const items = inv.items || [];
+      const showHsn = shouldShowHsnSacColumn(inv);
 
       container.innerHTML = items.map((item, idx) => {
         const bType = item.billingType || 'MONTHLY';
@@ -4626,10 +5080,10 @@
         }
 
         return `
-          <div class="${isJustAdded ? 'anim-item-enter' : ''} p-3.5 rounded-xl border border-neutral-200 bg-white space-y-3">
+          <div id="item-card-${escapeHtml(item.id)}" class="${isJustAdded ? 'anim-item-enter' : ''} ui-interactive-card p-3.5 rounded-xl border border-neutral-200 bg-white space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="w-6 h-6 rounded-md bg-neutral-800 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="w-6 h-6 rounded-md bg-[#f3f3f3] border border-neutral-200 text-neutral-800 text-[11px] font-bold inline-flex items-center justify-center shrink-0">${idx + 1}</span>
                 <select onchange="handleLineItemChange('${escapeHtml(item.id)}', 'billingType', this.value)" class="ui-underline-select !w-auto text-xs font-semibold">
                   <option value="MONTHLY" ${bType === 'MONTHLY' ? 'selected' : ''}>Monthly Proration</option>
                   <option value="HOURLY" ${bType === 'HOURLY' ? 'selected' : ''}>Hourly Billing</option>
@@ -4656,6 +5110,15 @@
                 placeholder="Software Development &amp; IT Consulting Services..."
                 class="ui-underline-textarea text-sm resize-y">${escapeHtml(item.description || '')}</textarea>
             </div>
+
+            ${showHsn ? `
+              <div>
+                <label for="item-hsn-${escapeHtml(item.id)}" class="block text-[11px] font-semibold text-neutral-600 mb-0.5">HSN / SAC Code (Optional)</label>
+                <input type="text" id="item-hsn-${escapeHtml(item.id)}" value="${escapeHtml(item.hsnSac || '')}"
+                  oninput="handleLineItemChange('${escapeHtml(item.id)}', 'hsnSac', this.value)"
+                  placeholder="e.g. 998314" class="ui-underline-input text-sm font-medium" />
+              </div>
+            ` : ''}
 
             ${pricingFieldsHtml}
           </div>
@@ -4704,6 +5167,7 @@
       setChk('opt-show-taxable', calcOpts.showTaxableRow);
       setChk('opt-show-zero-gst', calcOpts.showZeroGstRow);
       setChk('opt-show-gross-total', calcOpts.showGrossTotalRow);
+      setChk('opt-show-hsn-sac', calcOpts.showHsnSacColumn);
 
       const taxBadge = document.getElementById('opt-taxable-auto-badge');
       if (taxBadge) {
@@ -5141,13 +5605,24 @@
     }
 
     function handleModalClientGstRateChange(rawRate) {
-      const mode = document.getElementById('modal-client-gst')?.value || 'IGST';
+      const gstSel = document.getElementById('modal-client-gst');
+      const mode = gstSel?.value || 'IGST';
       const splitHint = document.getElementById('modal-gst-split-hint');
-      if (!splitHint) return;
       const rate = Math.min(100, Math.max(0, Number(rawRate) || 0));
+      const pctStr = formatGstPercent(rate);
+      const halfPctStr = formatGstPercent(rate / 2);
+
+      if (gstSel) {
+        const igstOpt = gstSel.querySelector('option[value="IGST"]');
+        const cgstOpt = gstSel.querySelector('option[value="CGST_SGST"]');
+        if (igstOpt) igstOpt.textContent = `IGST @ ${pctStr}%`;
+        if (cgstOpt) cgstOpt.textContent = `CGST @ ${halfPctStr}% + SGST @ ${halfPctStr}%`;
+        syncThemedSelectUI(gstSel);
+      }
+      if (!splitHint) return;
       if (mode === 'NONE') splitHint.textContent = 'No GST (0%)';
-      else if (mode === 'CGST_SGST') splitHint.textContent = `CGST ${formatGstPercent(rate / 2)}% + SGST ${formatGstPercent(rate / 2)}%`;
-      else splitHint.textContent = `IGST: ${formatGstPercent(rate)}%`;
+      else if (mode === 'CGST_SGST') splitHint.textContent = `CGST ${halfPctStr}% + SGST ${halfPctStr}%`;
+      else splitHint.textContent = `IGST: ${pctStr}%`;
     }
 
     function openClientModal(editCurrentClient = false, specificClientId = null) {
@@ -5190,7 +5665,7 @@
 
         fieldsBox.innerHTML = state.companyFields.map(f => `
           <label class="flex items-center gap-2 text-xs text-neutral-800 cursor-pointer select-none px-2 py-1 rounded-lg hover:bg-white">
-            <input type="checkbox" id="modal-cli-field-${escapeHtml(f.id)}" ${visibleIds.has(f.id) ? 'checked' : ''} class="w-3.5 h-3.5 rounded border-neutral-300 accent-neutral-800" />
+            <input type="checkbox" id="modal-cli-field-${escapeHtml(f.id)}" ${visibleIds.has(f.id) ? 'checked' : ''} />
             <span class="truncate font-medium">${escapeHtml(f.label || 'Field')}</span>
           </label>
         `).join('');
@@ -5300,7 +5775,7 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="restoreClientFromBin('${escapeHtml(cli.id)}')"
-                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:restore-from-trash-outline" width="14" height="14"></iconify-icon>
                   <span>Restore</span>
                 </button>
@@ -5444,13 +5919,13 @@
                         <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
                           title="Open &amp; Edit Invoice"
                           aria-label="Open &amp; Edit Invoice"
-                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                           <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
                         </button>
                         <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
                           title="Clone Invoice"
                           aria-label="Clone Invoice"
-                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                           <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="14" height="14"></iconify-icon>
                         </button>
                         <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
@@ -5481,7 +5956,7 @@
                     <path d="m9 18 6-6-6-6"/>
                   </svg>
                   <h3 class="text-sm font-bold text-neutral-800">${escapeHtml(cli.name)}</h3>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-800 text-white whitespace-nowrap shrink-0">${escapeHtml(cli.currency || 'INR')}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f3f3f3] border border-neutral-200 text-neutral-800 whitespace-nowrap shrink-0">${escapeHtml(cli.currency || 'INR')}</span>
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 whitespace-nowrap shrink-0">${clientInvoices.length} invoice${clientInvoices.length === 1 ? '' : 's'}</span>
                 </div>
                 <div class="text-xs text-neutral-500 mt-1 pl-6 whitespace-pre-line">${escapeHtml(cli.address || 'No address saved')}${cli.taxId ? `\nGSTIN: ${escapeHtml(cli.taxId)}` : ''}</div>
@@ -5516,7 +5991,7 @@
                 <button type="button" onclick="openClientModal(false, '${escapeHtml(cli.id)}')"
                   title="Edit Client &amp; Presets"
                   aria-label="Edit Client &amp; Presets"
-                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:edit-outline" width="15" height="15"></iconify-icon>
                 </button>
                 <button type="button" onclick="deleteClientToBin('${escapeHtml(cli.id)}')"
@@ -5595,7 +6070,7 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="restoreInvoiceFromBin('${escapeHtml(inv.id)}')"
-                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:restore-from-trash-outline" width="14" height="14"></iconify-icon>
                   <span>Restore</span>
                 </button>
@@ -5799,7 +6274,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="pasteClipboardToNextMonth()"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
               Paste &amp; Generate for ${escapeHtml(dstLabel)}
             </button>
             <button type="button" onclick="clearMonthlyClipboard()"
@@ -5888,13 +6363,13 @@
                     <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
                       title="Open &amp; Edit Invoice"
                       aria-label="Open &amp; Edit Invoice"
-                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                       <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
                     </button>
                     <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
                       title="Clone Invoice"
                       aria-label="Clone Invoice"
-                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                       <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="14" height="14"></iconify-icon>
                     </button>
                     <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
@@ -5949,7 +6424,7 @@
                 <button type="button" onclick="copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
                   title="Copy Month Invoices → Next Month"
                   aria-label="Copy Month Invoices to Next Month"
-                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="15" height="15"></iconify-icon>
                 </button>
               </div>
@@ -6298,7 +6773,7 @@
               </button>
               <button type="button" onclick="toggleCompanyFieldBold('${escapeHtml(f.id)}')"
                 title="Toggle bold value"
-                class="h-6 w-6 inline-flex items-center justify-center rounded text-[11px] font-bold ${f.boldValue ? 'bg-neutral-800 text-white' : 'text-neutral-500 hover:bg-neutral-100'}">
+                class="h-6 w-6 inline-flex items-center justify-center rounded text-[11px] font-bold ${f.boldValue ? 'bg-[#f3f3f3] text-neutral-900 ring-1 ring-neutral-300' : 'text-neutral-500 hover:bg-neutral-100'}">
                 B
               </button>
               ${idx > 0 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', -1)" title="Move up" class="h-6 w-5 inline-flex items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900">↑</button>` : ''}
@@ -6495,24 +6970,44 @@
           </tr>
         `;
 
-        const visibleFields = state.companyFields.filter(f => visibleSet.has(f.id));
-        const fieldRowsHtml = visibleFields.map(f => `
-          <tr>
-            <td style="padding-right:${colGapPx}px; padding-bottom:${rowGapPx}px;" class="font-bold text-slate-900 align-top whitespace-nowrap text-left">
-              ${escapeHtml(formatMetadataLabelWithColon(f.label))}
-            </td>
-            <td style="padding-bottom:${rowGapPx}px; min-width:${valMinW}px;" class="${f.boldValue ? 'font-bold' : 'font-normal'} text-slate-900 align-top text-left">
-              ${escapeHtml(f.value || '')}
-            </td>
-          </tr>
-        `).join('');
+        const companyRowsHtml = (state.companyFields || [])
+          .filter(f => visibleSet.has(f.id))
+          .map(f => `
+            <tr>
+              <td style="padding-right:${colGapPx}px; padding-bottom:${rowGapPx}px;" class="font-bold text-slate-900 align-top whitespace-nowrap text-left">
+                ${escapeHtml(formatMetadataLabelWithColon(f.label))}
+              </td>
+              <td style="padding-bottom:${rowGapPx}px; min-width:${valMinW}px;" class="${f.boldValue ? 'font-bold' : 'font-normal'} text-slate-900 align-top text-left">
+                ${escapeHtml(f.value || '')}
+              </td>
+            </tr>
+          `).join('');
 
-        rightTbody.innerHTML = dateRowHtml + fieldRowsHtml;
+        rightTbody.innerHTML = dateRowHtml + companyRowsHtml;
       }
 
-      const colAmountEl = document.getElementById('sheet-col-amount');
-      if (colAmountEl) {
-        colAmountEl.textContent = inv.currency === 'USD' ? 'Amount (in USD)' : 'Amount (in Rs)';
+      const showHsn = shouldShowHsnSacColumn(inv);
+      const summaryColSpan = showHsn ? 3 : 2;
+      const amountColLabel = inv.currency === 'USD' ? 'Amount (in USD)' : 'Amount (in Rs)';
+
+      const theadEl = document.getElementById('sheet-invoice-thead');
+      if (theadEl) {
+        theadEl.innerHTML = showHsn
+          ? `
+            <tr>
+              <th style="width: 10%;">Sr.<br>No.</th>
+              <th style="width: 51%;">Description</th>
+              <th style="width: 15%;">HSN / SAC</th>
+              <th id="sheet-col-amount" style="width: 24%;">${escapeHtml(amountColLabel)}</th>
+            </tr>
+          `
+          : `
+            <tr>
+              <th style="width: 11%;">Sr.<br>No.</th>
+              <th style="width: 63%;">Description</th>
+              <th id="sheet-col-amount" style="width: 26%;">${escapeHtml(amountColLabel)}</th>
+            </tr>
+          `;
       }
 
       const tbody = document.getElementById('sheet-items-tbody');
@@ -6521,6 +7016,7 @@
           <tr>
             <td class="text-center font-medium text-slate-900">${idx + 1}.</td>
             <td class="text-slate-900">${formatItemDescriptionHtml(item.description)}</td>
+            ${showHsn ? `<td class="text-center font-medium text-slate-900 whitespace-nowrap">${escapeHtml(item.hsnSac || '')}</td>` : ''}
             <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.lineAmounts[idx], inv.currency)}</td>
           </tr>
         `).join('');
@@ -6528,7 +7024,7 @@
         if (totals.shouldShowGrossTotalRow) {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">
                 <span id="sheet-lbl-grossTotal" contenteditable="true"
                   oninput="syncInlineLabel('grossTotalLabel', this.innerText)"
                   onblur="syncInlineLabel('grossTotalLabel', this.innerText); if (!this.innerText.trim()) this.textContent = DEFAULT_LABELS.grossTotalLabel;"
@@ -6543,7 +7039,7 @@
         if (totals.discountAmount > 0) {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">${escapeHtml(totals.discountDisplayLabel)}</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">${escapeHtml(totals.discountDisplayLabel)}</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">-${formatMoney(totals.discountAmount, inv.currency)}</td>
             </tr>
           `;
@@ -6552,7 +7048,7 @@
         if (totals.calcOpts.showTaxableRow) {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">Taxable Amount</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">Taxable Amount</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.subtotal, inv.currency)}</td>
             </tr>
           `;
@@ -6561,7 +7057,7 @@
         if (totals.effectiveGstMode === 'IGST') {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">IGST @ ${escapeHtml(formatGstPercent(totals.gstRate))}%</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">IGST @ ${escapeHtml(formatGstPercent(totals.gstRate))}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.igst, inv.currency)}</td>
             </tr>
           `;
@@ -6569,18 +7065,18 @@
           const halfPctLabel = escapeHtml(formatGstPercent(totals.halfGstRate));
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">CGST @ ${halfPctLabel}%</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">CGST @ ${halfPctLabel}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.cgst, inv.currency)}</td>
             </tr>
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">SGST @ ${halfPctLabel}%</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">SGST @ ${halfPctLabel}%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(totals.sgst, inv.currency)}</td>
             </tr>
           `;
         } else if (totals.calcOpts.showZeroGstRow) {
           rowsHtml += `
             <tr class="summary-row">
-              <td colspan="2" class="text-center font-bold text-slate-900">GST @ 0%</td>
+              <td colspan="${summaryColSpan}" class="text-center font-bold text-slate-900">GST @ 0%</td>
               <td class="text-center font-bold text-slate-900 whitespace-nowrap">${formatMoney(0, inv.currency)}</td>
             </tr>
           `;
@@ -6588,7 +7084,7 @@
 
         rowsHtml += `
           <tr class="total-row">
-            <td colspan="2" style="font-size: ${effTotalPx}px;" class="text-center font-extrabold text-slate-900">Total Amount</td>
+            <td colspan="${summaryColSpan}" style="font-size: ${effTotalPx}px;" class="text-center font-extrabold text-slate-900">Total Amount</td>
             <td style="font-size: ${effTotalPx}px;" class="text-center font-extrabold text-slate-900 whitespace-nowrap">${formatMoney(totals.grandTotal, inv.currency)}</td>
           </tr>
         `;
@@ -6917,7 +7413,7 @@
                 <w:t xml:space="preserve">${escapeXml(parts[i + 1])}</w:t>
               </w:r>
               <w:r>
-                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/><w:vertAlign w:val="superscript"/></w:rPr>
+                <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:vertAlign w:val="superscript"/><w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
                 <w:t xml:space="preserve">${escapeXml(parts[i + 2])}</w:t>
               </w:r>
             `;
@@ -6931,11 +7427,11 @@
         `;
       };
 
-      const multilineParagraphsXml = (text, bold = false, szHalfPts = 20) => {
-        const lines = String(text || '').split(/\r?\n/);
+      const multilineParagraphsXml = (rawText, bold = false, szHalfPts = docMetaHp) => {
+        const lines = String(rawText || '').split(/\r?\n/);
         return lines.map(line => `
           <w:p>
-            <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
+            <w:pPr><w:jc w:val="left"/><w:spacing w:before="0" w:after="20"/></w:pPr>
             <w:r>
               <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${bold ? '<w:b/>' : ''}<w:sz w:val="${szHalfPts}"/><w:szCs w:val="${szHalfPts}"/></w:rPr>
               <w:t xml:space="preserve">${escapeXml(line)}</w:t>
@@ -6944,37 +7440,37 @@
         `).join('');
       };
 
-      const descriptionParagraphsXml = (desc) => {
-        const lines = String(desc || '').split(/\r?\n/);
+      const descriptionParagraphsXml = (rawDesc) => {
+        const lines = String(rawDesc || '').split(/\r?\n/);
         return lines.map((line, idx) => `
           <w:p>
-            <w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>
+            <w:pPr><w:jc w:val="left"/><w:spacing w:before="0" w:after="30"/></w:pPr>
             <w:r>
-              <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : ''}<w:sz w:val="${idx === 0 ? docTableHp : docTableSubHp}"/><w:szCs w:val="${idx === 0 ? docTableHp : docTableSubHp}"/></w:rPr>
+              <w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${idx === 0 ? '<w:b/>' : '<w:color w:val="475569"/>'}<w:sz w:val="${idx === 0 ? docTableHp : docTableSubHp}"/><w:szCs w:val="${idx === 0 ? docTableHp : docTableSubHp}"/></w:rPr>
               <w:t xml:space="preserve">${escapeXml(line)}</w:t>
             </w:r>
           </w:p>
         `).join('');
       };
 
-      const tableCellXml = (widthDxa, innerXml, alignDir = 'left', vAlign = 'top', gridSpan = 1, padV = 120) => `
+      const tableCellXml = (widthTwips, innerXml, alignDir = 'left', vAlign = 'top', gridSpan = 1, padTwips = 110) => `
         <w:tc>
           <w:tcPr>
-            <w:tcW w:w="${widthDxa}" w:type="dxa"/>
+            <w:tcW w:w="${widthTwips}" w:type="dxa"/>
             ${gridSpan > 1 ? `<w:gridSpan w:val="${gridSpan}"/>` : ''}
-            <w:tcMar>
-              <w:top w:w="${padV}" w:type="dxa"/>
-              <w:bottom w:w="${padV}" w:type="dxa"/>
-              <w:left w:w="160" w:type="dxa"/>
-              <w:right w:w="160" w:type="dxa"/>
-            </w:tcMar>
             <w:vAlign w:val="${vAlign}"/>
+            <w:tcMar>
+              <w:top w:w="${padTwips}" w:type="dxa"/>
+              <w:bottom w:w="${padTwips}" w:type="dxa"/>
+              <w:left w:w="150" w:type="dxa"/>
+              <w:right w:w="150" w:type="dxa"/>
+            </w:tcMar>
           </w:tcPr>
           ${innerXml}
         </w:tc>
       `;
 
-      const borderlessMetaRowXml = (labelText, valueParagraphXml) => `
+      const borderlessMetaRowXml = (labelText, valueCellContentXml) => `
         <w:tr>
           <w:tc>
             <w:tcPr>
@@ -6988,8 +7484,84 @@
               <w:tcW w:w="${docRightValW}" w:type="dxa"/>
               <w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="${docRowAfterTwips}" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar>
             </w:tcPr>
-            ${valueParagraphXml}
+            ${valueCellContentXml}
           </w:tc>
+        </w:tr>
+      `;
+
+      const showHsn = shouldShowHsnSacColumn(inv);
+      const colSrW = showHsn ? 950 : 1000;
+      const colDescW = showHsn ? 5050 : 6400;
+      const colHsnW = 1450;
+      const colAmtW = showHsn ? 2350 : 2400;
+      const summarySpan = showHsn ? 3 : 2;
+      const summaryLabelW = showHsn ? (colSrW + colDescW + colHsnW) : (colSrW + colDescW);
+
+      const itemsRowsXml = (inv.items || []).map((item, idx) => `
+        <w:tr>
+          ${tableCellXml(colSrW, singleLineCellP(`${idx + 1}.`, false, 'center', docTableHp), 'center', 'top', 1, 140)}
+          ${tableCellXml(colDescW, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
+          ${showHsn ? tableCellXml(colHsnW, singleLineCellP(item.hsnSac || '', false, 'center', docTableHp), 'center', 'top', 1, 140) : ''}
+          ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', docTableHp), 'center', 'top', 1, 140)}
+        </w:tr>
+      `).join('');
+
+      let summaryRowsXml = '';
+      if (totals.shouldShowGrossTotalRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP(labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel, true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.itemsSubtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.discountAmount > 0) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP(totals.discountDisplayLabel, true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(`-${formatMoney(totals.discountAmount, inv.currency)}`, true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.calcOpts.showTaxableRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP('Taxable Amount', true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      if (totals.effectiveGstMode === 'IGST') {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP(`IGST @ ${formatGstPercent(totals.gstRate)}%`, true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      } else if (totals.effectiveGstMode === 'CGST_SGST') {
+        const halfPctLabel = formatGstPercent(totals.halfGstRate);
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP(`CGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP(`SGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      } else if (totals.calcOpts.showZeroGstRow) {
+        summaryRowsXml += `
+          <w:tr>
+            ${tableCellXml(summaryLabelW, singleLineCellP('GST @ 0%', true, 'center', docTableHp), 'center', 'center', summarySpan, 110)}
+            ${tableCellXml(colAmtW, singleLineCellP(formatMoney(0, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
+          </w:tr>
+        `;
+      }
+      summaryRowsXml += `
+        <w:tr>
+          ${tableCellXml(summaryLabelW, singleLineCellP('Total Amount', true, 'center', docTotalHp), 'center', 'center', summarySpan, 150)}
+          ${tableCellXml(colAmtW, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', docTotalHp), 'center', 'center', 1, 150)}
         </w:tr>
       `;
 
@@ -7099,73 +7671,6 @@
         sectPrHeaderFooterRefs += '<w:footerReference w:type="default" r:id="rIdFtr1"/>';
       }
 
-      const itemsRowsXml = (inv.items || []).map((item, idx) => `
-        <w:tr>
-          ${tableCellXml(1000, singleLineCellP(`${idx + 1}.`, false, 'center', docTableHp), 'center', 'top', 1, 140)}
-          ${tableCellXml(6400, descriptionParagraphsXml(item.description), 'left', 'top', 1, 140)}
-          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.lineAmounts[idx], inv.currency), true, 'center', docTableHp), 'center', 'top', 1, 140)}
-        </w:tr>
-      `).join('');
-
-      let summaryRowsXml = '';
-      if (totals.shouldShowGrossTotalRow) {
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP(labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel, true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.itemsSubtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      }
-      if (totals.discountAmount > 0) {
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP(totals.discountDisplayLabel, true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(`-${formatMoney(totals.discountAmount, inv.currency)}`, true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      }
-      if (totals.calcOpts.showTaxableRow) {
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP('Taxable Amount', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.subtotal, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      }
-      if (totals.effectiveGstMode === 'IGST') {
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP(`IGST @ ${formatGstPercent(totals.gstRate)}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.igst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      } else if (totals.effectiveGstMode === 'CGST_SGST') {
-        const halfPctLabel = formatGstPercent(totals.halfGstRate);
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP(`CGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.cgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP(`SGST @ ${halfPctLabel}%`, true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(totals.sgst, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      } else if (totals.calcOpts.showZeroGstRow) {
-        summaryRowsXml += `
-          <w:tr>
-            ${tableCellXml(7400, singleLineCellP('GST @ 0%', true, 'center', docTableHp), 'center', 'center', 2, 110)}
-            ${tableCellXml(2400, singleLineCellP(formatMoney(0, inv.currency), true, 'center', docTableHp), 'center', 'center', 1, 110)}
-          </w:tr>
-        `;
-      }
-      summaryRowsXml += `
-        <w:tr>
-          ${tableCellXml(7400, singleLineCellP('Total Amount', true, 'center', docTotalHp), 'center', 'center', 2, 150)}
-          ${tableCellXml(2400, singleLineCellP(formatMoney(totals.grandTotal, inv.currency), true, 'center', docTotalHp), 'center', 'center', 1, 150)}
-        </w:tr>
-      `;
-
       const topGapTwips = Math.max(0, ((Number(align.headerToTitleGap) || 0) + (Number(align.mainTopGap) || 0)) * 15);
       const docTaxPrefix = getMappedFieldPrefix('clientTaxId');
       const docEmailPrefix = getMappedFieldPrefix('clientEmail');
@@ -7241,9 +7746,10 @@
                 </w:tblBorders>
               </w:tblPr>
               <w:tr>
-                ${tableCellXml(1000, multilineParagraphsXml('Sr.\nNo.', true, docTableHp), 'center', 'center')}
-                ${tableCellXml(6400, singleLineCellP('Description', true, 'center', docTableHp), 'center', 'center')}
-                ${tableCellXml(2400, singleLineCellP(amountHeaderLabel, true, 'center', docTableHp), 'center', 'center')}
+                ${tableCellXml(colSrW, multilineParagraphsXml('Sr.\nNo.', true, docTableHp), 'center', 'center')}
+                ${tableCellXml(colDescW, singleLineCellP('Description', true, 'center', docTableHp), 'center', 'center')}
+                ${showHsn ? tableCellXml(colHsnW, singleLineCellP('HSN / SAC', true, 'center', docTableHp), 'center', 'center') : ''}
+                ${tableCellXml(colAmtW, singleLineCellP(amountHeaderLabel, true, 'center', docTableHp), 'center', 'center')}
               </w:tr>
               ${itemsRowsXml}
               ${summaryRowsXml}
@@ -8908,7 +9414,7 @@
       container.querySelectorAll('button[data-search-cat]').forEach(btn => {
         const isSelected = btn.getAttribute('data-search-cat') === globalSearchCategory;
         btn.className = isSelected
-          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-800 text-white transition whitespace-nowrap'
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#f3f3f3] text-neutral-800 ring-1 ring-neutral-300/80 transition whitespace-nowrap'
           : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-neutral-600 hover:bg-neutral-200/70 transition whitespace-nowrap';
       });
     }
@@ -9236,11 +9742,11 @@
 
         const isActive = idx === globalSearchActiveIndex;
         const rowCls = isActive
-          ? 'bg-neutral-800 text-white'
+          ? 'bg-[#f3f3f3] text-neutral-900'
           : 'text-neutral-800 hover:bg-neutral-100';
-        const subCls = isActive ? 'text-neutral-300' : 'text-neutral-500';
+        const subCls = isActive ? 'text-neutral-600' : 'text-neutral-500';
         const badgeCls = isActive
-          ? 'bg-white/15 text-white border border-white/20'
+          ? 'bg-white text-neutral-700 border border-neutral-200'
           : 'bg-neutral-100 text-neutral-600 border border-neutral-200/80';
 
         html += `
@@ -9298,7 +9804,7 @@
       if (!container) return;
 
       const styles = {
-        success: 'bg-neutral-800 text-white border border-neutral-700',
+        success: 'bg-[#f3f3f3] text-neutral-800 border border-neutral-300',
         info: 'bg-white text-neutral-800 border border-neutral-300',
         error: 'bg-rose-600 text-white border border-rose-700'
       };
@@ -9398,7 +9904,9 @@
         'logout': '<path d="M15 20h-4c-3.771 0-5.657 0-6.828-1.172S3 15.771 3 12s0-5.657 1.172-6.828S7.229 4 11 4h4"/><path d="M10 12h11m0 0l-3.5-3.5M21 12l-3.5 3.5"/>',
         'restore-from-trash-outline': '<path d="M20.5 7v6c0 3.771 0 5.657-1.172 6.828S16.271 21 12.5 21h-1c-3.771 0-5.657 0-6.828-1.172S3.5 16.771 3.5 13V7"/><rect x="2" y="3" width="20" height="4" rx="1.5"/><path d="M12 17v-6m0 0l-2.5 2.5M12 11l2.5 2.5"/>',
         'delete-forever-outline': '<path d="M20.5 6h-17"/><path d="M18.833 8.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9"/><path d="M14 11.5l-4 4m0-4l4 4"/><path d="M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6"/>',
-        'folder-zip-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M12 2v3m0 3v1.5m0 3V14"/><rect x="10" y="14" width="4" height="4.5" rx="1.2"/>'
+        'folder-zip-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M12 2v3m0 3v1.5m0 3V14"/><rect x="10" y="14" width="4" height="4.5" rx="1.2"/>',
+        'calendar-month-outline': '<path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12v2c0 3.771 0 5.657-1.172 6.828S17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172S2 17.771 2 14z"/><path d="M7 4V2.5M17 4V2.5M2.5 9h19"/><circle cx="8.5" cy="14" r=".75" fill="currentColor"/><circle cx="12" cy="14" r=".75" fill="currentColor"/><circle cx="15.5" cy="14" r=".75" fill="currentColor"/><circle cx="8.5" cy="17.5" r=".75" fill="currentColor"/><circle cx="12" cy="17.5" r=".75" fill="currentColor"/>',
+        'settings-outline': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33a1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>'
       };
 
       function applySolarIcon(el) {
