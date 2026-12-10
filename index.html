@@ -380,37 +380,47 @@
     .invoice-bordered-table th {
       font-weight: 700;
       text-align: center;
-      vertical-align: middle;
-      color: #0f172a;
-      background-color: #ffffff;
-      padding: 12px 16px;
     }
 
-    .invoice-bordered-table tr.summary-row td {
-      padding: 10px 16px;
-      vertical-align: middle;
+    /* Custom Auto-Hiding Scrollbars with Smooth Opacity Fade */
+    @property --sb-thumb {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: rgba(212, 212, 216, 0);
     }
 
-    .invoice-bordered-table tr.total-row td {
-      padding: 14px 16px;
-      vertical-align: middle;
-      font-size: 15px;
+    * {
+      --sb-thumb: rgba(212, 212, 216, 0);
+      scrollbar-width: thin;
+      scrollbar-color: var(--sb-thumb) transparent;
+      transition: --sb-thumb 0.45s ease;
     }
 
-    /* Custom Scrollbars */
+    *.is-scrolling {
+      --sb-thumb: rgba(212, 212, 216, 1);
+      transition: --sb-thumb 0.14s ease;
+    }
+
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
     }
+
     ::-webkit-scrollbar-track {
-      background: #ffffff;
+      background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
-      background: #d4d4d8;
+      background-color: var(--sb-thumb);
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
-      background: #303030;
+      background-color: #71717a;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent;
     }
 
     /* ==========================================================================
@@ -9804,35 +9814,76 @@
       if (!container) return;
 
       const styles = {
-        success: 'bg-[#f3f3f3] text-neutral-800 border border-neutral-300',
-        info: 'bg-white text-neutral-800 border border-neutral-300',
-        error: 'bg-rose-600 text-white border border-rose-700'
+        success: 'bg-[#f3f3f3] text-neutral-900 border-neutral-300',
+        error: 'bg-rose-600 text-white border-rose-700',
+        info: 'bg-white text-neutral-800 border-neutral-200'
       };
 
       const toast = document.createElement('div');
-      toast.className = `anim-toast-enter pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-lg max-w-sm ${styles[type] || styles.success}`;
-      toast.textContent = String(message || '');
+      toast.className = `anim-toast-enter pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2 ${styles[type] || styles.success}`;
+      toast.textContent = message;
       container.appendChild(toast);
 
       setTimeout(() => {
-        toast.style.transition = 'opacity 0.24s ease, transform 0.24s ease';
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
         toast.style.opacity = '0';
-        toast.style.transform = 'translateX(14px)';
-        setTimeout(() => {
-          if (toast.parentNode) toast.parentNode.removeChild(toast);
-        }, 250);
-      }, 3100);
+        toast.style.transform = 'translateX(12px)';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target && e.target.isContentEditable) {
-        e.preventDefault();
-        e.target.blur();
-      }
-    });
 
     function initWorkspaceApp() {
       const state = ensureWorkspaceState();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && e.target.isContentEditable && e.key === 'Enter') {
+          e.preventDefault();
+          e.target.blur();
+        }
+      });
+
+      // Auto-hide custom scrollbars after scrolling finishes, and reveal on scrollbar edge hover
+      const scrollHideTimers = new WeakMap();
+      const showScrollbarTemporarily = (el, delayMs = 850) => {
+        if (!el || !el.classList) return;
+        el.classList.add('is-scrolling');
+        const prevTimer = scrollHideTimers.get(el);
+        if (prevTimer) clearTimeout(prevTimer);
+        scrollHideTimers.set(el, setTimeout(() => {
+          el.classList.remove('is-scrolling');
+        }, delayMs));
+      };
+
+      document.addEventListener('scroll', (e) => {
+        const target = e.target === document ? document.documentElement : e.target;
+        showScrollbarTemporarily(target, 850);
+      }, true);
+
+      document.addEventListener('mousemove', (e) => {
+        const edgeThreshold = 18;
+        let el = e.target && e.target.nodeType === 1 ? e.target : document.documentElement;
+        while (el && el !== document) {
+          const isRoot = el === document.documentElement || el === document.body;
+          const canScrollY = isRoot
+            ? document.documentElement.scrollHeight > window.innerHeight + 1
+            : (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY));
+          const canScrollX = isRoot
+            ? document.documentElement.scrollWidth > window.innerWidth + 1
+            : (el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX));
+
+          if (canScrollY || canScrollX) {
+            const rect = isRoot
+              ? { right: window.innerWidth, bottom: window.innerHeight }
+              : el.getBoundingClientRect();
+            const nearRight = canScrollY && (rect.right - e.clientX) >= -2 && (rect.right - e.clientX) <= edgeThreshold;
+            const nearBottom = canScrollX && (rect.bottom - e.clientY) >= -2 && (rect.bottom - e.clientY) <= edgeThreshold;
+            if (nearRight || nearBottom) {
+              showScrollbarTemporarily(isRoot ? document.documentElement : el, 1000);
+            }
+          }
+          el = el.parentElement;
+        }
+      }, { passive: true });
 
       // Update search shortcut badge for macOS vs Windows/Linux
       const kbdHint = document.getElementById('global-search-kbd-hint');
