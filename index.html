@@ -65,7 +65,7 @@
       font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
     }
 
-    /* Native Inline Lucide Icon Container */
+    /* Native Inline Solar Linear Icon Container */
     iconify-icon {
       display: inline-flex;
       align-items: center;
@@ -96,9 +96,15 @@
       border: 0;
       border-bottom: 1px solid #d4d4d8;
       border-radius: 0;
-      padding: 0.48rem 0;
+      padding: 0.45rem 0;
+      line-height: 1.4;
       color: #303030;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ui-underline-input,
+    .ui-underline-select {
+      min-height: 2.25rem;
     }
 
     .ui-underline-input:focus,
@@ -139,12 +145,14 @@
     .ui-select-trigger,
     .ui-date-trigger {
       width: 100%;
+      min-height: 2.25rem;
       background-color: transparent;
       background-image: none;
       border: 0;
       border-bottom: 1px solid #d4d4d8;
       border-radius: 0;
-      padding: 0.48rem 0;
+      padding: 0.45rem 0;
+      line-height: 1.4;
       color: #303030;
       display: flex;
       align-items: center;
@@ -328,7 +336,7 @@
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
     }
 
@@ -561,12 +569,19 @@
 
     /* Interactive Card Fluid Hover Elevation */
     .ui-interactive-card {
+      position: relative;
+      z-index: 1;
       transition: border-color 0.22s ease, box-shadow 0.28s var(--fluid-ease), transform 0.24s var(--fluid-ease), background-color 0.22s ease;
     }
 
     .ui-interactive-card:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.1), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    .ui-interactive-card.has-open-menu {
+      z-index: 50 !important;
+      transform: none !important;
     }
 
     /* Respect OS Reduced Motion Preference */
@@ -644,7 +659,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-y-hidden lg:overflow-x-auto flex flex-col">
+<body class="min-h-screen xl:h-screen xl:overflow-hidden overflow-x-hidden flex flex-col">
 
   <!-- Toast Container -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -657,7 +672,7 @@
         <div class="relative shrink-0">
           <button type="button" id="brand-logo-box" onclick="triggerBrandLogoUpload()"
             title="Click to upload website logo &amp; browser tab icon"
-            class="group relative w-7 h-7 rounded-lg bg-neutral-800 text-white flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden cursor-pointer ring-offset-1 hover:ring-2 hover:ring-neutral-400 transition">
+            class="group relative w-8 h-8 rounded-lg bg-neutral-800 text-white flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden cursor-pointer ring-offset-1 hover:ring-2 hover:ring-neutral-400 transition">
             <img id="brand-logo-img" alt="Website Logo" class="hidden w-full h-full object-contain bg-white p-0.5" />
             <span id="brand-logo-letter">I</span>
             <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition-opacity">
@@ -673,11 +688,11 @@
             oninput="syncBrandText('title', this.innerText, false)"
             onblur="syncBrandText('title', this.innerText, true)"
             title="Click to edit website title"
-            class="text-sm font-bold tracking-tight text-neutral-800 truncate max-w-[150px] sm:max-w-[210px] px-1 -mx-1 py-0.5 rounded hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none">Invoice Generator Workspace</h1>
+            class="text-sm font-bold leading-tight tracking-tight text-neutral-800 truncate max-w-[155px] sm:max-w-[215px] px-1.5 -mx-1 py-1 rounded-md hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none">Invoice Generator Workspace</h1>
           <button type="button" onclick="openBrandEditModal()"
             title="Customize website logo, browser icon &amp; title"
             aria-label="Customize website logo and title"
-            class="p-1 rounded-md text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
+            class="w-7 h-7 inline-flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
             <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
           </button>
         </div>
@@ -686,35 +701,35 @@
       <!-- 2. Global Search Bar Trigger (Ctrl+K / Cmd+K) -->
       <button type="button" id="global-search-trigger-btn" onclick="openGlobalSearchModal()"
         title="Search invoices, clients, months &amp; settings (Ctrl+K)"
-        class="order-3 xl:order-2 w-full sm:flex-1 sm:min-w-[140px] sm:max-w-xs xl:max-w-sm px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300 text-neutral-500 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
+        class="order-3 xl:order-2 h-8 w-full sm:flex-1 sm:min-w-[150px] sm:max-w-xs xl:max-w-sm px-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300 text-neutral-500 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
         <span class="inline-flex items-center gap-2 min-w-0">
-          <iconify-icon icon="material-symbols-rounded:search" width="15" height="15" class="text-neutral-500 shrink-0"></iconify-icon>
+          <iconify-icon icon="material-symbols-rounded:search" width="14" height="14" class="text-neutral-500 shrink-0"></iconify-icon>
           <span class="truncate">Search invoices, clients, settings...</span>
         </span>
-        <kbd id="global-search-kbd-hint" class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded border border-neutral-200 bg-white text-[10px] font-semibold text-neutral-500 shrink-0">Ctrl K</kbd>
+        <kbd id="global-search-kbd-hint" class="hidden md:inline-flex items-center justify-center h-5 px-1.5 rounded border border-neutral-200 bg-white text-[10px] font-semibold text-neutral-500 shrink-0">Ctrl K</kbd>
       </button>
 
-      <!-- 3. Adaptive Wrapping Action Controls (Grouped Google Material Rounded Menus) -->
+      <!-- 3. Adaptive Wrapping Action Controls (Uniform 32px Height & Aligned Icons) -->
       <div class="order-2 xl:order-3 flex flex-wrap items-center justify-start sm:justify-end gap-1.5 min-w-0">
         <!-- Undo / Redo + Preview Eye Toggle -->
-        <div class="inline-flex items-center rounded-lg border border-neutral-200 bg-white divide-x divide-neutral-200 shrink-0">
+        <div class="inline-flex items-center h-8 rounded-lg border border-neutral-200 bg-white divide-x divide-neutral-200 shrink-0 overflow-hidden">
           <button type="button" id="btn-undo-action" onclick="undoWorkspaceChange()" disabled
             title="Undo last change (Ctrl+Z)"
             aria-label="Undo last change"
-            class="inline-flex items-center justify-center p-1.5 rounded-l-lg text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition">
-            <iconify-icon icon="material-symbols-rounded:undo" width="16" height="16"></iconify-icon>
+            class="w-8 h-full inline-flex items-center justify-center text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition">
+            <iconify-icon icon="material-symbols-rounded:undo" width="15" height="15"></iconify-icon>
           </button>
           <button type="button" id="btn-redo-action" onclick="redoWorkspaceChange()" disabled
             title="Redo change (Ctrl+Y)"
             aria-label="Redo change"
-            class="inline-flex items-center justify-center p-1.5 text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition">
-            <iconify-icon icon="material-symbols-rounded:redo" width="16" height="16"></iconify-icon>
+            class="w-8 h-full inline-flex items-center justify-center text-neutral-800 hover:bg-neutral-50 disabled:opacity-35 disabled:pointer-events-none transition">
+            <iconify-icon icon="material-symbols-rounded:redo" width="15" height="15"></iconify-icon>
           </button>
           <button type="button" id="btn-toggle-preview" onclick="togglePreviewVisibility()"
             title="Hide Live A4 Preview"
             aria-label="Hide Live A4 Preview"
-            class="inline-flex items-center justify-center p-1.5 rounded-r-lg text-neutral-800 hover:bg-neutral-50 transition">
-            <iconify-icon id="preview-toggle-icon" icon="material-symbols-rounded:visibility-outline" width="16" height="16"></iconify-icon>
+            class="w-8 h-full inline-flex items-center justify-center text-neutral-800 hover:bg-neutral-50 transition">
+            <iconify-icon id="preview-toggle-icon" icon="material-symbols-rounded:visibility-outline" width="15" height="15"></iconify-icon>
             <span id="preview-toggle-label" class="sr-only">Hide Preview</span>
           </button>
         </div>
@@ -723,8 +738,8 @@
         <button type="button" id="drive-header-status-btn" onclick="handleHeaderDriveButtonClick()"
           title="Google Drive Auto-Sync"
           aria-label="Connect Drive"
-          class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-          <span id="drive-header-dot" class="w-2 h-2 rounded-full bg-neutral-400"></span>
+          class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+          <span id="drive-header-dot" class="w-2 h-2 rounded-full bg-neutral-400 shrink-0"></span>
           <span id="drive-header-label" class="hidden sm:inline">Connect Drive</span>
         </button>
 
@@ -733,8 +748,8 @@
           <button type="button" id="btn-header-draft-menu" onclick="toggleHeaderActionMenu('header-draft-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="New Draft &amp; Month Copy Options"
-            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-            <iconify-icon icon="material-symbols-rounded:note-add-outline" width="16" height="16"></iconify-icon>
+            class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+            <iconify-icon icon="material-symbols-rounded:note-add-outline" width="15" height="15"></iconify-icon>
             <span class="hidden md:inline">Draft</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
@@ -742,7 +757,7 @@
             class="hidden absolute right-0 top-full mt-1.5 w-56 bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 z-50 space-y-0.5">
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); createBlankInvoice();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:note-add-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:note-add-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>New Blank Invoice</div>
                 <div class="text-[10px] font-normal text-neutral-500">Clear editor for a fresh draft</div>
@@ -750,7 +765,7 @@
             </button>
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); copyCurrentInvoiceToNextMonth();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Copy to Next Month</div>
                 <div class="text-[10px] font-normal text-neutral-500">Advance date, number &amp; days</div>
@@ -764,8 +779,8 @@
           <button type="button" id="btn-header-save-menu" onclick="toggleHeaderActionMenu('header-save-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="Save Invoice Options"
-            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold shrink-0 bg-neutral-800 hover:bg-neutral-700 text-white transition">
-            <iconify-icon icon="material-symbols-rounded:save-outline" width="16" height="16"></iconify-icon>
+            class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 bg-neutral-800 hover:bg-neutral-700 text-white transition">
+            <iconify-icon icon="material-symbols-rounded:save-outline" width="15" height="15"></iconify-icon>
             <span class="hidden sm:inline">Save</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="opacity-80"></iconify-icon>
           </button>
@@ -773,7 +788,7 @@
             class="hidden absolute right-0 top-full mt-1.5 w-52 bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 z-50 space-y-0.5">
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); saveToExistingInvoice();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:save-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:save-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Save to Existing</div>
                 <div class="text-[10px] font-normal text-neutral-500">Update loaded or saved record</div>
@@ -781,7 +796,7 @@
             </button>
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); openSaveAsNewModal();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:save-as-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:save-as-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Save as New</div>
                 <div class="text-[10px] font-normal text-neutral-500">Create new monthly entry</div>
@@ -795,8 +810,8 @@
           <button type="button" id="btn-header-export-menu" onclick="toggleHeaderActionMenu('header-export-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="Download &amp; Print Options"
-            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
-            <iconify-icon icon="material-symbols-rounded:download" width="16" height="16"></iconify-icon>
+            class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+            <iconify-icon icon="material-symbols-rounded:download" width="15" height="15"></iconify-icon>
             <span class="hidden sm:inline">Export</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
@@ -804,7 +819,7 @@
             class="hidden absolute right-0 top-full mt-1.5 w-52 bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 z-50 space-y-0.5">
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); exportInvoiceAsDOC();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:description-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:description-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Download as DOC</div>
                 <div class="text-[10px] font-normal text-neutral-500">Editable Word (.docx)</div>
@@ -812,7 +827,7 @@
             </button>
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); exportInvoiceAsPDF();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:picture-as-pdf-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:picture-as-pdf-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Download as PDF</div>
                 <div class="text-[10px] font-normal text-neutral-500">A4 portrait PDF document</div>
@@ -821,7 +836,7 @@
             <div class="my-1 border-t border-neutral-100"></div>
             <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); triggerPrintA4();"
               class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2.5 text-left transition">
-              <iconify-icon icon="material-symbols-rounded:print-outline" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+              <iconify-icon icon="material-symbols-rounded:print-outline" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
               <div class="min-w-0">
                 <div>Print A4</div>
                 <div class="text-[10px] font-normal text-neutral-500">System print dialog</div>
@@ -834,18 +849,18 @@
 
     <!-- 4-Section Navigation Tabs -->
     <div id="workspace-tabs-bar" class="relative max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
-      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')" class="py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
+      <button type="button" id="tab-btn-invoice" onclick="switchTab('invoice')" class="h-10 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         1. Invoice &amp; Items
       </button>
-      <button type="button" id="tab-btn-clients" onclick="switchTab('clients')" class="py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
+      <button type="button" id="tab-btn-clients" onclick="switchTab('clients')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         <span>2. Clients</span>
-        <span id="tab-clients-bin-pill" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700"></span>
+        <span id="tab-clients-bin-pill" class="hidden inline-flex items-center justify-center h-4 px-1.5 text-[10px] leading-none font-bold rounded-full bg-rose-100 text-rose-700"></span>
       </button>
-      <button type="button" id="tab-btn-months" onclick="switchTab('months')" class="py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
+      <button type="button" id="tab-btn-months" onclick="switchTab('months')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         <span>3. Month-wise Invoices</span>
-        <span id="tab-bin-pill" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700"></span>
+        <span id="tab-bin-pill" class="hidden inline-flex items-center justify-center h-4 px-1.5 text-[10px] leading-none font-bold rounded-full bg-rose-100 text-rose-700"></span>
       </button>
-      <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')" class="py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
+      <button type="button" id="tab-btn-letterhead" onclick="switchTab('letterhead')" class="h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5">
         4. Letterhead &amp; Drive
       </button>
       <span id="tab-active-indicator" class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full opacity-0" style="width: 0; transform: translateX(0px);"></span>
@@ -866,16 +881,16 @@
           <!-- Client & Preset Section (Minimal Open Layout) -->
           <div class="pb-6 border-b border-neutral-200 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
                 <h2 id="form-title-cardTitle" contenteditable="true" oninput="syncFormTitle('cardTitle', this.innerText)" onblur="syncFormTitle('cardTitle', this.innerText)" title="Click to rename title" class="text-[15px] font-bold text-neutral-800 px-1 -mx-1 py-0.5">Client &amp; Invoice Details</h2>
-                <span id="invoice-record-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50/80 text-amber-800 border border-amber-300/80">Unsaved Draft</span>
+                <span id="invoice-record-status-badge" class="h-6 inline-flex items-center text-[11px] font-semibold px-2.5 rounded-full bg-amber-50/80 text-amber-800 border border-amber-300/80">Unsaved Draft</span>
               </div>
               <!-- Merged Client Presets & Form Titles Dropdown -->
               <div class="relative inline-block" data-header-menu-group="invoice-details-tools">
                 <button type="button" id="btn-invoice-details-tools" onclick="toggleHeaderActionMenu('invoice-details-tools-menu', this)"
                   aria-haspopup="menu" aria-expanded="false"
                   title="Manage Client Presets &amp; Form Titles"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:group-outline" width="15" height="15"></iconify-icon>
                   <span>Client &amp; Titles</span>
                   <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
@@ -1009,7 +1024,7 @@
                 <h2 class="text-[15px] font-bold text-neutral-800">Line Items &amp; Proration</h2>
                 <p class="text-xs text-neutral-500 mt-0.5">Monthly proration, hourly billing, or fixed amounts</p>
               </div>
-              <button type="button" onclick="addLineItem()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white shadow-xs transition">
+              <button type="button" onclick="addLineItem()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white shadow-xs transition">
                 <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="15" height="15"></iconify-icon>
                 <span>Add Line Item</span>
               </button>
@@ -1112,11 +1127,11 @@
               <p class="text-xs text-neutral-500 mt-0.5">Click any client to expand saved invoices, or load billing presets</p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="toggleClientsBinView()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+              <button type="button" onclick="toggleClientsBinView()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                 <iconify-icon icon="material-symbols-rounded:delete-outline" width="15" height="15"></iconify-icon>
                 <span id="clients-bin-btn-label">Client Bin (0)</span>
               </button>
-              <button type="button" onclick="openClientModal(false)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+              <button type="button" onclick="openClientModal(false)" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                 <iconify-icon icon="material-symbols-rounded:person-add-outline" width="15" height="15"></iconify-icon>
                 <span>Add New Client</span>
               </button>
@@ -1137,7 +1152,7 @@
               <h2 class="text-[15px] font-bold text-neutral-800">Month-wise Invoices Ledger</h2>
               <p class="text-xs text-neutral-500 mt-0.5">Click any month to expand its invoices, or 1-click Copy Month → Next</p>
             </div>
-            <button type="button" onclick="toggleMonthsBinView()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+            <button type="button" onclick="toggleMonthsBinView()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
               <iconify-icon icon="material-symbols-rounded:delete-outline" width="15" height="15"></iconify-icon>
               <span id="months-bin-btn-label">Invoice Bin (0)</span>
             </button>
@@ -1160,12 +1175,12 @@
                 <p class="text-xs text-neutral-500 mt-0.5">Click the logo or title in the top bar directly, or customize and reset them here</p>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="clearLetterheadImage('siteLogo')" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline">
+                <button type="button" onclick="clearLetterheadImage('siteLogo')" class="inline-flex items-center gap-1 text-xs font-semibold leading-none text-rose-600 hover:underline">
                   <iconify-icon icon="material-symbols-rounded:delete-outline" width="13" height="13"></iconify-icon>
                   <span>Reset Logo</span>
                 </button>
                 <span class="text-neutral-300">|</span>
-                <button type="button" onclick="resetBrandDefaults()" class="inline-flex items-center gap-1 text-xs font-semibold text-neutral-600 hover:text-neutral-800 hover:underline">
+                <button type="button" onclick="resetBrandDefaults()" class="inline-flex items-center gap-1 text-xs font-semibold leading-none text-neutral-600 hover:text-neutral-800 hover:underline">
                   <iconify-icon icon="material-symbols-rounded:restart-alt" width="13" height="13"></iconify-icon>
                   <span>Reset Name</span>
                 </button>
@@ -1182,8 +1197,8 @@
                   <p id="site-logo-upload-status" class="text-[11px] text-neutral-500">Using default dark grey icon</p>
                 </div>
               </div>
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
-                <iconify-icon icon="material-symbols-rounded:upload" width="15" height="15"></iconify-icon>
+              <label class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
+                <iconify-icon icon="material-symbols-rounded:upload" width="14" height="14"></iconify-icon>
                 <span>Upload Website Logo</span>
                 <input type="file" accept="image/png,image/jpeg,image/svg+xml,image/x-icon,image/webp" onchange="handleLetterheadUpload(event, 'siteLogo')" class="hidden" />
               </label>
@@ -1210,15 +1225,15 @@
               <div class="p-3.5 rounded-xl border border-neutral-200 bg-white space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="font-bold text-neutral-800">Header Banner</span>
-                  <button type="button" onclick="clearLetterheadImage('headerImg')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:underline">
+                  <button type="button" onclick="clearLetterheadImage('headerImg')" class="inline-flex items-center gap-1 text-[11px] font-semibold leading-none text-rose-600 hover:underline">
                     <iconify-icon icon="material-symbols-rounded:delete-outline" width="13" height="13"></iconify-icon>
                     <span>Remove</span>
                   </button>
                 </div>
                 <p id="header-upload-status" class="text-[11px] text-neutral-500">No header image uploaded</p>
                 <img id="header-thumb-preview" alt="Header Thumbnail" class="hidden max-h-14 w-auto rounded border border-neutral-200 bg-white p-1">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
-                  <iconify-icon icon="material-symbols-rounded:upload" width="15" height="15"></iconify-icon>
+                <label class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
+                  <iconify-icon icon="material-symbols-rounded:upload" width="14" height="14"></iconify-icon>
                   <span>Upload Header Image</span>
                   <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'headerImg')" class="hidden">
                 </label>
@@ -1226,15 +1241,15 @@
               <div class="p-3.5 rounded-xl border border-neutral-200 bg-white space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="font-bold text-neutral-800">Footer Banner</span>
-                  <button type="button" onclick="clearLetterheadImage('footerImg')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:underline">
+                  <button type="button" onclick="clearLetterheadImage('footerImg')" class="inline-flex items-center gap-1 text-[11px] font-semibold leading-none text-rose-600 hover:underline">
                     <iconify-icon icon="material-symbols-rounded:delete-outline" width="13" height="13"></iconify-icon>
                     <span>Remove</span>
                   </button>
                 </div>
                 <p id="footer-upload-status" class="text-[11px] text-neutral-500">No footer image uploaded</p>
                 <img id="footer-thumb-preview" alt="Footer Thumbnail" class="hidden max-h-14 w-auto rounded border border-neutral-200 bg-white p-1">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
-                  <iconify-icon icon="material-symbols-rounded:upload" width="15" height="15"></iconify-icon>
+                <label class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 font-semibold text-neutral-800 cursor-pointer transition">
+                  <iconify-icon icon="material-symbols-rounded:upload" width="14" height="14"></iconify-icon>
                   <span>Upload Footer Image</span>
                   <input type="file" accept="image/*" onchange="handleLetterheadUpload(event, 'footerImg')" class="hidden">
                 </label>
@@ -1249,7 +1264,7 @@
                 <h2 class="text-[15px] font-bold text-neutral-800">Invoice Font Resizer</h2>
                 <p class="text-xs text-neutral-500 mt-0.5">Scale all invoice text proportionally or fine-tune individual sections</p>
               </div>
-              <button type="button" onclick="resetFontSizes()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+              <button type="button" onclick="resetFontSizes()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                 <iconify-icon icon="material-symbols-rounded:restart-alt" width="14" height="14"></iconify-icon>
                 <span>Reset Fonts</span>
               </button>
@@ -1260,12 +1275,12 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-neutral-800">Overall Invoice Font Scale</span>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="nudgeFontScale(-5)" title="Decrease all invoice fonts by 5%" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                  <button type="button" onclick="nudgeFontScale(-5)" title="Decrease all invoice fonts by 5%" class="h-7 px-2.5 inline-flex items-center justify-center rounded-lg text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                     A−
                   </button>
-                  <input type="number" id="align-fontScale" min="65" max="160" step="1" oninput="updateAlignmentVal('fontScale', this.value)" class="w-16 rounded-lg border border-neutral-200 bg-white px-2 py-1 text-xs font-bold text-center text-neutral-800">
+                  <input type="number" id="align-fontScale" min="65" max="160" step="1" oninput="updateAlignmentVal('fontScale', this.value)" class="h-7 w-16 rounded-lg border border-neutral-200 bg-white px-2 text-xs font-bold text-center text-neutral-800">
                   <span class="text-xs font-semibold text-neutral-500">%</span>
-                  <button type="button" onclick="nudgeFontScale(5)" title="Increase all invoice fonts by 5%" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                  <button type="button" onclick="nudgeFontScale(5)" title="Increase all invoice fonts by 5%" class="h-7 px-2.5 inline-flex items-center justify-center rounded-lg text-xs font-bold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                     A+
                   </button>
                 </div>
@@ -1305,7 +1320,7 @@
                 <h2 class="text-[15px] font-bold text-neutral-800">4-Direction Manual Alignment &amp; Spacing</h2>
                 <p class="text-xs text-neutral-500 mt-0.5">Fine-tune Header, Main Content (including negative -px top gap), and Footer live</p>
               </div>
-              <button type="button" onclick="resetAlignmentDefaults()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+              <button type="button" onclick="resetAlignmentDefaults()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                 <iconify-icon icon="material-symbols-rounded:restart-alt" width="14" height="14"></iconify-icon>
                 <span>Reset Defaults</span>
               </button>
@@ -1316,10 +1331,10 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-neutral-800 uppercase tracking-wide">Header Position &amp; Size</span>
                 <div class="flex gap-1">
-                  <button type="button" onclick="nudgeAlignment('headerX', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
-                  <button type="button" onclick="nudgeAlignment('headerX', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('headerY', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
-                  <button type="button" onclick="nudgeAlignment('headerY', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
+                  <button type="button" onclick="nudgeAlignment('headerX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('headerX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('headerY', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('headerY', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1347,10 +1362,10 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-neutral-800 uppercase tracking-wide">Main Content &amp; Negative Top Gap</span>
                 <div class="flex gap-1">
-                  <button type="button" onclick="nudgeAlignment('mainX', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
-                  <button type="button" onclick="nudgeAlignment('mainX', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('mainTopGap', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑ (-px)</button>
-                  <button type="button" onclick="nudgeAlignment('mainTopGap', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓ (+px)</button>
+                  <button type="button" onclick="nudgeAlignment('mainX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('mainX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('mainTopGap', -5)" class="h-6 px-2 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑ (-px)</button>
+                  <button type="button" onclick="nudgeAlignment('mainTopGap', 5)" class="h-6 px-2 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓ (+px)</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1378,10 +1393,10 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-neutral-800 uppercase tracking-wide">Footer Position &amp; Size</span>
                 <div class="flex gap-1">
-                  <button type="button" onclick="nudgeAlignment('footerX', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
-                  <button type="button" onclick="nudgeAlignment('footerX', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('footerY', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
-                  <button type="button" onclick="nudgeAlignment('footerY', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
+                  <button type="button" onclick="nudgeAlignment('footerX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('footerX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('footerY', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('footerY', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1409,10 +1424,10 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-neutral-800 uppercase tracking-wide">Invoice No &amp; Bill To (Left Column)</span>
                 <div class="flex gap-1">
-                  <button type="button" onclick="nudgeAlignment('leftMetaX', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
-                  <button type="button" onclick="nudgeAlignment('leftMetaX', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('leftMetaY', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
-                  <button type="button" onclick="nudgeAlignment('leftMetaY', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaY', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('leftMetaY', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -1440,10 +1455,10 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-neutral-800 uppercase tracking-wide">Date, Bill From &amp; Bank (Right Column)</span>
                 <div class="flex gap-1">
-                  <button type="button" onclick="nudgeAlignment('rightMetaX', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
-                  <button type="button" onclick="nudgeAlignment('rightMetaX', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
-                  <button type="button" onclick="nudgeAlignment('rightMetaY', -5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
-                  <button type="button" onclick="nudgeAlignment('rightMetaY', 5)" class="px-2 py-0.5 text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaX', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">←</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaX', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">→</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaY', -5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↑</button>
+                  <button type="button" onclick="nudgeAlignment('rightMetaY', 5)" class="h-6 min-w-[26px] px-1.5 inline-flex items-center justify-center text-xs rounded bg-neutral-100 hover:bg-neutral-200">↓</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
@@ -1479,16 +1494,16 @@
                 <p class="text-xs text-neutral-500 mt-0.5">Add, rename, show/hide, reorder, or remove fields — hidden fields keep their saved data</p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" id="btn-show-all-company-fields" onclick="setAllCompanyFieldsVisibility(true)" title="Unhide all hidden Bill From &amp; Bank fields" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+                <button type="button" id="btn-show-all-company-fields" onclick="setAllCompanyFieldsVisibility(true)" title="Unhide all hidden Bill From &amp; Bank fields" class="hidden h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
                   <iconify-icon icon="material-symbols-rounded:visibility-outline" width="14" height="14"></iconify-icon>
                   <span>Show All</span>
                 </button>
-                <button type="button" onclick="resetDefaultCompanyFields()" title="Restore standard Bill From &amp; Bank fields" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                <button type="button" onclick="resetDefaultCompanyFields()" title="Restore standard Bill From &amp; Bank fields" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:restart-alt" width="14" height="14"></iconify-icon>
                   <span>Reset Fields</span>
                 </button>
-                <button type="button" onclick="addCompanyField()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
-                  <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="15" height="15"></iconify-icon>
+                <button type="button" onclick="addCompanyField()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="14" height="14"></iconify-icon>
                   <span>Add Field</span>
                 </button>
               </div>
@@ -1501,14 +1516,14 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-lg bg-neutral-800 text-white flex items-center justify-center shrink-0">
-                  <iconify-icon icon="material-symbols-rounded:cloud-done-outline" width="18" height="18"></iconify-icon>
+                  <iconify-icon icon="material-symbols-rounded:cloud-done-outline" width="17" height="17"></iconify-icon>
                 </div>
                 <div>
                   <h2 class="text-[15px] font-bold text-neutral-800">Google Drive Full Workspace Auto-Sync</h2>
                   <p class="text-xs text-neutral-500">Automatically backs up &amp; syncs every invoice, client, bin item, draft &amp; letterhead</p>
                 </div>
               </div>
-              <span id="drive-panel-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800">Connect Drive</span>
+              <span id="drive-panel-badge" class="h-6 inline-flex items-center text-[11px] font-semibold px-2.5 rounded-full bg-neutral-100 text-neutral-800">Connect Drive</span>
             </div>
 
             <!-- Live Full-Backup Coverage Bar -->
@@ -1528,8 +1543,8 @@
                 <input type="text" id="drive-client-id-input" oninput="handleDriveClientIdInput(this.value)" placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com" class="ui-underline-input text-xs font-mono">
               </div>
               <div class="sm:col-span-4 flex items-center gap-1.5">
-                <button type="button" id="btn-drive-connect" onclick="connectGoogleDrive(true)" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
-                  <iconify-icon icon="material-symbols-rounded:add-to-drive" width="16" height="16"></iconify-icon>
+                <button type="button" id="btn-drive-connect" onclick="connectGoogleDrive(true)" class="h-9 w-full inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  <iconify-icon icon="material-symbols-rounded:add-to-drive" width="15" height="15"></iconify-icon>
                   <span>Connect Google Drive</span>
                 </button>
               </div>
@@ -1544,7 +1559,7 @@
                   </label>
                   <p class="text-[11px] text-neutral-500">Paste the shared <code>invoice_workspace_cloud.json</code> link/ID from Account #1 so both accounts update the exact same file live.</p>
                 </div>
-                <button type="button" id="btn-copy-drive-file-id" onclick="copyActiveDriveFileId()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 transition shrink-0">
+                <button type="button" id="btn-copy-drive-file-id" onclick="copyActiveDriveFileId()" class="hidden h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-[11px] font-semibold border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-800 transition shrink-0">
                   <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="13" height="13"></iconify-icon>
                   <span>Copy File ID</span>
                 </button>
@@ -1554,7 +1569,7 @@
                   oninput="handleDriveSharedFileIdInput(this.value)"
                   placeholder="Paste Google Drive file link or File ID (e.g. 1AbC2dEfGhIjKlMnOpQrStUvWxYz...)"
                   class="ui-underline-input text-xs font-mono flex-1" />
-                <button type="button" id="btn-clear-shared-file-id" onclick="clearDriveSharedFileId()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">
+                <button type="button" id="btn-clear-shared-file-id" onclick="clearDriveSharedFileId()" class="hidden h-7 inline-flex items-center gap-1 px-2.5 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">
                   <iconify-icon icon="material-symbols-rounded:cancel-outline" width="13" height="13"></iconify-icon>
                   <span>Clear</span>
                 </button>
@@ -1571,12 +1586,12 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-2">
-              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: true })" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition inline-flex items-center gap-1.5">
-                <iconify-icon icon="material-symbols-rounded:cloud-upload-outline" width="16" height="16"></iconify-icon>
+              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'push', interactive: true })" class="h-8 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition inline-flex items-center gap-1.5">
+                <iconify-icon icon="material-symbols-rounded:cloud-upload-outline" width="15" height="15"></iconify-icon>
                 <span>Backup Now</span>
               </button>
-              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'pull', interactive: true })" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 transition inline-flex items-center gap-1.5">
-                <iconify-icon icon="material-symbols-rounded:cloud-download-outline" width="16" height="16"></iconify-icon>
+              <button type="button" onclick="syncWorkspaceWithGoogleDrive({ mode: 'pull', interactive: true })" class="h-8 px-3 rounded-lg text-xs font-semibold border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 transition inline-flex items-center gap-1.5">
+                <iconify-icon icon="material-symbols-rounded:cloud-download-outline" width="15" height="15"></iconify-icon>
                 <span>Restore from Drive</span>
               </button>
 
@@ -1584,8 +1599,8 @@
               <div class="relative inline-block" data-header-menu-group="local-backup-tools">
                 <button type="button" id="btn-local-backup-tools" onclick="toggleHeaderActionMenu('local-backup-tools-menu', this)"
                   aria-haspopup="menu" aria-expanded="false"
-                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition inline-flex items-center gap-1.5">
-                  <iconify-icon icon="material-symbols-rounded:folder-open-outline" width="16" height="16"></iconify-icon>
+                  class="h-8 px-3 rounded-lg text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition inline-flex items-center gap-1.5">
+                  <iconify-icon icon="material-symbols-rounded:folder-open-outline" width="15" height="15"></iconify-icon>
                   <span>Local File &amp; CSV</span>
                   <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
                 </button>
@@ -1610,12 +1625,12 @@
                   <div class="my-1 border-t border-neutral-100"></div>
                   <button type="button" role="menuitem" onclick="closeAllHeaderActionMenus(); downloadPortableConfiguredHtml();"
                     class="w-full px-2.5 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-2 text-left transition">
-                    <iconify-icon icon="material-symbols-rounded:html" width="16" height="16" class="text-neutral-700 shrink-0"></iconify-icon>
+                    <iconify-icon icon="material-symbols-rounded:html" width="15" height="15" class="text-neutral-700 shrink-0"></iconify-icon>
                     <span>Download Portable HTML</span>
                   </button>
                 </div>
               </div>
-              <button type="button" id="btn-drive-disconnect" onclick="disconnectGoogleDrive()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+              <button type="button" id="btn-drive-disconnect" onclick="disconnectGoogleDrive()" class="hidden h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
                 <iconify-icon icon="material-symbols-rounded:logout" width="15" height="15"></iconify-icon>
                 <span>Disconnect</span>
               </button>
@@ -1713,7 +1728,7 @@
     <div class="bg-white rounded-2xl border border-neutral-200 max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-neutral-100 pb-3">
         <h3 id="client-modal-title" class="text-base font-bold text-neutral-800">New Client &amp; Auto-Load Presets</h3>
-        <button type="button" onclick="closeClientModal()" class="text-neutral-400 hover:text-neutral-800 text-lg font-bold px-2">×</button>
+        <button type="button" onclick="closeClientModal()" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 text-lg font-bold transition">×</button>
       </div>
 
       <input type="hidden" id="modal-client-id" value="">
@@ -1809,7 +1824,7 @@
           <h3 class="text-base font-bold text-neutral-800">Overwrite an Existing Invoice</h3>
           <p class="text-xs text-neutral-500">Choose which saved invoice should be updated with your current changes</p>
         </div>
-        <button type="button" onclick="closeExistingInvoicePickerModal()" class="text-neutral-400 hover:text-neutral-800 text-lg font-bold px-2">×</button>
+        <button type="button" onclick="closeExistingInvoicePickerModal()" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 text-lg font-bold transition">×</button>
       </div>
 
       <div id="existing-invoice-picker-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
@@ -1833,7 +1848,7 @@
           <h3 class="text-base font-bold text-neutral-800">Save as New Invoice</h3>
           <p class="text-xs text-neutral-500">Confirm unique invoice number, billing month, and invoice date</p>
         </div>
-        <button type="button" onclick="closeSaveAsNewModal()" class="text-neutral-400 hover:text-neutral-800 text-lg font-bold px-2">×</button>
+        <button type="button" onclick="closeSaveAsNewModal()" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 text-lg font-bold transition">×</button>
       </div>
 
       <div class="space-y-4 text-xs">
@@ -1899,7 +1914,7 @@
           <h3 class="text-base font-bold text-neutral-800">Edit Website Logo &amp; Name</h3>
           <p class="text-xs text-neutral-500">Updates the top bar, browser tab title, and favicon</p>
         </div>
-        <button type="button" onclick="closeBrandEditModal()" class="text-neutral-400 hover:text-neutral-800 text-lg font-bold px-2">&times;</button>
+        <button type="button" onclick="closeBrandEditModal()" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 text-lg font-bold transition">&times;</button>
       </div>
 
       <div class="space-y-4 text-xs">
@@ -3662,9 +3677,17 @@
     function closeAllHeaderActionMenus() {
       document.querySelectorAll('[data-header-menu-group] > [role="menu"]').forEach(menuEl => {
         menuEl.classList.add('hidden');
+        if (menuEl.dataset.flippedUp === 'true') {
+          menuEl.classList.remove('bottom-full', 'mb-1');
+          menuEl.classList.add('top-full', 'mt-1');
+          delete menuEl.dataset.flippedUp;
+        }
       });
       document.querySelectorAll('[data-header-menu-group] > button[aria-haspopup="menu"]').forEach(btnEl => {
         btnEl.setAttribute('aria-expanded', 'false');
+      });
+      document.querySelectorAll('.ui-interactive-card.has-open-menu').forEach(cardEl => {
+        cardEl.classList.remove('has-open-menu');
       });
     }
 
@@ -3674,168 +3697,219 @@
       const isCurrentlyHidden = targetMenu.classList.contains('hidden');
       closeAllHeaderActionMenus();
       if (isCurrentlyHidden) {
+        const parentCard = targetMenu.closest('.ui-interactive-card');
+        if (parentCard) {
+          parentCard.classList.add('has-open-menu');
+        }
         targetMenu.classList.remove('hidden');
-        if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+        if (triggerBtn) {
+          triggerBtn.setAttribute('aria-expanded', 'true');
+          // Flip menu upward if it would overflow below the visible viewport
+          const menuRect = targetMenu.getBoundingClientRect();
+          if (menuRect.bottom > window.innerHeight - 12 && targetMenu.classList.contains('top-full')) {
+            targetMenu.classList.remove('top-full', 'mt-1', 'mt-1.5');
+            targetMenu.classList.add('bottom-full', 'mb-1');
+            targetMenu.dataset.flippedUp = 'true';
+          }
+        }
       }
     }
 
     document.addEventListener('click', (e) => {
-      if (!e.target || !e.target.closest('[data-header-menu-group]')) {
+      if (!e.target.closest('[data-header-menu-group]')) {
         closeAllHeaderActionMenus();
       }
     });
 
-    function positionActiveTabIndicator(tabName, animate = true) {
+    function updateTabIndicatorPosition(tabName) {
+      const bar = document.getElementById('workspace-tabs-bar');
       const indicator = document.getElementById('tab-active-indicator');
       const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      if (!indicator || !activeBtn) return;
+      if (!bar || !indicator || !activeBtn) return;
 
-      if (!animate) {
-        indicator.style.transition = 'none';
-      }
-      indicator.style.width = `${activeBtn.offsetWidth}px`;
-      indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      const barRect = bar.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const leftOffset = (btnRect.left - barRect.left) + bar.scrollLeft;
+      indicator.style.width = `${Math.round(btnRect.width)}px`;
+      indicator.style.transform = `translateX(${Math.round(leftOffset)}px)`;
       indicator.style.opacity = '1';
-
-      if (!animate) {
-        void indicator.offsetWidth;
-        indicator.style.transition = '';
-      }
     }
 
-    window.addEventListener('resize', () => {
-      const st = window.workspaceState;
-      if (st && st.activeTab) {
-        positionActiveTabIndicator(st.activeTab, false);
-      }
-    });
-
     function switchTab(tabName) {
+      const validTabs = ['invoice', 'clients', 'months', 'letterhead'];
+      const target = validTabs.includes(tabName) ? tabName : 'invoice';
       const state = ensureWorkspaceState();
-      const tabs = ['invoice', 'clients', 'months', 'letterhead'];
-      const targetTab = tabs.includes(tabName) ? tabName : 'invoice';
-      const newIdx = tabs.indexOf(targetTab);
-      const directionCls = lastActiveTabIndex < 0
+      const nextIdx = validTabs.indexOf(target);
+      const animClass = lastActiveTabIndex < 0
         ? 'anim-tab-fade'
-        : (newIdx > lastActiveTabIndex ? 'anim-tab-right' : (newIdx < lastActiveTabIndex ? 'anim-tab-left' : 'anim-tab-fade'));
+        : (nextIdx > lastActiveTabIndex ? 'anim-tab-right' : (nextIdx < lastActiveTabIndex ? 'anim-tab-left' : 'anim-tab-fade'));
 
-      state.activeTab = targetTab;
-      lastActiveTabIndex = newIdx;
-      persistWorkspaceState({ skipHistory: true });
+      state.activeTab = target;
+      lastActiveTabIndex = nextIdx;
+      persistWorkspaceState({ skipHistory: true, skipDriveSync: true });
 
-      tabs.forEach(t => {
+      validTabs.forEach(t => {
         const panel = document.getElementById(`panel-${t}`);
         const btn = document.getElementById(`tab-btn-${t}`);
-        const isActive = t === targetTab;
+        const isTarget = t === target;
         if (panel) {
           panel.classList.remove('anim-tab-right', 'anim-tab-left', 'anim-tab-fade');
-          if (isActive) {
+          if (isTarget) {
             panel.classList.remove('hidden');
             void panel.offsetWidth;
-            panel.classList.add(directionCls);
+            panel.classList.add(animClass);
           } else {
             panel.classList.add('hidden');
           }
         }
         if (btn) {
-          btn.className = isActive
-            ? 'py-2.5 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5'
-            : 'py-2.5 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5';
+          btn.className = isTarget
+            ? 'h-10 text-xs sm:text-[13px] font-bold border-b-2 border-transparent text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5'
+            : 'h-10 text-xs sm:text-[13px] font-semibold border-b-2 border-transparent text-neutral-500 hover:text-neutral-800 whitespace-nowrap transition inline-flex items-center gap-1.5';
         }
       });
 
-      requestAnimationFrame(() => positionActiveTabIndicator(targetTab, true));
-
-      if (targetTab === 'clients') {
+      if (target === 'clients') {
         if (clientsBinViewOpen) renderClientsBin();
         else renderClientsDirectory();
-      } else if (targetTab === 'months') {
+      } else if (target === 'months') {
         if (monthsBinViewOpen) renderMonthsBin();
         else renderMonthsLedger();
-      } else if (targetTab === 'letterhead') {
+      } else if (target === 'letterhead') {
         syncLetterheadAndAlignmentUI();
       }
+
+      requestAnimationFrame(() => updateTabIndicatorPosition(target));
     }
+
+    function fitA4SheetToPreviewContainer() {
+      const wrapper = document.getElementById('a4-preview-wrapper');
+      const sheet = document.getElementById('a4-sheet');
+      if (!wrapper || !sheet) return;
+      sheet.style.transform = '';
+      sheet.style.transformOrigin = '';
+      sheet.style.marginLeft = '';
+      sheet.style.marginRight = '';
+      sheet.style.marginBottom = '';
+
+      const availWidth = wrapper.clientWidth - 16;
+      const naturalWidth = sheet.offsetWidth || 794;
+      if (availWidth > 120 && availWidth < naturalWidth) {
+        const scale = Math.max(0.35, Math.min(1, availWidth / naturalWidth));
+        const scaledWidth = naturalWidth * scale;
+        const leftOffset = Math.max(0, Math.floor((availWidth - scaledWidth) / 2));
+        sheet.style.transformOrigin = 'top left';
+        sheet.style.transform = `scale(${scale})`;
+        sheet.style.marginLeft = `${leftOffset}px`;
+        sheet.style.marginRight = `${Math.round(scaledWidth - naturalWidth)}px`;
+        sheet.style.marginBottom = `${Math.round((sheet.offsetHeight * scale) - sheet.offsetHeight)}px`;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const state = window.workspaceState;
+      if (state && state.activeTab) updateTabIndicatorPosition(state.activeTab);
+      fitA4SheetToPreviewContainer();
+    });
+
+    window.addEventListener('beforeprint', () => {
+      const sheet = document.getElementById('a4-sheet');
+      if (sheet) {
+        sheet.style.transform = '';
+        sheet.style.transformOrigin = '';
+        sheet.style.marginLeft = '';
+        sheet.style.marginRight = '';
+        sheet.style.marginBottom = '';
+      }
+    });
+
+    window.addEventListener('afterprint', () => {
+      fitA4SheetToPreviewContainer();
+    });
 
     function applyPreviewVisibilityUI() {
       const state = ensureWorkspaceState();
       const visible = state.previewVisible !== false;
       const previewCol = document.getElementById('preview-column');
       const leftCol = document.getElementById('left-editor-column');
-      const toggleBtn = document.getElementById('btn-toggle-preview');
-      const toggleIcon = document.getElementById('preview-toggle-icon');
-      const toggleLbl = document.getElementById('preview-toggle-label');
+      const btn = document.getElementById('btn-toggle-preview');
+      const iconEl = document.getElementById('preview-toggle-icon');
+      const labelEl = document.getElementById('preview-toggle-label');
 
-      if (previewCol) {
-        previewCol.classList.toggle('hidden', !visible);
-      }
+      if (previewCol) previewCol.classList.toggle('hidden', !visible);
       if (leftCol) {
-        if (visible) {
-          leftCol.classList.remove('xl:col-span-12', 'max-w-4xl', 'mx-auto', 'w-full');
-          leftCol.classList.add('xl:col-span-5');
-        } else {
-          leftCol.classList.remove('xl:col-span-5');
-          leftCol.classList.add('xl:col-span-12', 'max-w-4xl', 'mx-auto', 'w-full');
-        }
+        leftCol.classList.toggle('xl:col-span-5', visible);
+        leftCol.classList.toggle('xl:col-span-12', !visible);
       }
-      if (toggleIcon) {
-        toggleIcon.setAttribute('icon', visible ? 'material-symbols-rounded:visibility-outline' : 'material-symbols-rounded:visibility-off-outline');
+      if (btn) {
+        const tip = visible ? 'Hide Live A4 Preview' : 'Show Live A4 Preview';
+        btn.title = tip;
+        btn.setAttribute('aria-label', tip);
       }
-      if (toggleLbl) {
-        toggleLbl.textContent = visible ? 'Hide Preview' : 'Show Preview';
+      if (iconEl) {
+        iconEl.setAttribute('icon', visible
+          ? 'material-symbols-rounded:visibility-outline'
+          : 'material-symbols-rounded:visibility-off-outline');
       }
-      if (toggleBtn) {
-        const label = visible ? 'Hide Live A4 Preview' : 'Show Live A4 Preview';
-        toggleBtn.title = label;
-        toggleBtn.setAttribute('aria-label', label);
+      if (labelEl) {
+        labelEl.textContent = visible ? 'Hide Preview' : 'Show Preview';
+      }
+      if (visible) {
+        requestAnimationFrame(fitA4SheetToPreviewContainer);
       }
     }
 
     function togglePreviewVisibility() {
       const state = ensureWorkspaceState();
-      state.previewVisible = state.previewVisible === false;
-      persistWorkspaceState({ skipHistory: true });
+      state.previewVisible = !state.previewVisible;
+      persistWorkspaceState({ skipHistory: true, skipDriveSync: true });
       applyPreviewVisibilityUI();
-      if (state.previewVisible) {
-        renderA4Sheet();
-      }
+    }
+
+    // ============================================================================
+    // 4. WEBSITE BRANDING, FAVICON & EDITABLE FORM/SHEET LABELS
+    // ============================================================================
+    function triggerBrandLogoUpload() {
+      const inp = document.getElementById('brand-logo-file-input');
+      if (inp) inp.click();
     }
 
     function applySiteLogoAndFavicon() {
       const state = ensureWorkspaceState();
-      const logoUrl = (state.letterhead && state.letterhead.siteLogo) || '';
-      const brandTitle = ((state.brand && state.brand.title) || DEFAULT_BRAND.title).trim() || DEFAULT_BRAND.title;
-      const firstLetter = brandTitle.charAt(0).toUpperCase() || 'I';
+      const logoData = (state.letterhead && state.letterhead.siteLogo) || '';
+      const title = (state.brand && state.brand.title) || DEFAULT_BRAND.title;
+      const initialLetter = String(title).trim().charAt(0).toUpperCase() || 'I';
 
       const navImg = document.getElementById('brand-logo-img');
       const navLetter = document.getElementById('brand-logo-letter');
       if (navImg && navLetter) {
-        if (logoUrl) {
-          navImg.src = logoUrl;
+        if (logoData) {
+          navImg.src = logoData;
           navImg.classList.remove('hidden');
           navLetter.classList.add('hidden');
         } else {
           navImg.classList.add('hidden');
-          navLetter.textContent = firstLetter;
+          navLetter.textContent = initialLetter;
           navLetter.classList.remove('hidden');
         }
       }
 
-      const thumbPreview = document.getElementById('site-logo-thumb-preview');
+      const thumbImg = document.getElementById('site-logo-thumb-preview');
       const thumbFallback = document.getElementById('site-logo-thumb-fallback');
-      const thumbStatus = document.getElementById('site-logo-upload-status');
-      if (thumbPreview && thumbFallback && thumbStatus) {
-        if (logoUrl) {
-          thumbPreview.src = logoUrl;
-          thumbPreview.classList.remove('hidden');
+      const statusEl = document.getElementById('site-logo-upload-status');
+      if (thumbImg && thumbFallback) {
+        if (logoData) {
+          thumbImg.src = logoData;
+          thumbImg.classList.remove('hidden');
           thumbFallback.classList.add('hidden');
-          thumbStatus.textContent = 'Custom website logo & favicon active';
         } else {
-          thumbPreview.classList.add('hidden');
-          thumbFallback.textContent = firstLetter;
+          thumbImg.classList.add('hidden');
+          thumbFallback.textContent = initialLetter;
           thumbFallback.classList.remove('hidden');
-          thumbStatus.textContent = 'Using default dark grey icon';
         }
+      }
+      if (statusEl) {
+        statusEl.textContent = logoData ? 'Custom website logo active' : 'Using default dark grey icon';
       }
 
       const modalPreview = document.getElementById('modal-brand-logo-preview');
@@ -3843,54 +3917,61 @@
       const modalStatus = document.getElementById('modal-brand-logo-status');
       const modalRemove = document.getElementById('modal-brand-logo-remove');
       if (modalPreview && modalFallback) {
-        if (logoUrl) {
-          modalPreview.src = logoUrl;
+        if (logoData) {
+          modalPreview.src = logoData;
           modalPreview.classList.remove('hidden');
           modalFallback.classList.add('hidden');
-          if (modalStatus) modalStatus.textContent = 'Custom logo active';
-          if (modalRemove) modalRemove.classList.remove('hidden');
         } else {
           modalPreview.classList.add('hidden');
-          modalFallback.textContent = firstLetter;
+          modalFallback.textContent = initialLetter;
           modalFallback.classList.remove('hidden');
-          if (modalStatus) modalStatus.textContent = 'Using default icon';
-          if (modalRemove) modalRemove.classList.add('hidden');
         }
       }
+      if (modalStatus) {
+        modalStatus.textContent = logoData ? 'Custom logo uploaded' : 'Using default icon';
+      }
+      if (modalRemove) {
+        modalRemove.classList.toggle('hidden', !logoData);
+      }
 
-      const faviconUri = logoUrl || buildDefaultFaviconUri(firstLetter);
-      const favLink = document.getElementById('dynamic-favicon');
-      const appleLink = document.getElementById('dynamic-apple-icon');
-      if (favLink) favLink.href = faviconUri;
-      if (appleLink) appleLink.href = faviconUri;
+      const favEl = document.getElementById('dynamic-favicon');
+      const appleEl = document.getElementById('dynamic-apple-icon');
+      const targetHref = logoData || buildDefaultFaviconUri(initialLetter);
+      if (favEl) {
+        favEl.type = logoData ? 'image/png' : 'image/svg+xml';
+        favEl.href = targetHref;
+      }
+      if (appleEl) {
+        appleEl.href = targetHref;
+      }
     }
 
     function applyBrandUI() {
       const state = ensureWorkspaceState();
       const brand = { ...DEFAULT_BRAND, ...(state.brand || {}) };
-      const titleText = (brand.title || DEFAULT_BRAND.title).trim() || DEFAULT_BRAND.title;
-      document.title = titleText;
+      document.title = brand.title || DEFAULT_BRAND.title;
 
-      const navTitleEl = document.getElementById('brand-title-display');
-      if (navTitleEl && document.activeElement !== navTitleEl) {
-        navTitleEl.textContent = titleText;
+      const navTitle = document.getElementById('brand-title-display');
+      if (navTitle && document.activeElement !== navTitle) {
+        navTitle.textContent = brand.title;
       }
       const inpTitle = document.getElementById('input-brand-title');
       if (inpTitle && document.activeElement !== inpTitle) {
-        inpTitle.value = brand.title || '';
+        inpTitle.value = brand.title;
       }
       const inpSub = document.getElementById('input-brand-subtitle');
       if (inpSub && document.activeElement !== inpSub) {
-        inpSub.value = brand.subtitle || '';
+        inpSub.value = brand.subtitle;
       }
       const modalTitle = document.getElementById('modal-brand-title');
       if (modalTitle && document.activeElement !== modalTitle) {
-        modalTitle.value = brand.title || '';
+        modalTitle.value = brand.title;
       }
       const modalSub = document.getElementById('modal-brand-subtitle');
       if (modalSub && document.activeElement !== modalSub) {
-        modalSub.value = brand.subtitle || '';
+        modalSub.value = brand.subtitle;
       }
+
       applySiteLogoAndFavicon();
     }
 
@@ -3899,17 +3980,11 @@
       if (!state.brand) state.brand = { ...DEFAULT_BRAND };
       let clean = String(rawValue ?? '').replace(/\r?\n/g, ' ');
       if (finalize) {
-        clean = clean.trim();
-        if (field === 'title' && !clean) clean = DEFAULT_BRAND.title;
+        clean = clean.trim() || DEFAULT_BRAND[field] || '';
       }
       state.brand[field] = clean;
       persistWorkspaceState();
       applyBrandUI();
-    }
-
-    function triggerBrandLogoUpload() {
-      const inp = document.getElementById('brand-logo-file-input');
-      if (inp) inp.click();
     }
 
     function openBrandEditModal() {
@@ -3934,233 +4009,88 @@
     function applyFormTitlesUI() {
       const state = ensureWorkspaceState();
       const titles = { ...DEFAULT_FORM_TITLES, ...(state.formTitles || {}) };
-      Object.keys(DEFAULT_FORM_TITLES).forEach(key => {
-        const val = titles[key] !== undefined ? titles[key] : DEFAULT_FORM_TITLES[key];
-        const formEl = document.getElementById(`form-title-${key}`);
-        if (formEl && document.activeElement !== formEl) {
-          formEl.textContent = val;
+      Object.keys(DEFAULT_FORM_TITLES).forEach(k => {
+        const el = document.getElementById(`form-title-${k}`);
+        if (el && document.activeElement !== el) {
+          el.textContent = titles[k] || DEFAULT_FORM_TITLES[k];
         }
-        const modalLblEl = document.getElementById(`modal-lbl-${key}`);
-        if (modalLblEl) {
-          modalLblEl.textContent = val;
+        const modalLbl = document.getElementById(`modal-lbl-${k}`);
+        if (modalLbl) {
+          modalLbl.textContent = (titles[k] || DEFAULT_FORM_TITLES[k]).replace(/\s*\(optional\)\s*/gi, '').trim();
         }
       });
     }
 
-    function syncFormTitle(key, rawVal) {
+    function syncFormTitle(key, rawValue) {
       const state = ensureWorkspaceState();
       if (!state.formTitles) state.formTitles = { ...DEFAULT_FORM_TITLES };
-      const cleaned = String(rawVal ?? '').replace(/\r?\n/g, ' ').trim();
-      state.formTitles[key] = cleaned || DEFAULT_FORM_TITLES[key] || '';
+      const cleaned = String(rawValue ?? '').replace(/\r?\n/g, ' ').trim();
+      state.formTitles[key] = cleaned || DEFAULT_FORM_TITLES[key];
 
       const mappedSheetKey = FORM_TO_SHEET_LABEL_MAP[key];
-      if (mappedSheetKey) {
+      if (mappedSheetKey && state.currentInvoice) {
         if (!state.currentInvoice.labels) state.currentInvoice.labels = { ...DEFAULT_LABELS };
         state.currentInvoice.labels[mappedSheetKey] = formatMappedFieldPrefix(state.formTitles[key], DEFAULT_LABELS[mappedSheetKey]);
       }
 
       persistWorkspaceState();
-      applyFormTitlesUI();
       renderA4Sheet();
     }
 
     function resetFormTitles() {
       const state = ensureWorkspaceState();
       state.formTitles = { ...DEFAULT_FORM_TITLES };
-      if (!state.currentInvoice.labels) state.currentInvoice.labels = { ...DEFAULT_LABELS };
-      state.currentInvoice.labels.invoiceNumberLabel = DEFAULT_LABELS.invoiceNumberLabel;
-      state.currentInvoice.labels.billToLabel = DEFAULT_LABELS.billToLabel;
-      state.currentInvoice.labels.dateLabel = DEFAULT_LABELS.dateLabel;
+      if (state.currentInvoice) {
+        state.currentInvoice.labels = { ...DEFAULT_LABELS, heading: (state.currentInvoice.labels && state.currentInvoice.labels.heading) || DEFAULT_LABELS.heading };
+      }
       persistWorkspaceState({ immediateDriveSync: true });
       applyFormTitlesUI();
       renderA4Sheet();
-      showToast('Reset form field titles to defaults', 'info');
+      showToast('Reset all form & sheet field titles', 'info');
     }
 
-    function syncInlineLabel(labelKey, rawVal) {
+    function syncInlineLabel(labelKey, rawValue) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
-      const cleaned = String(rawVal ?? '').replace(/\r?\n/g, ' ').trim();
+      const cleaned = String(rawValue ?? '').replace(/\r?\n/g, ' ').trim();
       inv.labels[labelKey] = cleaned || DEFAULT_LABELS[labelKey] || '';
 
       const mappedFormKey = SHEET_TO_FORM_TITLE_MAP[labelKey];
       if (mappedFormKey) {
         if (!state.formTitles) state.formTitles = { ...DEFAULT_FORM_TITLES };
-        state.formTitles[mappedFormKey] = inv.labels[labelKey].replace(/:\s*$/, '').trim() || DEFAULT_FORM_TITLES[mappedFormKey];
-        applyFormTitlesUI();
-      }
-      if (labelKey === 'grossTotalLabel') {
-        const grossInp = document.getElementById('input-gross-total-label');
-        if (grossInp && document.activeElement !== grossInp) {
-          grossInp.value = inv.labels.grossTotalLabel;
+        const stripped = inv.labels[labelKey].replace(/:\s*$/, '').trim();
+        if (stripped) {
+          state.formTitles[mappedFormKey] = stripped;
+          applyFormTitlesUI();
         }
       }
+
+      if (labelKey === 'grossTotalLabel') {
+        const inp = document.getElementById('input-gross-total-label');
+        if (inp && document.activeElement !== inp) {
+          inp.value = inv.labels.grossTotalLabel || DEFAULT_LABELS.grossTotalLabel;
+        }
+      }
+
       persistWorkspaceState();
     }
 
-    function handleGrossTotalLabelChange(rawVal) {
+    function handleGrossTotalLabelChange(rawValue) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       if (!inv.labels) inv.labels = { ...DEFAULT_LABELS };
-      inv.labels.grossTotalLabel = String(rawVal ?? '');
+      inv.labels.grossTotalLabel = String(rawValue ?? '').trim() || DEFAULT_LABELS.grossTotalLabel;
       persistWorkspaceState();
       renderA4Sheet();
     }
 
     // ============================================================================
-    // 4. LINE ITEM PRORATION & INVOICE TOTALS ENGINE
-    // ============================================================================
-    function formatGstPercent(rate) {
-      const num = Number(rate);
-      if (isNaN(num) || num <= 0) return '0';
-      return Number(num.toFixed(4)).toString();
-    }
-
-    function computeLineItemAmount(item, inv) {
-      if (!item) return 0;
-      const bType = item.billingType || 'MONTHLY';
-      let raw = 0;
-      if (bType === 'MONTHLY') {
-        const rate = Number(item.monthlyRate) || 0;
-        const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
-        const billable = Math.max(0, Number(item.billableDays) || 0);
-        raw = (rate / totalDays) * billable;
-      } else if (bType === 'HOURLY') {
-        const hrs = Math.max(0, Number(item.hours) || 0);
-        const hRate = Number(item.hourlyRate) || 0;
-        raw = hrs * hRate;
-      } else {
-        raw = Number(item.fixedAmount) || 0;
-      }
-
-      const calcOpts = { ...DEFAULT_CALCULATION_OPTIONS, ...((inv && inv.calculationOptions) || {}) };
-      if (calcOpts.roundLineItemsFloor) {
-        return Math.floor(raw);
-      }
-      return Math.round(raw * 100) / 100;
-    }
-
-    function syncAutoTaxableOption(inv, forceAuto = false) {
-      if (!inv) return;
-      if (!inv.calculationOptions) inv.calculationOptions = { ...DEFAULT_CALCULATION_OPTIONS };
-      const calcOpts = inv.calculationOptions;
-      if (forceAuto || !calcOpts.showTaxableRowManual) {
-        const hasDiscount = (inv.discountType === 'PERCENT' || inv.discountType === 'FLAT') && (Number(inv.discountValue) || 0) > 0;
-        const hasGst = (inv.currency || 'INR') !== 'USD' && (inv.gstMode || 'IGST') !== 'NONE';
-        calcOpts.showTaxableRow = hasDiscount && hasGst;
-      }
-    }
-
-    function computeInvoiceTotals(inv) {
-      const currency = (inv && inv.currency) || 'INR';
-      const calcOpts = { ...DEFAULT_CALCULATION_OPTIONS, ...((inv && inv.calculationOptions) || {}) };
-      const items = Array.isArray(inv && inv.items) ? inv.items : [];
-      const lineAmounts = items.map(it => computeLineItemAmount(it, inv));
-      const itemsSubtotal = Math.round(lineAmounts.reduce((sum, v) => sum + v, 0) * 100) / 100;
-
-      const dType = (inv && inv.discountType) || 'NONE';
-      const dVal = Math.max(0, Number(inv && inv.discountValue) || 0);
-      let discountAmount = 0;
-      if (dType === 'PERCENT' && dVal > 0) {
-        discountAmount = Math.round((itemsSubtotal * Math.min(100, dVal) / 100) * 100) / 100;
-      } else if (dType === 'FLAT' && dVal > 0) {
-        discountAmount = Math.min(itemsSubtotal, Math.round(dVal * 100) / 100);
-      }
-
-      const baseLabel = ((inv && inv.discountLabel) || 'Discount').trim() || 'Discount';
-      const discountDisplayLabel = dType === 'PERCENT' && dVal > 0
-        ? `${baseLabel} (${formatGstPercent(dVal)}%)`
-        : baseLabel;
-
-      const subtotal = Math.max(0, Math.round((itemsSubtotal - discountAmount) * 100) / 100);
-      const effectiveGstMode = currency === 'USD' ? 'NONE' : ((inv && inv.gstMode) || 'IGST');
-      const gstRate = effectiveGstMode === 'NONE'
-        ? 0
-        : Math.min(100, Math.max(0, Number(inv && inv.gstRate !== undefined ? inv.gstRate : 18) || 0));
-      const halfGstRate = gstRate / 2;
-
-      let igst = 0;
-      let cgst = 0;
-      let sgst = 0;
-      if (effectiveGstMode === 'IGST' && gstRate > 0) {
-        igst = Math.round((subtotal * gstRate / 100) * 100) / 100;
-      } else if (effectiveGstMode === 'CGST_SGST' && gstRate > 0) {
-        cgst = Math.round((subtotal * halfGstRate / 100) * 100) / 100;
-        sgst = Math.round((subtotal * halfGstRate / 100) * 100) / 100;
-      }
-
-      let grandTotal = Math.round((subtotal + igst + cgst + sgst) * 100) / 100;
-      if (calcOpts.roundGrandTotalNearest) {
-        grandTotal = Math.round(grandTotal);
-      }
-
-      const shouldShowGrossTotalRow = Boolean(calcOpts.showGrossTotalRow) && items.length >= 2;
-
-      return {
-        lineAmounts,
-        itemsSubtotal,
-        discountAmount,
-        discountDisplayLabel,
-        subtotal,
-        effectiveGstMode,
-        gstRate,
-        halfGstRate,
-        igst,
-        cgst,
-        sgst,
-        grandTotal,
-        calcOpts,
-        shouldShowGrossTotalRow
-      };
-    }
-
-    function buildAutoCalculationSubtext(item, inv) {
-      if (!item) return '';
-      const currency = (inv && inv.currency) || 'INR';
-      const bType = item.billingType || 'MONTHLY';
-      if (bType === 'MONTHLY') {
-        const rate = Number(item.monthlyRate) || 0;
-        const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
-        const billable = Math.max(0, Number(item.billableDays) || 0);
-        if (!rate && !billable) return '';
-        return `(${formatMoney(rate, currency, 0)} / ${totalDays} days × ${billable} billable days)`;
-      }
-      if (bType === 'HOURLY') {
-        const hrs = Math.max(0, Number(item.hours) || 0);
-        const hRate = Number(item.hourlyRate) || 0;
-        if (!hrs && !hRate) return '';
-        return `(${hrs} hrs × ${formatMoney(hRate, currency)}/hr)`;
-      }
-      return '';
-    }
-
-    function syncAutoItemCalculationLine(item, inv) {
-      if (!item || !inv) return;
-      const calcOpts = { ...DEFAULT_CALCULATION_OPTIONS, ...(inv.calculationOptions || {}) };
-      const lines = String(item.description || '').split(/\r?\n/);
-      const firstLine = lines[0] || '';
-      const restWithoutOldCalc = lines.slice(1).filter(l => !/^\(.*(?:days|hrs|\/hr).*\)$/i.test(l.trim()));
-
-      if (!calcOpts.autoAppendCalcSubtext) {
-        item.description = [firstLine, ...restWithoutOldCalc].join('\n').replace(/\n+$/, '');
-        return;
-      }
-
-      const subtext = buildAutoCalculationSubtext(item, inv);
-      if (subtext) {
-        item.description = [firstLine, subtext, ...restWithoutOldCalc].join('\n');
-      } else {
-        item.description = [firstLine, ...restWithoutOldCalc].join('\n').replace(/\n+$/, '');
-      }
-    }
-
-    // ============================================================================
-    // 5. PER-CLIENT BILL FROM & BANK FIELD VISIBILITY CONTROLS
+    // 5. PER-CLIENT BILL FROM & BANK FIELD VISIBILITY & RECORD STATUS
     // ============================================================================
     function getActiveClientRecordForInvoice(inv) {
       const state = ensureWorkspaceState();
-      if (!inv) return null;
+      if (!inv || !Array.isArray(state.clients)) return null;
       if (inv.clientId) {
         const byId = state.clients.find(c => c.id === inv.clientId);
         if (byId) return byId;
@@ -4181,27 +4111,6 @@
         return new Set(clientRec.visibleCompanyFieldIds);
       }
       return new Set(allFields.filter(f => !f.hidden).map(f => f.id));
-    }
-
-    function renderInvoiceCompanyFieldsPills() {
-      const container = document.getElementById('invoice-company-fields-pills');
-      if (!container) return;
-      const state = ensureWorkspaceState();
-      const visibleSet = getEffectiveVisibleCompanyFieldIds(state.currentInvoice);
-
-      container.innerHTML = state.companyFields.map(f => {
-        const isShown = visibleSet.has(f.id);
-        return `
-          <button type="button" onclick="toggleInvoiceCompanyFieldVisibility('${escapeHtml(f.id)}')"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition inline-flex items-center gap-1.5 ${
-              isShown
-                ? 'bg-neutral-800 text-white border-neutral-800'
-                : 'bg-white text-neutral-500 border-neutral-200 hover:border-neutral-300 line-through'
-            }">
-            <span>${escapeHtml(f.label || 'Field')}</span>
-          </button>
-        `;
-      }).join('');
     }
 
     function toggleInvoiceCompanyFieldVisibility(fieldId) {
@@ -4225,76 +4134,234 @@
     function setAllCompanyFieldsVisibility(showAll) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
-      const nextIds = showAll ? state.companyFields.map(f => f.id) : [];
-      inv.visibleCompanyFieldIds = nextIds;
       state.companyFields.forEach(f => {
         f.hidden = !showAll;
       });
+      inv.visibleCompanyFieldIds = showAll ? state.companyFields.map(f => f.id) : [];
       const clientRec = getActiveClientRecordForInvoice(inv);
       if (clientRec) {
-        clientRec.visibleCompanyFieldIds = [...nextIds];
+        clientRec.visibleCompanyFieldIds = [...inv.visibleCompanyFieldIds];
         clientRec.updatedAt = new Date().toISOString();
       }
       persistWorkspaceState();
-      renderInvoiceCompanyFieldsPills();
       renderCompanyFieldsEditor();
+      renderInvoiceCompanyFieldsPills();
       renderA4Sheet();
     }
 
-    // ============================================================================
-    // 6. INVOICE EDITOR HANDLERS, LINE ITEMS & CLIENT AUTOCOMPLETE
-    // ============================================================================
-    function updateInvoiceRecordStatusBadge() {
+    function renderInvoiceCompanyFieldsPills() {
+      const container = document.getElementById('invoice-company-fields-pills');
+      if (!container) return;
       const state = ensureWorkspaceState();
-      const inv = state.currentInvoice;
+      const visibleSet = getEffectiveVisibleCompanyFieldIds(state.currentInvoice);
+
+      container.innerHTML = (state.companyFields || []).map(f => {
+        const isVisible = visibleSet.has(f.id);
+        return `
+          <button type="button" onclick="toggleInvoiceCompanyFieldVisibility('${escapeHtml(f.id)}')"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
+              isVisible
+                ? 'bg-neutral-800 text-white border-neutral-800 hover:bg-neutral-700'
+                : 'bg-white text-neutral-500 border-neutral-200 hover:border-neutral-400 line-through'
+            }">
+            ${escapeHtml(f.label || 'Field')}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateInvoiceRecordStatusBadge() {
       const badge = document.getElementById('invoice-record-status-badge');
       if (!badge) return;
-
-      const savedMatch = state.savedInvoices.find(s => s.id === inv.id);
-      if (savedMatch) {
-        badge.textContent = `Editing Saved: ${savedMatch.invoiceNumber}`;
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      const existing = state.savedInvoices.find(s => s.id === inv.id);
+      if (existing) {
+        badge.textContent = `Saved: ${existing.invoiceNumber}`;
+        badge.className = 'h-6 inline-flex items-center text-[11px] font-semibold px-2.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
       } else {
         badge.textContent = 'Unsaved Draft';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50/80 text-amber-800 border border-amber-300/80';
+        badge.className = 'h-6 inline-flex items-center text-[11px] font-semibold px-2.5 rounded-full bg-amber-50/80 text-amber-800 border border-amber-300/80';
       }
+    }
+
+    // ============================================================================
+    // 6. GST, PRORATION, DISCOUNT & TOTALS CALCULATION ENGINE
+    // ============================================================================
+    function formatGstPercent(rate) {
+      const num = Number(rate) || 0;
+      return Number.isInteger(num) ? String(num) : String(Math.round(num * 100) / 100);
+    }
+
+    function syncAutoTaxableOption(inv, forceAuto = false) {
+      if (!inv) return;
+      if (!inv.calculationOptions) {
+        inv.calculationOptions = { ...DEFAULT_CALCULATION_OPTIONS };
+      }
+      if (forceAuto) {
+        inv.calculationOptions.showTaxableRowManual = false;
+      }
+      if (!inv.calculationOptions.showTaxableRowManual) {
+        const effectiveGstMode = (inv.currency || 'INR') === 'USD' ? 'NONE' : (inv.gstMode || 'IGST');
+        const hasDiscount = (inv.discountType || 'NONE') !== 'NONE' && (Number(inv.discountValue) || 0) > 0;
+        inv.calculationOptions.showTaxableRow = effectiveGstMode !== 'NONE' || hasDiscount;
+      }
+    }
+
+    function computeLineItemAmount(item, inv) {
+      if (!item) return 0;
+      const bType = item.billingType || 'MONTHLY';
+      let raw = 0;
+      if (bType === 'MONTHLY') {
+        const monthlyRate = Math.max(0, Number(item.monthlyRate) || 0);
+        const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
+        const billableDays = Math.max(0, Number(item.billableDays) || 0);
+        raw = monthlyRate * (billableDays / totalDays);
+      } else if (bType === 'HOURLY') {
+        raw = Math.max(0, Number(item.hours) || 0) * Math.max(0, Number(item.hourlyRate) || 0);
+      } else {
+        raw = Math.max(0, Number(item.fixedAmount) || 0);
+      }
+
+      if (inv && inv.calculationOptions && inv.calculationOptions.roundLineItemsFloor) {
+        return Math.floor(raw);
+      }
+      return Math.round(raw * 100) / 100;
+    }
+
+    function syncAutoItemCalculationLine(item, inv) {
+      if (!item || !inv) return;
+      const autoEnabled = !(inv.calculationOptions && inv.calculationOptions.autoAppendCalcSubtext === false);
+      const curr = inv.currency || 'INR';
+      const lines = String(item.description || '').split(/\r?\n/);
+
+      // Remove any previously auto-generated calculation line at the bottom
+      const autoLineRegex = /^\(.*(?:\/month|\/hr|days|hrs).*\)$/i;
+      while (lines.length > 1 && autoLineRegex.test(lines[lines.length - 1].trim())) {
+        lines.pop();
+      }
+      if (lines.length === 1 && autoLineRegex.test(lines[0].trim())) {
+        lines[0] = '';
+      }
+
+      if (autoEnabled) {
+        const bType = item.billingType || 'MONTHLY';
+        let calcLine = '';
+        if (bType === 'MONTHLY') {
+          const rate = Math.max(0, Number(item.monthlyRate) || 0);
+          const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
+          const billableDays = Math.max(0, Number(item.billableDays) || 0);
+          if (rate > 0 && billableDays > 0 && billableDays !== totalDays) {
+            calcLine = `(${formatMoney(rate, curr, 0)}/month × ${billableDays}/${totalDays} days)`;
+          }
+        } else if (bType === 'HOURLY') {
+          const hrs = Math.max(0, Number(item.hours) || 0);
+          const hRate = Math.max(0, Number(item.hourlyRate) || 0);
+          if (hrs > 0 && hRate > 0) {
+            calcLine = `(${hrs} hrs × ${formatMoney(hRate, curr)}/hr)`;
+          }
+        }
+        if (calcLine) {
+          lines.push(calcLine);
+        }
+      }
+
+      item.description = lines.join('\n');
+    }
+
+    function computeInvoiceTotals(inv) {
+      const calcOpts = { ...DEFAULT_CALCULATION_OPTIONS, ...((inv && inv.calculationOptions) || {}) };
+      const items = (inv && Array.isArray(inv.items)) ? inv.items : [];
+      const lineAmounts = items.map(it => computeLineItemAmount(it, inv));
+      const itemsSubtotal = Math.round(lineAmounts.reduce((sum, v) => sum + v, 0) * 100) / 100;
+
+      const dType = (inv && inv.discountType) || 'NONE';
+      const dVal = Math.max(0, Number(inv && inv.discountValue) || 0);
+      const baseDiscountLabel = String((inv && inv.discountLabel) || 'Discount').trim() || 'Discount';
+      let discountAmount = 0;
+      let discountDisplayLabel = baseDiscountLabel;
+
+      if (dType === 'PERCENT' && dVal > 0) {
+        const clampedPct = Math.min(100, dVal);
+        discountAmount = Math.round(itemsSubtotal * (clampedPct / 100) * 100) / 100;
+        discountDisplayLabel = `${baseDiscountLabel} (${formatGstPercent(clampedPct)}%)`;
+      } else if (dType === 'FLAT' && dVal > 0) {
+        discountAmount = Math.min(itemsSubtotal, Math.round(dVal * 100) / 100);
+      }
+
+      const subtotal = Math.max(0, Math.round((itemsSubtotal - discountAmount) * 100) / 100);
+      const effectiveGstMode = ((inv && inv.currency) || 'INR') === 'USD'
+        ? 'NONE'
+        : ((inv && inv.gstMode) || 'IGST');
+      const gstRate = effectiveGstMode === 'NONE'
+        ? 0
+        : Math.min(100, Math.max(0, inv && inv.gstRate !== undefined ? Number(inv.gstRate) : 18));
+      const halfGstRate = gstRate / 2;
+
+      let igst = 0;
+      let cgst = 0;
+      let sgst = 0;
+      if (effectiveGstMode === 'IGST') {
+        igst = Math.round(subtotal * (gstRate / 100) * 100) / 100;
+      } else if (effectiveGstMode === 'CGST_SGST') {
+        cgst = Math.round(subtotal * (halfGstRate / 100) * 100) / 100;
+        sgst = Math.round(subtotal * (halfGstRate / 100) * 100) / 100;
+      }
+
+      const totalTax = Math.round((igst + cgst + sgst) * 100) / 100;
+      const rawGrandTotal = Math.round((subtotal + totalTax) * 100) / 100;
+      const grandTotal = calcOpts.roundGrandTotalNearest ? Math.round(rawGrandTotal) : rawGrandTotal;
+      const shouldShowGrossTotalRow = Boolean(calcOpts.showGrossTotalRow) && items.length >= 2 && (discountAmount > 0 || !calcOpts.showTaxableRow);
+
+      return {
+        lineAmounts,
+        itemsSubtotal,
+        discountAmount,
+        discountDisplayLabel,
+        subtotal,
+        effectiveGstMode,
+        gstRate,
+        halfGstRate,
+        igst,
+        cgst,
+        sgst,
+        totalTax,
+        grandTotal,
+        calcOpts,
+        shouldShowGrossTotalRow
+      };
     }
 
     function updateGstControlsUI() {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
       const isUsd = (inv.currency || 'INR') === 'USD';
-      const gstSelect = document.getElementById('input-gst-mode');
-      const gstRateInp = document.getElementById('input-gst-rate');
+      const effectiveMode = isUsd ? 'NONE' : (inv.gstMode || 'IGST');
+      const rate = Math.min(100, Math.max(0, inv.gstRate !== undefined ? Number(inv.gstRate) : 18));
+
+      const gstSel = document.getElementById('input-gst-mode');
+      const rateInp = document.getElementById('input-gst-rate');
       const usdHint = document.getElementById('gst-usd-hint');
       const splitHint = document.getElementById('gst-rate-split-hint');
 
-      if (gstSelect) {
-        gstSelect.disabled = isUsd;
-        gstSelect.value = isUsd ? 'NONE' : (inv.gstMode || 'IGST');
-        syncThemedSelectUI(gstSelect);
+      if (gstSel) {
+        gstSel.disabled = isUsd;
+        gstSel.value = effectiveMode;
+        syncThemedSelectUI(gstSel);
+      }
+      if (rateInp) {
+        rateInp.disabled = effectiveMode === 'NONE';
+        if (document.activeElement !== rateInp) {
+          rateInp.value = rate;
+        }
       }
       if (usdHint) {
         usdHint.classList.toggle('hidden', !isUsd);
       }
-      const effectiveMode = isUsd ? 'NONE' : (inv.gstMode || 'IGST');
-      const rateVal = Math.min(100, Math.max(0, Number(inv.gstRate !== undefined ? inv.gstRate : 18) || 0));
-
-      if (gstRateInp) {
-        gstRateInp.disabled = effectiveMode === 'NONE';
-        if (document.activeElement !== gstRateInp) {
-          gstRateInp.value = effectiveMode === 'NONE' ? 0 : rateVal;
-        }
-      }
       if (splitHint) {
-        if (effectiveMode === 'NONE') {
-          splitHint.textContent = 'No tax (0%)';
-        } else if (effectiveMode === 'CGST_SGST') {
-          const halfStr = formatGstPercent(rateVal / 2);
-          splitHint.textContent = `CGST ${halfStr}% + SGST ${halfStr}%`;
-        } else {
-          splitHint.textContent = `IGST: ${formatGstPercent(rateVal)}%`;
-        }
+        if (effectiveMode === 'NONE') splitHint.textContent = 'No GST (0%)';
+        else if (effectiveMode === 'CGST_SGST') splitHint.textContent = `CGST ${formatGstPercent(rate / 2)}% + SGST ${formatGstPercent(rate / 2)}%`;
+        else splitHint.textContent = `IGST: ${formatGstPercent(rate)}%`;
       }
     }
 
@@ -4562,20 +4629,20 @@
           <div class="${isJustAdded ? 'anim-item-enter' : ''} p-3.5 rounded-xl border border-neutral-200 bg-white space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-md bg-neutral-800 text-white text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+                <span class="w-6 h-6 rounded-md bg-neutral-800 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">${idx + 1}</span>
                 <select onchange="handleLineItemChange('${escapeHtml(item.id)}', 'billingType', this.value)" class="ui-underline-select !w-auto text-xs font-semibold">
                   <option value="MONTHLY" ${bType === 'MONTHLY' ? 'selected' : ''}>Monthly Proration</option>
                   <option value="HOURLY" ${bType === 'HOURLY' ? 'selected' : ''}>Hourly Billing</option>
                   <option value="FIXED" ${bType === 'FIXED' ? 'selected' : ''}>Fixed Amount</option>
                 </select>
               </div>
-              <div class="flex items-center gap-2">
-                <span id="item-amount-${escapeHtml(item.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neutral-100 text-neutral-800">${formatMoney(lineAmt, inv.currency)}</span>
+              <div class="flex items-center gap-1.5">
+                <span id="item-amount-${escapeHtml(item.id)}" class="h-7 inline-flex items-center text-xs font-bold px-2.5 rounded-lg bg-neutral-100 text-neutral-800">${formatMoney(lineAmt, inv.currency)}</span>
                 ${items.length > 1 ? `
                   <button type="button" onclick="removeLineItem('${escapeHtml(item.id)}')"
                     title="Remove line item"
                     aria-label="Remove line item"
-                    class="p-1 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition">
+                    class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition">
                     <iconify-icon icon="material-symbols-rounded:delete-outline" width="15" height="15"></iconify-icon>
                   </button>
                 ` : ''}
@@ -5215,7 +5282,7 @@
         <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold text-rose-800">Clients in the Bin are automatically deleted after 30 days.</span>
           <button type="button" onclick="emptyClientsBin()"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+            class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
             <iconify-icon icon="material-symbols-rounded:delete-outline" width="14" height="14"></iconify-icon>
             <span>Empty Client Bin</span>
           </button>
@@ -5227,18 +5294,18 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-sm font-bold text-neutral-800">${escapeHtml(cli.name || 'Unnamed Client')}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
+                  <span class="h-5 inline-flex items-center text-[10px] font-bold px-2 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
                 </div>
                 <div class="text-xs text-neutral-500 mt-0.5">${escapeHtml(cli.currency || 'INR')} · ${escapeHtml((cli.address || 'No address').replace(/\r?\n/g, ', '))}</div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <button type="button" onclick="restoreClientFromBin('${escapeHtml(cli.id)}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   <iconify-icon icon="material-symbols-rounded:restore-from-trash-outline" width="14" height="14"></iconify-icon>
                   <span>Restore</span>
                 </button>
                 <button type="button" onclick="permanentlyDeleteClientFromBin('${escapeHtml(cli.id)}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                   <iconify-icon icon="material-symbols-rounded:delete-forever-outline" width="14" height="14"></iconify-icon>
                   <span>Delete Forever</span>
                 </button>
@@ -5377,19 +5444,19 @@
                         <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
                           title="Open &amp; Edit Invoice"
                           aria-label="Open &amp; Edit Invoice"
-                          class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
                           <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
                         </button>
                         <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
                           title="Clone Invoice"
                           aria-label="Clone Invoice"
-                          class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                           <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="14" height="14"></iconify-icon>
                         </button>
                         <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
                           title="Move Invoice to Bin"
                           aria-label="Move Invoice to Bin"
-                          class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                          class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
                           <iconify-icon icon="material-symbols-rounded:delete-outline" width="14" height="14"></iconify-icon>
                         </button>
                       </div>
@@ -5419,15 +5486,15 @@
                 </div>
                 <div class="text-xs text-neutral-500 mt-1 pl-6 whitespace-pre-line">${escapeHtml(cli.address || 'No address saved')}${cli.taxId ? `\nGSTIN: ${escapeHtml(cli.taxId)}` : ''}</div>
               </div>
-              <div class="flex items-center justify-end gap-1 shrink-0" onclick="event.stopPropagation()">
+              <div class="flex items-center justify-end gap-1.5 shrink-0" onclick="event.stopPropagation()">
                 ${clientInvoices.length > 0 ? `
                   <div class="relative inline-block" data-header-menu-group="client-zip-${escapeHtml(cli.id)}">
                     <button type="button" onclick="toggleHeaderActionMenu('client-zip-menu-${escapeHtml(cli.id)}', this)"
                       aria-haspopup="menu" aria-expanded="false"
                       title="Batch Download ${clientInvoices.length} Invoice(s) as ZIP"
                       aria-label="Export ZIP"
-                      class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
-                      <iconify-icon icon="material-symbols-rounded:folder-zip-outline" width="15" height="15"></iconify-icon>
+                      class="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                      <iconify-icon icon="material-symbols-rounded:folder-zip-outline" width="14" height="14"></iconify-icon>
                       <span>ZIP</span>
                       <iconify-icon icon="material-symbols-rounded:expand-more" width="12" height="12" class="text-neutral-500"></iconify-icon>
                     </button>
@@ -5449,13 +5516,13 @@
                 <button type="button" onclick="openClientModal(false, '${escapeHtml(cli.id)}')"
                   title="Edit Client &amp; Presets"
                   aria-label="Edit Client &amp; Presets"
-                  class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   <iconify-icon icon="material-symbols-rounded:edit-outline" width="15" height="15"></iconify-icon>
                 </button>
                 <button type="button" onclick="deleteClientToBin('${escapeHtml(cli.id)}')"
                   title="Move Client to Bin"
                   aria-label="Move Client to Bin"
-                  class="inline-flex items-center justify-center p-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                   <iconify-icon icon="material-symbols-rounded:delete-outline" width="15" height="15"></iconify-icon>
                 </button>
               </div>
@@ -5508,7 +5575,7 @@
         <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold text-rose-800">Invoices in the Bin are automatically deleted after 30 days.</span>
           <button type="button" onclick="emptyInvoicesBin()"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+            class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
             <iconify-icon icon="material-symbols-rounded:delete-outline" width="14" height="14"></iconify-icon>
             <span>Empty Invoice Bin</span>
           </button>
@@ -5522,18 +5589,18 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-sm font-bold text-neutral-800">${escapeHtml(inv.invoiceNumber)} · ${escapeHtml(inv.clientName || 'Unnamed Client')}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
+                  <span class="h-5 inline-flex items-center text-[10px] font-bold px-2 rounded-full bg-amber-100 text-amber-800">${daysLeft} day${daysLeft === 1 ? '' : 's'} left</span>
                 </div>
                 <div class="text-xs text-neutral-500 mt-0.5">${escapeHtml(mInfo.label)} · ${formatMoney(t.grandTotal, inv.currency)}</div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5">
                 <button type="button" onclick="restoreInvoiceFromBin('${escapeHtml(inv.id)}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-white transition">
                   <iconify-icon icon="material-symbols-rounded:restore-from-trash-outline" width="14" height="14"></iconify-icon>
                   <span>Restore</span>
                 </button>
                 <button type="button" onclick="permanentlyDeleteInvoiceFromBin('${escapeHtml(inv.id)}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                  class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
                   <iconify-icon icon="material-symbols-rounded:delete-forever-outline" width="14" height="14"></iconify-icon>
                   <span>Delete Forever</span>
                 </button>
@@ -5821,19 +5888,19 @@
                     <button type="button" onclick="loadSavedInvoiceById('${escapeHtml(inv.id)}')"
                       title="Open &amp; Edit Invoice"
                       aria-label="Open &amp; Edit Invoice"
-                      class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white transition">
                       <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
                     </button>
                     <button type="button" onclick="duplicateSavedInvoiceById('${escapeHtml(inv.id)}')"
                       title="Clone Invoice"
                       aria-label="Clone Invoice"
-                      class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                       <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="14" height="14"></iconify-icon>
                     </button>
                     <button type="button" onclick="deleteSavedInvoiceToBin('${escapeHtml(inv.id)}')"
                       title="Move Invoice to Bin"
                       aria-label="Move Invoice to Bin"
-                      class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
                       <iconify-icon icon="material-symbols-rounded:delete-outline" width="14" height="14"></iconify-icon>
                     </button>
                   </div>
@@ -5854,14 +5921,14 @@
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 whitespace-nowrap shrink-0">${group.invoices.length} invoice${group.invoices.length === 1 ? '' : 's'}</span>
                 ${totalsBadges}
               </div>
-              <div class="flex items-center justify-end gap-1 shrink-0 max-w-full" onclick="event.stopPropagation()">
+              <div class="flex items-center justify-end gap-1.5 shrink-0 max-w-full" onclick="event.stopPropagation()">
                 <div class="relative inline-block" data-header-menu-group="month-zip-${escapeHtml(key)}">
                   <button type="button" onclick="toggleHeaderActionMenu('month-zip-menu-${escapeHtml(key)}', this)"
                     aria-haspopup="menu" aria-expanded="false"
                     title="Batch Download ${group.invoices.length} Invoice(s) as ZIP"
                     aria-label="Export Month ZIP"
-                    class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
-                    <iconify-icon icon="material-symbols-rounded:folder-zip-outline" width="15" height="15"></iconify-icon>
+                    class="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-800 transition">
+                    <iconify-icon icon="material-symbols-rounded:folder-zip-outline" width="14" height="14"></iconify-icon>
                     <span>ZIP</span>
                     <iconify-icon icon="material-symbols-rounded:expand-more" width="12" height="12" class="text-neutral-500"></iconify-icon>
                   </button>
@@ -5882,7 +5949,7 @@
                 <button type="button" onclick="copyMonthInvoicesToClipboard('${escapeHtml(key)}')"
                   title="Copy Month Invoices → Next Month"
                   aria-label="Copy Month Invoices to Next Month"
-                  class="inline-flex items-center justify-center p-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
                   <iconify-icon icon="material-symbols-rounded:content-copy-outline" width="15" height="15"></iconify-icon>
                 </button>
               </div>
@@ -6226,17 +6293,17 @@
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" onclick="toggleCompanyFieldHidden('${escapeHtml(f.id)}')"
                 title="${f.hidden ? 'Show field on invoice' : 'Hide field on invoice (keeps saved data)'}"
-                class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${f.hidden ? 'bg-amber-200 text-amber-900' : 'text-neutral-500 hover:bg-neutral-100'}">
+                class="h-6 px-1.5 inline-flex items-center justify-center rounded text-[11px] font-semibold ${f.hidden ? 'bg-amber-200 text-amber-900' : 'text-neutral-500 hover:bg-neutral-100'}">
                 ${f.hidden ? 'Show' : 'Hide'}
               </button>
               <button type="button" onclick="toggleCompanyFieldBold('${escapeHtml(f.id)}')"
                 title="Toggle bold value"
-                class="px-1.5 py-0.5 rounded text-[11px] font-bold ${f.boldValue ? 'bg-neutral-800 text-white' : 'text-neutral-500 hover:bg-neutral-100'}">
+                class="h-6 w-6 inline-flex items-center justify-center rounded text-[11px] font-bold ${f.boldValue ? 'bg-neutral-800 text-white' : 'text-neutral-500 hover:bg-neutral-100'}">
                 B
               </button>
-              ${idx > 0 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', -1)" title="Move up" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-900">↑</button>` : ''}
-              ${idx < state.companyFields.length - 1 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', 1)" title="Move down" class="px-1 py-0.5 text-neutral-500 hover:text-neutral-900">↓</button>` : ''}
-              <button type="button" onclick="removeCompanyField('${escapeHtml(f.id)}')" title="Remove field" class="px-1 py-0.5 text-rose-500 hover:text-rose-700 font-bold">&times;</button>
+              ${idx > 0 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', -1)" title="Move up" class="h-6 w-5 inline-flex items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900">↑</button>` : ''}
+              ${idx < state.companyFields.length - 1 ? `<button type="button" onclick="moveCompanyField('${escapeHtml(f.id)}', 1)" title="Move down" class="h-6 w-5 inline-flex items-center justify-center rounded text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900">↓</button>` : ''}
+              <button type="button" onclick="removeCompanyField('${escapeHtml(f.id)}')" title="Remove field" class="h-6 w-6 inline-flex items-center justify-center rounded text-rose-500 hover:bg-rose-50 hover:text-rose-700 font-bold">&times;</button>
             </div>
           </div>
           <input type="text" value="${escapeHtml(f.value)}"
@@ -7734,11 +7801,11 @@
 
       const style = palette[stateType] || palette.disconnected;
       if (headerBtn) {
-        headerBtn.className = `inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border transition ${style.btn}`;
+        headerBtn.className = `h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border transition ${style.btn}`;
         headerBtn.setAttribute('aria-label', text);
       }
       if (headerDot) {
-        headerDot.className = `w-2 h-2 rounded-full ${style.dot}`;
+        headerDot.className = `w-2 h-2 rounded-full shrink-0 ${style.dot}`;
       }
       if (headerLabel) {
         headerLabel.textContent = text;
@@ -7746,7 +7813,7 @@
       }
       if (panelBadge) {
         panelBadge.textContent = text;
-        panelBadge.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${style.badge}`;
+        panelBadge.className = `h-6 inline-flex items-center text-[11px] font-semibold px-2.5 rounded-full ${style.badge}`;
       }
     }
 
@@ -9280,6 +9347,13 @@
       initGlobalSearchScrollLock();
       resetWorkspaceHistoryBaseline();
       initGoogleDriveSync();
+
+      const previewWrapper = document.getElementById('a4-preview-wrapper');
+      if (previewWrapper && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => fitA4SheetToPreviewContainer());
+        ro.observe(previewWrapper);
+      }
+      requestAnimationFrame(fitA4SheetToPreviewContainer);
     }
 
     if (document.readyState === 'loading') {
@@ -9288,73 +9362,73 @@
       initWorkspaceApp();
     }
 
-    // Upgrade <iconify-icon> elements into crisp inline Lucide outline SVG icons
-    (function upgradeLucideIcons() {
-      const LUCIDE_PATHS = {
-        'photo-camera-outline': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
-        'edit-outline': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
-        'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-        'undo': '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
-        'redo': '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',
-        'visibility-outline': '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
-        'visibility-off-outline': '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
-        'note-add-outline': '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6"/><path d="M6 12v6"/>',
-        'expand-more': '<path d="m6 9 6 6 6-6"/>',
-        'content-copy-outline': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-        'save-outline': '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
-        'save-as-outline': '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/>',
-        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
-        'description-outline': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
-        'picture-as-pdf-outline': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
-        'print-outline': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
-        'group-outline': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-        'person-add-outline': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
-        'restart-alt': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
-        'add-circle-outline': '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
-        'delete-outline': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
-        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
-        'cloud-done-outline': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9.5 13 1.75 1.75L15 11"/>',
-        'add-to-drive': '<path d="M9 4h6l6 10.5-3 5.5H6l-3-5.5L9 4Z"/><path d="M9 4 15.2 14.5H3"/><path d="M15 4 8.8 14.5 11.8 20"/>',
-        'cancel-outline': '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
-        'cloud-upload-outline': '<path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/>',
-        'cloud-download-outline': '<path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/>',
-        'folder-open-outline': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
-        'table-view-outline': '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
-        'html': '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
-        'logout': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
-        'restore-from-trash-outline': '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h2"/><path d="M20 8v11a2 2 0 0 1-2 2h-2"/><path d="m9 15 3-3 3 3"/><path d="M12 12v9"/>',
-        'delete-forever-outline': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="m14.5 11.5-5 5"/><path d="m9.5 11.5 5 5"/>',
-        'folder-zip-outline': '<path d="M10 12v-1"/><path d="M10 18v-2"/><path d="M10 7V6"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01"/><circle cx="10" cy="20" r="2"/>'
+    // Upgrade <iconify-icon> elements into crisp inline Solar Icons (Linear) outline SVGs
+    (function upgradeSolarIcons() {
+      const SOLAR_PATHS = {
+        'photo-camera-outline': '<path d="M9.778 21h4.444c3.121 0 4.682 0 5.803-.735a4.4 4.4 0 0 0 1.226-1.204c.749-1.1.749-2.633.749-5.697s0-4.597-.749-5.697a4.4 4.4 0 0 0-1.226-1.204c-.72-.473-1.622-.642-3.003-.702c-.659 0-1.226-.49-1.355-1.125A2.06 2.06 0 0 0 13.634 3h-3.268c-.988 0-1.839.685-2.033 1.636c-.129.635-.696 1.125-1.355 1.125c-1.38.06-2.282.23-3.003.702A4.4 4.4 0 0 0 2.75 7.667C2 8.767 2 10.3 2 13.364s0 4.596.749 5.697c.324.476.74.885 1.226 1.204C5.096 21 6.657 21 9.778 21Z"/><circle cx="12" cy="13" r="3.5"/>',
+        'edit-outline': '<path d="M14.36 4.079l.927-.927a3.932 3.932 0 0 1 5.561 5.561l-.927.927m-5.56-5.561s.115 1.97 1.853 3.707C17.952 9.524 19.92 9.64 19.92 9.64m-5.56-5.561L4.677 13.76c-.577.577-.866.866-1.114 1.184a6.6 6.6 0 0 0-.749 1.211c-.173.364-.302.752-.56 1.526l-1.094 3.281m18.762-11.322L10.24 19.323c-.577.577-.866.866-1.184 1.114a6.6 6.6 0 0 1-1.211.749c-.364.173-.751.302-1.526.56l-3.281 1.094m0 0l-.802.268a1.06 1.06 0 0 1-1.342-1.342l.268-.802m1.876 1.876l-1.876-1.876"/>',
+        'search': '<circle cx="11.5" cy="11.5" r="8.5"/><path d="M18 18l3.5 3.5"/>',
+        'undo': '<path d="M4 7h11a5 5 0 0 1 0 10H8"/><path d="M7 4L4 7l3 3"/>',
+        'redo': '<path d="M20 7H9a5 5 0 0 0 0 10h7"/><path d="M17 4l3 3-3 3"/>',
+        'visibility-outline': '<path d="M3.275 15.296C2.425 14.192 2 13.639 2 12c0-1.64.425-2.191 1.275-3.296C4.972 6.5 7.818 4 12 4s7.028 2.5 8.725 4.704C21.575 9.81 22 10.361 22 12c0 1.64-.425 2.191-1.275 3.296C19.028 17.5 16.182 20 12 20s-7.028-2.5-8.725-4.704Z"/><circle cx="12" cy="12" r="3"/>',
+        'visibility-off-outline': '<path d="M9.75 12a2.25 2.25 0 0 0 3.536 1.849M14.25 12a2.25 2.25 0 0 0-2.25-2.25"/><path d="M2 12s3.5-7 10-7c1.69 0 3.24.47 4.6 1.24M22 12s-3.5 7-10 7c-1.85 0-3.54-.56-4.98-1.46"/><path d="M3 3l18 18"/>',
+        'note-add-outline': '<path d="M15 22h-5c-3.771 0-5.657 0-6.828-1.172S2 17.771 2 14v-4c0-3.771 0-5.657 1.172-6.828S6.229 2 10 2h4c3.771 0 5.657 0 6.828 1.172S22 6.229 22 10v5"/><path d="M12 8v8m-4-4h8"/>',
+        'expand-more': '<path d="M18 9.5l-6 5.5-6-5.5"/>',
+        'content-copy-outline': '<path d="M6 11c0-2.828 0-4.243.879-5.121C7.757 5 9.172 5 12 5h3c2.828 0 4.243 0 5.121.879C21 6.757 21 8.172 21 11v5c0 2.828 0 4.243-.879 5.121C19.243 22 17.828 22 15 22h-3c-2.828 0-4.243 0-5.121-.879C6 20.243 6 18.828 6 16z"/><path d="M6 19a3 3 0 0 1-3-3v-6c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h4a3 3 0 0 1 3 3"/>',
+        'save-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h3.172c.98 0 1.47 0 1.91.182s.787.528 1.48 1.222l2.034 2.034c.694.693 1.04 1.04 1.222 1.48S21 7.848 21 8.828V14c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M7 22v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><path d="M8 2v4a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 6V2"/>',
+        'save-as-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/>',
+        'download': '<path d="M3 15c0 2.828 0 4.243.879 5.121C4.757 21 6.172 21 9 21h6c2.828 0 4.243 0 5.121-.879C21 19.243 21 17.828 21 15"/><path d="M12 3v12m0 0l4-4m-4 4l-4-4"/>',
+        'description-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M8 10h8m-8 4h5"/>',
+        'picture-as-pdf-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M12 8v8m0 0l3-3m-3 3l-3-3"/>',
+        'print-outline': '<path d="M6 17.983c-1.553-.047-2.48-.22-3.121-.862C2 16.243 2 14.828 2 12s0-4.243.879-5.121C3.757 6 5.172 6 8 6h8c2.828 0 4.243 0 5.121.879C22 7.757 22 9.172 22 12s0 4.243-.879 5.121c-.641.642-1.568.815-3.121.862"/><path d="M18 6V5c0-1.414 0-2.121-.44-2.56C17.122 2 16.415 2 15 2H9c-1.414 0-2.121 0-2.56.44C6 2.878 6 3.585 6 5v1"/><path d="M18 15v4c0 1.414 0 2.121-.44 2.56C17.122 22 16.415 22 15 22H9c-1.414 0-2.121 0-2.56-.44C6 21.122 6 20.415 6 19v-4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1Z"/><circle cx="17.5" cy="10" r="1"/>',
+        'group-outline': '<circle cx="9.5" cy="7" r="3.5"/><path d="M15.5 7a2.5 2.5 0 0 1 0 5"/><ellipse cx="9.5" cy="17.5" rx="6.5" ry="3.5"/><path d="M17.5 14.5c1.75.45 3 1.45 3 2.75 0 1.05-.75 1.9-1.9 2.4"/>',
+        'person-add-outline': '<circle cx="10" cy="7" r="3.5"/><path d="M16 17.5c0 2-2.686 3.5-6 3.5s-6-1.5-6-3.5S6.686 14 10 14s6 1.5 6 3.5Z"/><path d="M19 8v6m-3-3h6"/>',
+        'restart-alt': '<path d="M19.729 10.929a8 8 0 1 1-2.072-4.586l.707.707"/><path d="M18.364 3.5v3.55h-3.55"/>',
+        'add-circle-outline': '<circle cx="12" cy="12" r="9.5"/><path d="M12 8.5v7M8.5 12h7"/>',
+        'delete-outline': '<path d="M20.5 6h-17"/><path d="M18.833 8.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9"/><path d="M9.5 11l.5 5m4.5-5l-.5 5"/><path d="M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6"/>',
+        'upload': '<path d="M3 15c0 2.828 0 4.243.879 5.121C4.757 21 6.172 21 9 21h6c2.828 0 4.243 0 5.121-.879C21 19.243 21 17.828 21 15"/><path d="M12 15V3m0 0l4 4m-4-4l-4 4"/>',
+        'cloud-done-outline': '<path d="M17.5 19H7a5 5 0 0 1-.828-9.93A6.5 6.5 0 0 1 18.88 10.1A4.5 4.5 0 0 1 17.5 19Z"/><path d="M9.5 13l1.75 1.75L15 11"/>',
+        'add-to-drive': '<path d="M9.2 4.5h5.6c.4 0 .77.21.97.56l5.2 9.02c.2.35.2.78 0 1.13l-2.45 4.23a1.12 1.12 0 0 1-.97.56H6.45a1.12 1.12 0 0 1-.97-.56l-2.45-4.23a1.13 1.13 0 0 1 0-1.13l5.2-9.02c.2-.35.57-.56.97-.56Z"/><path d="M9 4.5l6.2 10.5H3"/><path d="M15 4.5L8.8 15l2.8 5"/>',
+        'cancel-outline': '<circle cx="12" cy="12" r="9.5"/><path d="M14.5 9.5l-5 5m0-5l5 5"/>',
+        'cloud-upload-outline': '<path d="M17 18h.5a4.5 4.5 0 0 0 1.38-8.78A6.5 6.5 0 0 0 6.17 8.1A5 5 0 0 0 7 18h.5"/><path d="M12 21v-8m0 0l3 3m-3-3l-3 3"/>',
+        'cloud-download-outline': '<path d="M17 18h.5a4.5 4.5 0 0 0 1.38-8.78A6.5 6.5 0 0 0 6.17 8.1A5 5 0 0 0 7 18h.5"/><path d="M12 13v8m0 0l3-3m-3 3l-3-3"/>',
+        'folder-open-outline': '<path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h.672c.927 0 1.39 0 1.815.177c.424.178.751.505 1.406 1.16l.28.28c.654.654.981.981 1.406 1.158c.424.178.888.178 1.815.178H18c1.886 0 2.828 0 3.414.586C22 8.124 22 9.067 22 10.953V13c0 3.771 0 5.657-1.172 6.828S17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172S2 16.771 2 13z"/><path d="M2 12h20"/>',
+        'table-view-outline': '<rect x="2.5" y="3" width="19" height="18" rx="4"/><path d="M2.5 9h19M2.5 15h19M9 3v18"/>',
+        'html': '<path d="M17 8l4 4-4 4M7 8l-4 4 4 4m7.5-10l-5 12"/>',
+        'logout': '<path d="M15 20h-4c-3.771 0-5.657 0-6.828-1.172S3 15.771 3 12s0-5.657 1.172-6.828S7.229 4 11 4h4"/><path d="M10 12h11m0 0l-3.5-3.5M21 12l-3.5 3.5"/>',
+        'restore-from-trash-outline': '<path d="M20.5 7v6c0 3.771 0 5.657-1.172 6.828S16.271 21 12.5 21h-1c-3.771 0-5.657 0-6.828-1.172S3.5 16.771 3.5 13V7"/><rect x="2" y="3" width="20" height="4" rx="1.5"/><path d="M12 17v-6m0 0l-2.5 2.5M12 11l2.5 2.5"/>',
+        'delete-forever-outline': '<path d="M20.5 6h-17"/><path d="M18.833 8.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9"/><path d="M14 11.5l-4 4m0-4l4 4"/><path d="M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6"/>',
+        'folder-zip-outline': '<path d="M3 10c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14z"/><path d="M12 2v3m0 3v1.5m0 3V14"/><rect x="10" y="14" width="4" height="4.5" rx="1.2"/>'
       };
 
-      function applyLucideIcon(el) {
+      function applySolarIcon(el) {
         if (!el || el.tagName !== 'ICONIFY-ICON') return;
         const rawIcon = el.getAttribute('icon') || '';
         const shortName = rawIcon.replace(/^[a-z0-9-]+:/, '');
-        const innerPaths = LUCIDE_PATHS[shortName] || LUCIDE_PATHS['description-outline'];
+        const innerPaths = SOLAR_PATHS[shortName] || SOLAR_PATHS['description-outline'];
         const size = Number(el.getAttribute('width') || el.getAttribute('height') || 16);
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
-        if (el.dataset.renderedLucide !== shortName) {
-          el.dataset.renderedLucide = shortName;
-          el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${innerPaths}</svg>`;
+        if (el.dataset.renderedSolar !== shortName) {
+          el.dataset.renderedSolar = shortName;
+          el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${innerPaths}</svg>`;
         }
       }
 
       function scanAllIcons(root = document) {
         if (!root || !root.querySelectorAll) return;
-        root.querySelectorAll('iconify-icon').forEach(applyLucideIcon);
+        root.querySelectorAll('iconify-icon').forEach(applySolarIcon);
       }
 
       scanAllIcons(document);
       const observer = new MutationObserver((mutations) => {
         for (const m of mutations) {
           if (m.type === 'attributes' && m.target) {
-            applyLucideIcon(m.target);
+            applySolarIcon(m.target);
           } else if (m.type === 'childList') {
             m.addedNodes.forEach((node) => {
               if (node.nodeType === 1) {
-                if (node.tagName === 'ICONIFY-ICON') applyLucideIcon(node);
+                if (node.tagName === 'ICONIFY-ICON') applySolarIcon(node);
                 else scanAllIcons(node);
               }
             });
