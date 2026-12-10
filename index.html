@@ -4613,7 +4613,7 @@
       const lines = String(item.description || '').split(/\r?\n/);
 
       // Remove any previously auto-generated calculation line at the bottom
-      const autoLineRegex = /^\(.*(?:\/month|\/hr|days|hrs).*\)$/i;
+      const autoLineRegex = /^(?:\(.*(?:\/month|\/hr|days|hrs).*\)|[₹$]?[\d,]+(?:\.\d+)?\s*(?:\/month|×|x)\s*\d+.*)$/i;
       while (lines.length > 1 && autoLineRegex.test(lines[lines.length - 1].trim())) {
         lines.pop();
       }
@@ -4628,14 +4628,14 @@
           const rate = Math.max(0, Number(item.monthlyRate) || 0);
           const totalDays = Math.max(1, Number(item.totalDaysInMonth) || 30);
           const billableDays = Math.max(0, Number(item.billableDays) || 0);
-          if (rate > 0 && billableDays > 0 && billableDays !== totalDays) {
-            calcLine = `(${formatMoney(rate, curr, 0)}/month × ${billableDays}/${totalDays} days)`;
+          if (rate > 0 && billableDays > 0) {
+            calcLine = `${formatMoney(rate, curr, 0)} × ${totalDays} / ${billableDays}`;
           }
         } else if (bType === 'HOURLY') {
           const hrs = Math.max(0, Number(item.hours) || 0);
           const hRate = Math.max(0, Number(item.hourlyRate) || 0);
           if (hrs > 0 && hRate > 0) {
-            calcLine = `(${hrs} hrs × ${formatMoney(hRate, curr)}/hr)`;
+            calcLine = `${formatMoney(hRate, curr)} x ${hrs}`;
           }
         }
         if (calcLine) {
@@ -5202,15 +5202,15 @@
           pricingFieldsHtml = `
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Hours</label>
-                <input type="number" min="0" step="any" value="${item.hours || ''}"
-                  oninput="handleLineItemChange('${escapeHtml(item.id)}', 'hours', this.value)"
-                  placeholder="0" class="ui-underline-input text-sm font-semibold" />
-              </div>
-              <div>
                 <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Hourly Rate</label>
                 <input type="number" min="0" step="any" value="${item.hourlyRate || ''}"
                   oninput="handleLineItemChange('${escapeHtml(item.id)}', 'hourlyRate', this.value)"
+                  placeholder="0" class="ui-underline-input text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-neutral-600 mb-0.5">Hours</label>
+                <input type="number" min="0" step="any" value="${item.hours || ''}"
+                  oninput="handleLineItemChange('${escapeHtml(item.id)}', 'hours', this.value)"
                   placeholder="0" class="ui-underline-input text-sm font-semibold" />
               </div>
             </div>
