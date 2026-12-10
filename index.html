@@ -2386,6 +2386,7 @@
         deletedClients: Array.isArray(state.deletedClients) ? state.deletedClients : [],
         savedInvoices: Array.isArray(state.savedInvoices) ? state.savedInvoices : [],
         deletedInvoices: Array.isArray(state.deletedInvoices) ? state.deletedInvoices : [],
+        purgedIds: Array.isArray(state.purgedIds) ? state.purgedIds : [],
         lineItemTemplates: Array.isArray(state.lineItemTemplates) ? state.lineItemTemplates : [],
         currentInvoice: state.currentInvoice || buildBlankInvoiceDraft(),
         monthlyClipboard: state.monthlyClipboard || null
@@ -2514,6 +2515,7 @@
         state.deletedClients = Array.isArray(parsed.deletedClients) ? parsed.deletedClients : [];
         state.savedInvoices = Array.isArray(parsed.savedInvoices) ? parsed.savedInvoices : [];
         state.deletedInvoices = Array.isArray(parsed.deletedInvoices) ? parsed.deletedInvoices : [];
+        state.purgedIds = Array.isArray(parsed.purgedIds) ? parsed.purgedIds : [];
         state.lineItemTemplates = Array.isArray(parsed.lineItemTemplates) ? parsed.lineItemTemplates : [];
         state.currentInvoice = parsed.currentInvoice || buildBlankInvoiceDraft();
         state.monthlyClipboard = parsed.monthlyClipboard || null;
@@ -3614,6 +3616,7 @@
         deletedClients: Array.isArray(loaded && loaded.deletedClients) ? loaded.deletedClients : [],
         savedInvoices: Array.isArray(loaded && loaded.savedInvoices) ? loaded.savedInvoices : [],
         deletedInvoices: Array.isArray(loaded && loaded.deletedInvoices) ? loaded.deletedInvoices : [],
+        purgedIds: Array.isArray(loaded && loaded.purgedIds) ? loaded.purgedIds : [],
         lineItemTemplates: Array.isArray(loaded && loaded.lineItemTemplates) ? loaded.lineItemTemplates : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: (loaded && loaded.monthlyClipboard) || null
@@ -5953,6 +5956,10 @@
         confirmLabel: 'Empty Bin',
         variant: 'danger',
         onConfirm: () => {
+          if (!Array.isArray(state.purgedIds)) state.purgedIds = [];
+          state.deletedClients.forEach(c => {
+            if (c && c.id && !state.purgedIds.includes(c.id)) state.purgedIds.push(c.id);
+          });
           state.deletedClients = [];
           persistWorkspaceState({ immediateDriveSync: true });
           renderClientsBin();
@@ -5967,6 +5974,9 @@
       if (idx < 0) return;
       const restored = { ...state.deletedClients[idx], updatedAt: new Date().toISOString() };
       delete restored.deletedAt;
+      if (Array.isArray(state.purgedIds)) {
+        state.purgedIds = state.purgedIds.filter(pid => pid !== id);
+      }
       state.deletedClients.splice(idx, 1);
       state.clients.push(restored);
       persistWorkspaceState({ immediateDriveSync: true });
@@ -5984,6 +5994,8 @@
         confirmLabel: 'Delete Permanently',
         variant: 'danger',
         onConfirm: () => {
+          if (!Array.isArray(state.purgedIds)) state.purgedIds = [];
+          if (!state.purgedIds.includes(id)) state.purgedIds.push(id);
           state.deletedClients = state.deletedClients.filter(c => c.id !== id);
           persistWorkspaceState({ immediateDriveSync: true });
           renderClientsBin();
@@ -6300,6 +6312,9 @@
       if (idx < 0) return;
       const restored = { ...state.deletedInvoices[idx] };
       delete restored.deletedAt;
+      if (Array.isArray(state.purgedIds)) {
+        state.purgedIds = state.purgedIds.filter(pid => pid !== id);
+      }
       restored.invoiceNumber = ensureUniqueInvoiceNumber(restored.invoiceNumber, null);
       restored.savedAt = new Date().toISOString();
       state.deletedInvoices.splice(idx, 1);
@@ -6320,6 +6335,8 @@
         confirmLabel: 'Delete Permanently',
         variant: 'danger',
         onConfirm: () => {
+          if (!Array.isArray(state.purgedIds)) state.purgedIds = [];
+          if (!state.purgedIds.includes(id)) state.purgedIds.push(id);
           state.deletedInvoices = state.deletedInvoices.filter(s => s.id !== id);
           persistWorkspaceState({ immediateDriveSync: true });
           renderMonthsBin();
@@ -6337,6 +6354,10 @@
         confirmLabel: 'Empty Bin',
         variant: 'danger',
         onConfirm: () => {
+          if (!Array.isArray(state.purgedIds)) state.purgedIds = [];
+          state.deletedInvoices.forEach(s => {
+            if (s && s.id && !state.purgedIds.includes(s.id)) state.purgedIds.push(s.id);
+          });
           state.deletedInvoices = [];
           persistWorkspaceState({ immediateDriveSync: true });
           renderMonthsBin();
@@ -8942,6 +8963,7 @@
         deletedClients: Array.isArray(stateObj.deletedClients) ? stateObj.deletedClients : [],
         savedInvoices: Array.isArray(stateObj.savedInvoices) ? stateObj.savedInvoices : [],
         deletedInvoices: Array.isArray(stateObj.deletedInvoices) ? stateObj.deletedInvoices : [],
+        purgedIds: Array.isArray(stateObj.purgedIds) ? stateObj.purgedIds : [],
         lineItemTemplates: Array.isArray(stateObj.lineItemTemplates) ? stateObj.lineItemTemplates : [],
         currentInvoice: stateObj.currentInvoice || buildBlankInvoiceDraft(),
         monthlyClipboard: stateObj.monthlyClipboard || null
@@ -8956,8 +8978,14 @@
       const remoteTime = Date.parse(remoteState.updatedAt || '1970-01-01T00:00:00.000Z') || 0;
       const remoteIsNewer = remoteTime >= localTime;
 
+      const purgedSet = new Set([
+        ...(Array.isArray(localState.purgedIds) ? localState.purgedIds : []),
+        ...(Array.isArray(remoteState.purgedIds) ? remoteState.purgedIds : [])
+      ]);
+
       const isValidBinItem = (item) => {
         if (!item || !item.id || !item.deletedAt) return false;
+        if (purgedSet.has(item.id)) return false;
         const delMs = Date.parse(item.deletedAt);
         return !isNaN(delMs) && (now - delMs) < BIN_RETENTION_MS;
       };
@@ -8976,10 +9004,10 @@
 
       const invoiceMap = new Map();
       (Array.isArray(remoteState.savedInvoices) ? remoteState.savedInvoices : []).forEach(inv => {
-        if (inv && inv.id) invoiceMap.set(inv.id, inv);
+        if (inv && inv.id && !purgedSet.has(inv.id)) invoiceMap.set(inv.id, inv);
       });
       (Array.isArray(localState.savedInvoices) ? localState.savedInvoices : []).forEach(inv => {
-        if (!inv || !inv.id) return;
+        if (!inv || !inv.id || purgedSet.has(inv.id)) return;
         const existing = invoiceMap.get(inv.id);
         if (!existing) {
           invoiceMap.set(inv.id, inv);
@@ -9020,11 +9048,11 @@
       const clientMap = new Map();
       const getClientKey = (c) => (c.id || (c.name || '').trim().toLowerCase());
       (Array.isArray(remoteState.clients) ? remoteState.clients : []).forEach(cli => {
-        if (!cli || !cli.name) return;
+        if (!cli || !cli.name || (cli.id && purgedSet.has(cli.id))) return;
         clientMap.set(getClientKey(cli), cli);
       });
       (Array.isArray(localState.clients) ? localState.clients : []).forEach(cli => {
-        if (!cli || !cli.name) return;
+        if (!cli || !cli.name || (cli.id && purgedSet.has(cli.id))) return;
         const key = getClientKey(cli);
         const existing = clientMap.get(key);
         if (!existing) {
@@ -9096,6 +9124,7 @@
         deletedClients: Array.from(clientBinMap.values()),
         savedInvoices: Array.from(invoiceMap.values()),
         deletedInvoices: Array.from(invBinMap.values()),
+        purgedIds: Array.from(purgedSet).slice(-500),
         lineItemTemplates: Array.isArray(primary.lineItemTemplates) && primary.lineItemTemplates.length > 0
           ? primary.lineItemTemplates
           : (Array.isArray(secondary.lineItemTemplates) ? secondary.lineItemTemplates : []),
@@ -9205,6 +9234,7 @@
         deletedClients: Array.isArray(remoteData.deletedClients) ? remoteData.deletedClients : [],
         savedInvoices: Array.isArray(remoteData.savedInvoices) ? remoteData.savedInvoices : [],
         deletedInvoices: Array.isArray(remoteData.deletedInvoices) ? remoteData.deletedInvoices : [],
+        purgedIds: Array.isArray(remoteData.purgedIds) ? remoteData.purgedIds : [],
         lineItemTemplates: Array.isArray(remoteData.lineItemTemplates) ? remoteData.lineItemTemplates : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: remoteData.monthlyClipboard || null
