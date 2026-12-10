@@ -5694,7 +5694,7 @@
 
       inv.id = `draft_${Date.now()}`;
       const shiftedNum = advanceInvoiceNumberMonth(inv.invoiceNumber, mInfo.monthIndex);
-      inv.invoiceNumber = ensureUniqueInvoiceNumber(shiftedNum, null);
+      inv.invoiceNumber = shiftedNum || inv.invoiceNumber;
       inv.invoiceDate = nextIso;
       inv.displayDate = formatOrdinalDate(nextIso);
       inv.billingMonthKey = nextKey;
@@ -6377,15 +6377,12 @@
       const tYear = parseInt(tYearStr, 10);
       const tMonthIdx = parseInt(tMonthStr, 10) - 1;
       const tMaxDays = getDaysInMonth(tYear, tMonthIdx + 1);
-      const takenNumbers = new Set();
 
       clip.invoices.forEach((srcInv, i) => {
         const cloned = JSON.parse(JSON.stringify(srcInv));
         cloned.id = `inv_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 5)}`;
         const shifted = shiftInvoiceNumberToMonth(srcInv.invoiceNumber, tMonthIdx);
-        const uniqueNum = ensureUniqueInvoiceNumber(shifted, null, takenNumbers);
-        takenNumbers.add(uniqueNum.trim().toLowerCase());
-        cloned.invoiceNumber = uniqueNum;
+        cloned.invoiceNumber = shifted || srcInv.invoiceNumber;
 
         const oldDt = parseLocalDate(srcInv.invoiceDate) || new Date();
         const clampedDay = Math.min(oldDt.getDate(), tMaxDays);
