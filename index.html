@@ -655,162 +655,6 @@
     #global-search-modal:not(.hidden) > div {
       animation: modalPopIn 0.32s var(--fluid-spring) both;
     }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @keyframes fluidTabFromRight {
-      from {
-        opacity: 0;
-        transform: translateX(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes fluidTabFromLeft {
-      from {
-        opacity: 0;
-        transform: translateX(-16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes backdropFadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.955);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes popoverDropIn {
-      from {
-        opacity: 0;
-        transform: translateY(-8px) scale(0.975);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes sheetReveal {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.988);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes toastSlideIn {
-      from {
-        opacity: 0;
-        transform: translateX(22px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes valuePulse {
-      0% {
-        transform: scale(1);
-      }
-      45% {
-        transform: scale(1.07);
-      }
-      100% {
-        transform: scale(1);
-      }
-    }
-
-    /* Fluid Gliding Active Tab Indicator */
-    #tab-active-indicator {
-      background-color: #303030;
-      transition: transform 0.36s var(--fluid-ease), width 0.36s var(--fluid-ease), opacity 0.2s ease;
-      will-change: transform, width;
-    }
-
-    /* Directional Fluid Tab Panel Transitions */
-    .anim-tab-right {
-      animation: fluidTabFromRight 0.34s var(--fluid-ease) both;
-    }
-
-    .anim-tab-left {
-      animation: fluidTabFromLeft 0.34s var(--fluid-ease) both;
-    }
-
-    .anim-tab-fade {
-      animation: fadeSlideUp 0.3s var(--fluid-ease) both;
-    }
-
-    /* True Fluid Height Accordion (Smooth Open & Close) */
-    .ui-accordion-collapse {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.36s var(--fluid-ease), opacity 0.26s ease;
-    }
-
-    .ui-accordion-collapse.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .ui-accordion-inner {
-      overflow: hidden;
-    }
-
-    .ui-accordion-chevron {
-      transition: transform 0.32s var(--fluid-ease), color 0.2s ease;
-    }
-
-    .ui-accordion-chevron.is-open {
-      transform: rotate(90deg);
-    }
-
-    /* Smooth Modal Backdrop & Card Pop-In */
-    #client-modal:not(.hidden),
-    #existing-invoice-modal:not(.hidden),
-    #save-new-invoice-modal:not(.hidden),
-    #brand-edit-modal:not(.hidden),
-    #app-confirm-modal:not(.hidden),
-    #global-search-modal:not(.hidden) {
-      animation: backdropFadeIn 0.22s ease-out both;
-    }
-
-    #client-modal:not(.hidden) > div,
-    #existing-invoice-modal:not(.hidden) > div,
-    #save-new-invoice-modal:not(.hidden) > div,
-    #brand-edit-modal:not(.hidden) > div,
-    #app-confirm-modal:not(.hidden) > div,
-    #global-search-modal:not(.hidden) > div {
-      animation: modalPopIn 0.3s var(--fluid-ease) both;
-    }
 
     #global-search-modal {
       overscroll-behavior: contain;
@@ -930,39 +774,6 @@
       animation: sheetReveal 0.34s var(--fluid-ease);
     }
 
-    #sheet-header-img,
-    #sheet-footer-img,
-    #sheet-main-zone,
-    #sheet-left-meta-col,
-    #sheet-right-meta-col {
-      transition: transform 0.24s var(--fluid-ease), margin 0.24s var(--fluid-ease), width 0.24s var(--fluid-ease);
-    }
-
-    /* Tactile Button Press & Interactive Utility Animations */
-    .no-print button {
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s var(--fluid-ease), transform 0.16s var(--fluid-ease), opacity 0.2s ease;
-    }
-
-    .no-print button:not(:disabled):active {
-      transform: scale(0.965);
-    }
-
-    .anim-item-enter {
-      animation: fadeSlideUp 0.32s var(--fluid-ease) both;
-    }
-
-    .anim-toast-enter {
-      animation: toastSlideIn 0.3s var(--fluid-ease) both;
-    }
-
-    .anim-value-pulse {
-      animation: valuePulse 0.28s var(--fluid-ease);
-    }
-
-    .anim-sheet-refresh {
-      animation: sheetReveal 0.32s var(--fluid-ease);
-    }
-
     /* Interactive Card Fluid Hover Elevation */
     .ui-interactive-card {
       position: relative;
@@ -978,6 +789,37 @@
     .ui-interactive-card.has-open-menu {
       z-index: 50 !important;
       transform: none !important;
+    }
+
+    /* Progressive Single-Line -> Icons-Only -> Second-Line Header Adaptation */
+    #top-header-bar.header-icons-only .header-btn-label {
+      display: none !important;
+    }
+
+    #top-header-bar.header-icons-only [data-header-menu-group] > button {
+      padding-left: 0.45rem !important;
+      padding-right: 0.45rem !important;
+      gap: 0.2rem !important;
+    }
+
+    #top-header-bar.header-icons-only #drive-header-status-btn {
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+
+    #top-header-bar.header-icons-only #global-search-kbd-hint,
+    #top-header-bar.header-two-lines #global-search-kbd-hint,
+    #top-header-bar.search-kbd-hidden #global-search-kbd-hint {
+      display: none !important;
+    }
+
+    #top-header-bar.header-two-lines #top-header-inner {
+      flex-wrap: wrap !important;
+    }
+
+    #top-header-bar.header-two-lines #top-header-actions {
+      flex-wrap: wrap !important;
+      margin-left: auto;
     }
 
     /* Respect OS Reduced Motion Preference */
@@ -1061,10 +903,10 @@
   <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Navigation & Action Bar -->
-  <header class="no-print shrink-0 sticky top-0 z-30 bg-white border-b border-neutral-200">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+  <header id="top-header-bar" class="no-print shrink-0 sticky top-0 z-30 bg-white border-b border-neutral-200">
+    <div id="top-header-inner" class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-nowrap items-center justify-between gap-2">
       <!-- 1. Editable Brand Logo & Title -->
-      <div class="flex items-center gap-2 shrink-0 max-w-full">
+      <div id="top-header-brand" class="flex items-center gap-2 shrink-0 min-w-0">
         <div class="relative shrink-0">
           <button type="button" id="brand-logo-box" onclick="triggerBrandLogoUpload()"
             title="Click to upload website logo &amp; browser tab icon"
@@ -1077,36 +919,45 @@
           </button>
           <input type="file" id="brand-logo-file-input" accept="image/png,image/jpeg,image/svg+xml,image/x-icon,image/webp" onchange="handleLetterheadUpload(event, 'siteLogo')" class="hidden" />
         </div>
-        <div class="min-w-0 flex items-center gap-1">
-          <h1 id="brand-title-display"
+        <div class="min-w-0 flex flex-col justify-center">
+          <div class="flex items-center gap-1 min-w-0">
+            <h1 id="brand-title-display"
+              contenteditable="true"
+              spellcheck="false"
+              oninput="syncBrandText('title', this.innerText, false)"
+              onblur="syncBrandText('title', this.innerText, true)"
+              title="Click to edit website title"
+              class="text-sm font-bold leading-tight tracking-tight text-neutral-800 truncate max-w-[155px] sm:max-w-[220px] px-1.5 -mx-1 py-0.5 rounded-md hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none">Invoice Generator Workspace</h1>
+            <button type="button" onclick="openBrandEditModal()"
+              title="Customize website logo, browser icon &amp; title"
+              aria-label="Customize website logo and title"
+              class="w-6 h-6 inline-flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
+              <iconify-icon icon="material-symbols-rounded:edit-outline" width="13" height="13"></iconify-icon>
+            </button>
+          </div>
+          <p id="brand-subtitle-display"
             contenteditable="true"
             spellcheck="false"
-            oninput="syncBrandText('title', this.innerText, false)"
-            onblur="syncBrandText('title', this.innerText, true)"
-            title="Click to edit website title"
-            class="text-sm font-bold leading-tight tracking-tight text-neutral-800 truncate max-w-[155px] sm:max-w-[215px] px-1.5 -mx-1 py-1 rounded-md hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none">Invoice Generator Workspace</h1>
-          <button type="button" onclick="openBrandEditModal()"
-            title="Customize website logo, browser icon &amp; title"
-            aria-label="Customize website logo and title"
-            class="w-7 h-7 inline-flex items-center justify-center rounded-md text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition shrink-0">
-            <iconify-icon icon="material-symbols-rounded:edit-outline" width="14" height="14"></iconify-icon>
-          </button>
+            oninput="syncBrandText('subtitle', this.innerText, false)"
+            onblur="syncBrandText('subtitle', this.innerText, true)"
+            title="Click to edit workspace subtitle"
+            class="text-[11px] font-medium leading-tight text-neutral-500 truncate max-w-[175px] sm:max-w-[250px] px-1.5 -mx-1 py-0.5 rounded-md hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none">A4 Letterhead Alignment, Client Presets &amp; Monthly Ledger</p>
         </div>
       </div>
 
       <!-- 2. Global Search Bar Trigger (Ctrl+K / Cmd+K) -->
       <button type="button" id="global-search-trigger-btn" onclick="openGlobalSearchModal()"
         title="Search invoices, clients, months &amp; settings (Ctrl+K)"
-        class="order-3 xl:order-2 h-8 w-full sm:flex-1 sm:min-w-[150px] sm:max-w-xs xl:max-w-sm px-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300 text-neutral-500 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
-        <span class="inline-flex items-center gap-2 min-w-0">
+        class="h-8 flex-1 min-w-[44px] max-w-sm px-2.5 rounded-lg border border-neutral-200 bg-neutral-50/80 hover:bg-neutral-100/90 hover:border-neutral-300 text-neutral-500 flex items-center justify-between gap-2 text-xs transition cursor-pointer overflow-hidden">
+        <span class="inline-flex items-center gap-2 min-w-0 flex-1">
           <iconify-icon icon="material-symbols-rounded:search" width="14" height="14" class="text-neutral-500 shrink-0"></iconify-icon>
-          <span class="truncate">Search invoices, clients, settings...</span>
+          <span id="global-search-label" class="header-btn-label truncate min-w-0">Search invoices, clients, settings...</span>
         </span>
-        <kbd id="global-search-kbd-hint" class="hidden md:inline-flex items-center justify-center h-5 px-1.5 rounded border border-neutral-200 bg-white text-[10px] font-semibold text-neutral-500 shrink-0">Ctrl K</kbd>
+        <kbd id="global-search-kbd-hint" class="header-btn-label hidden md:inline-flex items-center justify-center h-5 px-1.5 rounded border border-neutral-200 bg-white text-[10px] font-semibold text-neutral-500 shrink-0">Ctrl K</kbd>
       </button>
 
-      <!-- 3. Adaptive Wrapping Action Controls (Uniform 32px Height & Aligned Icons) -->
-      <div class="order-2 xl:order-3 flex flex-wrap items-center justify-start sm:justify-end gap-1.5 min-w-0">
+      <!-- 3. Progressive Action Controls (1 Line -> Icons-Only -> 2nd Line) -->
+      <div id="top-header-actions" class="flex flex-nowrap items-center justify-end gap-1.5 shrink-0">
         <!-- Undo / Redo + Preview Eye Toggle -->
         <div class="inline-flex items-center h-8 rounded-lg border border-neutral-200 bg-white divide-x divide-neutral-200 shrink-0 overflow-hidden">
           <button type="button" id="btn-undo-action" onclick="undoWorkspaceChange()" disabled
@@ -1136,17 +987,18 @@
           aria-label="Connect Drive"
           class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
           <span id="drive-header-dot" class="w-2 h-2 rounded-full bg-neutral-400 shrink-0"></span>
-          <span id="drive-header-label" class="hidden sm:inline">Connect Drive</span>
+          <span id="drive-header-label" class="header-btn-label">Connect Drive</span>
         </button>
 
         <!-- Grouped Draft Menu (+ New Blank / Copy to Next Month) -->
-        <div class="relative inline-block" data-header-menu-group="draft">
+        <div class="relative inline-block shrink-0" data-header-menu-group="draft">
           <button type="button" id="btn-header-draft-menu" onclick="toggleHeaderActionMenu('header-draft-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="New Draft &amp; Month Copy Options"
+            aria-label="Draft"
             class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
             <iconify-icon icon="material-symbols-rounded:note-add-outline" width="15" height="15"></iconify-icon>
-            <span class="hidden md:inline">Draft</span>
+            <span class="header-btn-label">Draft</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
           <div id="header-draft-menu" role="menu"
@@ -1171,13 +1023,14 @@
         </div>
 
         <!-- Grouped Save Menu (Save to Existing / Save as New) -->
-        <div class="relative inline-block" data-header-menu-group="save">
+        <div class="relative inline-block shrink-0" data-header-menu-group="save">
           <button type="button" id="btn-header-save-menu" onclick="toggleHeaderActionMenu('header-save-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="Save Invoice Options"
+            aria-label="Save"
             class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
             <iconify-icon icon="material-symbols-rounded:save-outline" width="15" height="15"></iconify-icon>
-            <span class="hidden sm:inline">Save</span>
+            <span class="header-btn-label">Save</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
           <div id="header-save-menu" role="menu"
@@ -1202,13 +1055,14 @@
         </div>
 
         <!-- Grouped Export & Print Menu (DOC / PDF / Print) -->
-        <div class="relative inline-block" data-header-menu-group="export">
+        <div class="relative inline-block shrink-0" data-header-menu-group="export">
           <button type="button" id="btn-header-export-menu" onclick="toggleHeaderActionMenu('header-export-menu', this)"
             aria-haspopup="menu" aria-expanded="false"
             title="Download &amp; Print Options"
+            aria-label="Export"
             class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold shrink-0 border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
             <iconify-icon icon="material-symbols-rounded:download" width="15" height="15"></iconify-icon>
-            <span class="hidden sm:inline">Export</span>
+            <span class="header-btn-label">Export</span>
             <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
           </button>
           <div id="header-export-menu" role="menu"
@@ -1432,10 +1286,32 @@
                 <h2 class="text-[15px] font-bold text-neutral-800">Line Items &amp; Proration</h2>
                 <p class="text-xs text-neutral-500 mt-0.5">Monthly proration, hourly billing, or fixed amounts</p>
               </div>
-              <button type="button" onclick="addLineItem()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
-                <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="15" height="15"></iconify-icon>
-                <span>Add Line Item</span>
-              </button>
+              <div class="flex items-center gap-1.5">
+                <!-- Reusable Line Item Templates Dropdown -->
+                <div class="relative inline-block" data-header-menu-group="line-item-templates">
+                  <button type="button" id="btn-line-item-templates" onclick="toggleLineItemTemplatesMenu(this)"
+                    aria-haspopup="menu" aria-expanded="false"
+                    title="Insert a saved service or team retainer template in 1 click"
+                    class="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 transition">
+                    <iconify-icon icon="material-symbols-rounded:bookmark-outline" width="15" height="15"></iconify-icon>
+                    <span>Templates</span>
+                    <span id="line-item-templates-count-badge" class="hidden inline-flex items-center justify-center h-4 px-1.5 text-[10px] leading-none font-bold rounded-full bg-neutral-100 text-neutral-700">0</span>
+                    <iconify-icon icon="material-symbols-rounded:expand-more" width="13" height="13" class="text-neutral-500"></iconify-icon>
+                  </button>
+                  <div id="line-item-templates-menu" role="menu"
+                    class="hidden absolute right-0 top-full mt-1.5 w-72 sm:w-80 bg-white border border-neutral-200 rounded-xl shadow-[0_12px_32px_-6px_rgba(23,23,23,0.16),0_4px_10px_-2px_rgba(23,23,23,0.06)] p-1.5 z-50">
+                    <div class="px-2.5 py-1.5 border-b border-neutral-100 flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold text-neutral-800">Saved Service Templates</span>
+                      <span class="text-[10px] text-neutral-400">1-click insert</span>
+                    </div>
+                    <div id="line-item-templates-list" class="max-h-64 overflow-y-auto divide-y divide-neutral-100 mt-1"></div>
+                  </div>
+                </div>
+                <button type="button" onclick="addLineItem()" class="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-[#f3f3f3] hover:bg-[#e7e7e7] text-neutral-800 transition">
+                  <iconify-icon icon="material-symbols-rounded:add-circle-outline" width="15" height="15"></iconify-icon>
+                  <span>Add Line Item</span>
+                </button>
+              </div>
             </div>
 
             <div id="items-editor-list" class="space-y-3"></div>
@@ -2510,6 +2386,7 @@
         deletedClients: Array.isArray(state.deletedClients) ? state.deletedClients : [],
         savedInvoices: Array.isArray(state.savedInvoices) ? state.savedInvoices : [],
         deletedInvoices: Array.isArray(state.deletedInvoices) ? state.deletedInvoices : [],
+        lineItemTemplates: Array.isArray(state.lineItemTemplates) ? state.lineItemTemplates : [],
         currentInvoice: state.currentInvoice || buildBlankInvoiceDraft(),
         monthlyClipboard: state.monthlyClipboard || null
       };
@@ -2637,6 +2514,7 @@
         state.deletedClients = Array.isArray(parsed.deletedClients) ? parsed.deletedClients : [];
         state.savedInvoices = Array.isArray(parsed.savedInvoices) ? parsed.savedInvoices : [];
         state.deletedInvoices = Array.isArray(parsed.deletedInvoices) ? parsed.deletedInvoices : [];
+        state.lineItemTemplates = Array.isArray(parsed.lineItemTemplates) ? parsed.lineItemTemplates : [];
         state.currentInvoice = parsed.currentInvoice || buildBlankInvoiceDraft();
         state.monthlyClipboard = parsed.monthlyClipboard || null;
 
@@ -2650,7 +2528,7 @@
         syncInvoiceFormFromState();
         renderA4Sheet();
         updateBinCountersUI();
-
+        updateLineItemTemplatesBadgeUI();
         if (state.activeTab === 'clients') {
           if (clientsBinViewOpen) renderClientsBin();
           else renderClientsDirectory();
@@ -3736,6 +3614,7 @@
         deletedClients: Array.isArray(loaded && loaded.deletedClients) ? loaded.deletedClients : [],
         savedInvoices: Array.isArray(loaded && loaded.savedInvoices) ? loaded.savedInvoices : [],
         deletedInvoices: Array.isArray(loaded && loaded.deletedInvoices) ? loaded.deletedInvoices : [],
+        lineItemTemplates: Array.isArray(loaded && loaded.lineItemTemplates) ? loaded.lineItemTemplates : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: (loaded && loaded.monthlyClipboard) || null
       };
@@ -4223,50 +4102,96 @@
     window.addEventListener('resize', () => {
       const state = window.workspaceState;
       if (state && state.activeTab) updateTabIndicatorPosition(state.activeTab);
+      updateAdaptiveHeaderLayout();
       fitA4SheetToPreviewContainer();
     });
 
-    window.addEventListener('beforeprint', () => {
-      const sheet = document.getElementById('a4-sheet');
-      if (sheet) {
-        sheet.style.transform = '';
-        sheet.style.transformOrigin = '';
-        sheet.style.marginLeft = '';
-        sheet.style.marginRight = '';
-        sheet.style.marginBottom = '';
+    function syncSearchShortcutVisibility() {
+      const headerBar = document.getElementById('top-header-bar');
+      const searchBtn = document.getElementById('global-search-trigger-btn');
+      const searchLabel = document.getElementById('global-search-label');
+      const kbdHint = document.getElementById('global-search-kbd-hint');
+      if (!headerBar || !searchBtn || !searchLabel || !kbdHint) return;
+
+      headerBar.classList.remove('search-kbd-hidden');
+      if (headerBar.classList.contains('header-icons-only') || headerBar.classList.contains('header-two-lines')) {
+        headerBar.classList.add('search-kbd-hidden');
+        return;
       }
-    });
 
-    window.addEventListener('afterprint', () => {
-      fitA4SheetToPreviewContainer();
-    });
+      const labelStyle = getComputedStyle(searchLabel);
+      const labelHidden = labelStyle.display === 'none' || searchLabel.offsetWidth < 36;
+      const kbdVisible = getComputedStyle(kbdHint).display !== 'none';
+      const isTruncated = kbdVisible && (searchLabel.scrollWidth > searchLabel.clientWidth + 1);
+
+      if (labelHidden || isTruncated) {
+        headerBar.classList.add('search-kbd-hidden');
+      }
+    }
+
+    function updateAdaptiveHeaderLayout() {
+      const headerBar = document.getElementById('top-header-bar');
+      const inner = document.getElementById('top-header-inner');
+      const brand = document.getElementById('top-header-brand');
+      const actions = document.getElementById('top-header-actions');
+      if (!headerBar || !inner || !brand || !actions) return;
+
+      // Stage 1: Test full labels on a single line
+      headerBar.classList.remove('header-icons-only', 'header-two-lines', 'search-kbd-hidden');
+      const minSearchAllowance = 120;
+      const availableW = inner.clientWidth;
+      const fullNeededW = brand.offsetWidth + actions.offsetWidth + minSearchAllowance;
+
+      if (fullNeededW <= availableW) {
+        syncSearchShortcutVisibility();
+        return;
+      }
+
+      // Stage 2: Switch action buttons & search bar to icons-only on a single line
+      headerBar.classList.add('header-icons-only');
+      const compactNeededW = brand.offsetWidth + actions.offsetWidth + 52;
+      if (compactNeededW <= availableW) {
+        syncSearchShortcutVisibility();
+        return;
+      }
+
+      // Stage 3: Still doesn't fit on 1 line -> allow wrapping onto a second line
+      headerBar.classList.add('header-two-lines');
+      syncSearchShortcutVisibility();
+    }
 
     function applyPreviewVisibilityUI() {
       const state = ensureWorkspaceState();
       const visible = state.previewVisible !== false;
       const previewCol = document.getElementById('preview-column');
       const leftCol = document.getElementById('left-editor-column');
-      const btn = document.getElementById('btn-toggle-preview');
+      const grid = document.getElementById('workspace-grid');
       const iconEl = document.getElementById('preview-toggle-icon');
       const labelEl = document.getElementById('preview-toggle-label');
+      const btnEl = document.getElementById('btn-toggle-preview');
 
-      if (previewCol) previewCol.classList.toggle('hidden', !visible);
-      if (leftCol) {
-        leftCol.classList.toggle('xl:col-span-5', visible);
-        leftCol.classList.toggle('xl:col-span-12', !visible);
+      if (previewCol) {
+        previewCol.classList.toggle('hidden', !visible);
       }
-      if (btn) {
-        const tip = visible ? 'Hide Live A4 Preview' : 'Show Live A4 Preview';
-        btn.title = tip;
-        btn.setAttribute('aria-label', tip);
+      if (leftCol && grid) {
+        if (visible) {
+          leftCol.className = 'no-print min-w-0 xl:col-span-5 xl:h-full xl:overflow-y-auto overflow-x-hidden pl-1 pr-1 xl:pl-2 xl:pr-3 pt-1 space-y-6 pb-8';
+          grid.className = 'flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:h-full items-stretch';
+        } else {
+          leftCol.className = 'no-print min-w-0 xl:col-span-12 xl:h-full xl:overflow-y-auto overflow-x-hidden px-1 sm:px-2 pt-1 space-y-6 pb-8';
+          grid.className = 'flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:h-full items-stretch';
+        }
       }
       if (iconEl) {
-        iconEl.setAttribute('icon', visible
-          ? 'material-symbols-rounded:visibility-outline'
-          : 'material-symbols-rounded:visibility-off-outline');
+        iconEl.setAttribute('icon', visible ? 'material-symbols-rounded:visibility-outline' : 'material-symbols-rounded:visibility-off-outline');
+        iconEl.removeAttribute('data-rendered-solar');
       }
       if (labelEl) {
         labelEl.textContent = visible ? 'Hide Preview' : 'Show Preview';
+      }
+      if (btnEl) {
+        btnEl.title = visible ? 'Hide Live A4 Preview' : 'Show Live A4 Preview';
+        btnEl.setAttribute('aria-label', visible ? 'Hide Live A4 Preview' : 'Show Live A4 Preview');
       }
       if (visible) {
         requestAnimationFrame(fitA4SheetToPreviewContainer);
@@ -4275,164 +4200,187 @@
 
     function togglePreviewVisibility() {
       const state = ensureWorkspaceState();
-      state.previewVisible = !state.previewVisible;
+      state.previewVisible = state.previewVisible === false ? true : false;
       persistWorkspaceState({ skipHistory: true, skipDriveSync: true });
       applyPreviewVisibilityUI();
-    }
-
-    // ============================================================================
-    // 4. WEBSITE BRANDING, FAVICON & EDITABLE FORM/SHEET LABELS
-    // ============================================================================
-    function triggerBrandLogoUpload() {
-      const inp = document.getElementById('brand-logo-file-input');
-      if (inp) inp.click();
+      showToast(state.previewVisible ? 'Live A4 preview shown' : 'Live A4 preview hidden — full width editor', 'info');
     }
 
     function applySiteLogoAndFavicon() {
       const state = ensureWorkspaceState();
-      const logoData = (state.letterhead && state.letterhead.siteLogo) || '';
-      const title = (state.brand && state.brand.title) || DEFAULT_BRAND.title;
-      const initialLetter = String(title).trim().charAt(0).toUpperCase() || 'I';
-
-      const navImg = document.getElementById('brand-logo-img');
-      const navLetter = document.getElementById('brand-logo-letter');
-      if (navImg && navLetter) {
-        if (logoData) {
-          navImg.src = logoData;
-          navImg.classList.remove('hidden');
-          navLetter.classList.add('hidden');
-        } else {
-          navImg.classList.add('hidden');
-          navLetter.textContent = initialLetter;
-          navLetter.classList.remove('hidden');
-        }
-      }
-
-      const thumbImg = document.getElementById('site-logo-thumb-preview');
-      const thumbFallback = document.getElementById('site-logo-thumb-fallback');
-      const statusEl = document.getElementById('site-logo-upload-status');
-      if (thumbImg && thumbFallback) {
-        if (logoData) {
-          thumbImg.src = logoData;
-          thumbImg.classList.remove('hidden');
-          thumbFallback.classList.add('hidden');
-        } else {
-          thumbImg.classList.add('hidden');
-          thumbFallback.textContent = initialLetter;
-          thumbFallback.classList.remove('hidden');
-        }
-      }
-      if (statusEl) {
-        statusEl.textContent = logoData ? 'Custom website logo active' : 'Using default dark grey icon';
-      }
-
-      const modalPreview = document.getElementById('modal-brand-logo-preview');
-      const modalFallback = document.getElementById('modal-brand-logo-fallback');
-      const modalStatus = document.getElementById('modal-brand-logo-status');
-      const modalRemove = document.getElementById('modal-brand-logo-remove');
-      if (modalPreview && modalFallback) {
-        if (logoData) {
-          modalPreview.src = logoData;
-          modalPreview.classList.remove('hidden');
-          modalFallback.classList.add('hidden');
-        } else {
-          modalPreview.classList.add('hidden');
-          modalFallback.textContent = initialLetter;
-          modalFallback.classList.remove('hidden');
-        }
-      }
-      if (modalStatus) {
-        modalStatus.textContent = logoData ? 'Custom logo uploaded' : 'Using default icon';
-      }
-      if (modalRemove) {
-        modalRemove.classList.toggle('hidden', !logoData);
-      }
+      const customLogo = (state.letterhead && state.letterhead.siteLogo) || '';
+      const brandTitle = (state.brand && state.brand.title) || DEFAULT_BRAND.title;
+      const fallbackChar = (brandTitle.trim().charAt(0) || 'I').toUpperCase();
+      const defaultFavicon = buildDefaultFaviconUri(fallbackChar);
+      const activeFaviconHref = customLogo || defaultFavicon;
 
       const favEl = document.getElementById('dynamic-favicon');
       const appleEl = document.getElementById('dynamic-apple-icon');
-      const targetHref = logoData || buildDefaultFaviconUri(initialLetter);
-      if (favEl) {
-        favEl.type = logoData ? 'image/png' : 'image/svg+xml';
-        favEl.href = targetHref;
+      if (favEl) favEl.href = activeFaviconHref;
+      if (appleEl) appleEl.href = activeFaviconHref;
+
+      const navImg = document.getElementById('brand-logo-img');
+      const navLetter = document.getElementById('brand-logo-letter');
+      if (navLetter) navLetter.textContent = fallbackChar;
+      if (navImg) {
+        if (customLogo) {
+          navImg.src = customLogo;
+          navImg.classList.remove('hidden');
+          if (navLetter) navLetter.classList.add('hidden');
+        } else {
+          navImg.removeAttribute('src');
+          navImg.classList.add('hidden');
+          if (navLetter) navLetter.classList.remove('hidden');
+        }
       }
-      if (appleEl) {
-        appleEl.href = targetHref;
+
+      const tabPrevImg = document.getElementById('site-logo-thumb-preview');
+      const tabPrevFallback = document.getElementById('site-logo-thumb-fallback');
+      const tabStatus = document.getElementById('site-logo-upload-status');
+      if (tabPrevFallback) tabPrevFallback.textContent = fallbackChar;
+      if (tabPrevImg) {
+        if (customLogo) {
+          tabPrevImg.src = customLogo;
+          tabPrevImg.classList.remove('hidden');
+          if (tabPrevFallback) tabPrevFallback.classList.add('hidden');
+        } else {
+          tabPrevImg.removeAttribute('src');
+          tabPrevImg.classList.add('hidden');
+          if (tabPrevFallback) tabPrevFallback.classList.remove('hidden');
+        }
+      }
+      if (tabStatus) {
+        tabStatus.textContent = customLogo ? 'Custom website logo & favicon active' : 'Using default light grey icon';
+      }
+
+      const modPrevImg = document.getElementById('modal-brand-logo-preview');
+      const modPrevFallback = document.getElementById('modal-brand-logo-fallback');
+      const modStatus = document.getElementById('modal-brand-logo-status');
+      const modRemoveBtn = document.getElementById('modal-brand-logo-remove');
+      if (modPrevFallback) modPrevFallback.textContent = fallbackChar;
+      if (modPrevImg) {
+        if (customLogo) {
+          modPrevImg.src = customLogo;
+          modPrevImg.classList.remove('hidden');
+          if (modPrevFallback) modPrevFallback.classList.add('hidden');
+        } else {
+          modPrevImg.removeAttribute('src');
+          modPrevImg.classList.add('hidden');
+          if (modPrevFallback) modPrevFallback.classList.remove('hidden');
+        }
+      }
+      if (modStatus) {
+        modStatus.textContent = customLogo ? 'Custom logo uploaded' : 'Using default icon';
+      }
+      if (modRemoveBtn) {
+        modRemoveBtn.classList.toggle('hidden', !customLogo);
       }
     }
 
     function applyBrandUI() {
       const state = ensureWorkspaceState();
       const brand = { ...DEFAULT_BRAND, ...(state.brand || {}) };
-      document.title = brand.title || DEFAULT_BRAND.title;
+      const titleVal = brand.title || DEFAULT_BRAND.title;
+      const subtitleVal = brand.subtitle || DEFAULT_BRAND.subtitle;
 
-      const navTitle = document.getElementById('brand-title-display');
-      if (navTitle && document.activeElement !== navTitle) {
-        navTitle.textContent = brand.title;
+      document.title = titleVal;
+
+      const topTitleEl = document.getElementById('brand-title-display');
+      if (topTitleEl && document.activeElement !== topTitleEl) {
+        topTitleEl.textContent = titleVal;
       }
-      const inpTitle = document.getElementById('input-brand-title');
-      if (inpTitle && document.activeElement !== inpTitle) {
-        inpTitle.value = brand.title;
+      const topSubEl = document.getElementById('brand-subtitle-display');
+      if (topSubEl && document.activeElement !== topSubEl) {
+        topSubEl.textContent = subtitleVal;
       }
-      const inpSub = document.getElementById('input-brand-subtitle');
-      if (inpSub && document.activeElement !== inpSub) {
-        inpSub.value = brand.subtitle;
-      }
-      const modalTitle = document.getElementById('modal-brand-title');
-      if (modalTitle && document.activeElement !== modalTitle) {
-        modalTitle.value = brand.title;
-      }
-      const modalSub = document.getElementById('modal-brand-subtitle');
-      if (modalSub && document.activeElement !== modalSub) {
-        modalSub.value = brand.subtitle;
-      }
+
+      const setInput = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val;
+      };
+      setInput('input-brand-title', titleVal);
+      setInput('input-brand-subtitle', subtitleVal);
+      setInput('modal-brand-title', titleVal);
+      setInput('modal-brand-subtitle', subtitleVal);
 
       applySiteLogoAndFavicon();
+      updateAdaptiveHeaderLayout();
     }
 
-    function syncBrandText(field, rawValue, finalize = false) {
+    function syncBrandText(field, rawValue, commitNow = false) {
       const state = ensureWorkspaceState();
       if (!state.brand) state.brand = { ...DEFAULT_BRAND };
-      let clean = String(rawValue ?? '').replace(/\r?\n/g, ' ');
-      if (finalize) {
-        clean = clean.trim() || DEFAULT_BRAND[field] || '';
+      const cleaned = String(rawValue ?? '').replace(/\r?\n/g, ' ').trim();
+      if (commitNow || field === 'title') {
+        state.brand[field] = cleaned || DEFAULT_BRAND[field];
+      } else {
+        state.brand[field] = String(rawValue ?? '').replace(/\r?\n/g, ' ');
       }
-      state.brand[field] = clean;
-      persistWorkspaceState();
+      persistWorkspaceState({ immediateDriveSync: commitNow });
       applyBrandUI();
+    }
+
+    function triggerBrandLogoUpload() {
+      const inp = document.getElementById('brand-logo-file-input');
+      if (inp) inp.click();
     }
 
     function openBrandEditModal() {
-      applyBrandUI();
       const modal = document.getElementById('brand-edit-modal');
-      if (modal) modal.classList.remove('hidden');
+      if (!modal) return;
+      applyBrandUI();
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        const inp = document.getElementById('modal-brand-title');
+        if (inp) inp.focus();
+      }, 25);
     }
 
     function closeBrandEditModal() {
       const modal = document.getElementById('brand-edit-modal');
       if (modal) modal.classList.add('hidden');
+      applyBrandUI();
     }
 
     function resetBrandDefaults() {
-      const state = ensureWorkspaceState();
-      state.brand = { ...DEFAULT_BRAND };
-      persistWorkspaceState({ immediateDriveSync: true });
-      applyBrandUI();
-      showToast('Reset website name to default', 'info');
+      requestConfirmation({
+        title: 'Reset Website Name & Subtitle?',
+        message: 'Restore the workspace title and subtitle back to their default text?',
+        confirmLabel: 'Reset Name',
+        variant: 'warning',
+        onConfirm: () => {
+          const state = ensureWorkspaceState();
+          state.brand = { ...DEFAULT_BRAND };
+          persistWorkspaceState({ immediateDriveSync: true });
+          applyBrandUI();
+          showToast('Reset website name & subtitle to defaults', 'info');
+        }
+      });
     }
 
     function applyFormTitlesUI() {
       const state = ensureWorkspaceState();
       const titles = { ...DEFAULT_FORM_TITLES, ...(state.formTitles || {}) };
-      Object.keys(DEFAULT_FORM_TITLES).forEach(k => {
-        const el = document.getElementById(`form-title-${k}`);
+
+      Object.keys(DEFAULT_FORM_TITLES).forEach(key => {
+        const el = document.getElementById(`form-title-${key}`);
         if (el && document.activeElement !== el) {
-          el.textContent = titles[k] || DEFAULT_FORM_TITLES[k];
-        }
-        const modalLbl = document.getElementById(`modal-lbl-${k}`);
-        if (modalLbl) {
-          modalLbl.textContent = (titles[k] || DEFAULT_FORM_TITLES[k]).replace(/\s*\(optional\)\s*/gi, '').trim();
+          el.textContent = titles[key] || DEFAULT_FORM_TITLES[key];
         }
       });
+
+      const modalClientName = document.getElementById('modal-lbl-clientName');
+      if (modalClientName) modalClientName.textContent = titles.clientName || DEFAULT_FORM_TITLES.clientName;
+      const modalClientAddr = document.getElementById('modal-lbl-clientAddress');
+      if (modalClientAddr) modalClientAddr.textContent = titles.clientAddress || DEFAULT_FORM_TITLES.clientAddress;
+      const modalClientTax = document.getElementById('modal-lbl-clientTaxId');
+      if (modalClientTax) modalClientTax.textContent = titles.clientTaxId || DEFAULT_FORM_TITLES.clientTaxId;
+      const modalClientEmail = document.getElementById('modal-lbl-clientEmail');
+      if (modalClientEmail) modalClientEmail.textContent = titles.clientEmail || DEFAULT_FORM_TITLES.clientEmail;
+      const modalCurr = document.getElementById('modal-lbl-currency');
+      if (modalCurr) modalCurr.textContent = titles.currency || DEFAULT_FORM_TITLES.currency;
+      const modalGst = document.getElementById('modal-lbl-gstMode');
+      if (modalGst) modalGst.textContent = titles.gstMode || DEFAULT_FORM_TITLES.gstMode;
     }
 
     function syncFormTitle(key, rawValue) {
@@ -4962,6 +4910,195 @@
       renderA4Sheet();
     }
 
+    // ============================================================================
+    // REUSABLE LINE ITEM TEMPLATES (1-CLICK SAVE & INSERT)
+    // ============================================================================
+    function getLineItemTemplateTitle(rawDesc) {
+      const lines = String(rawDesc || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      return lines[0] || 'Untitled Service';
+    }
+
+    function formatLineItemTemplateRateSummary(tpl) {
+      const curr = tpl.currency || 'INR';
+      const bType = tpl.billingType || 'MONTHLY';
+      if (bType === 'MONTHLY') {
+        return `${formatMoney(tpl.monthlyRate || 0, curr, 0)}/month`;
+      }
+      if (bType === 'HOURLY') {
+        const hrs = Number(tpl.hours) || 0;
+        const rateStr = `${formatMoney(tpl.hourlyRate || 0, curr)}/hr`;
+        return hrs > 0 ? `${hrs} hrs × ${rateStr}` : rateStr;
+      }
+      return `${formatMoney(tpl.fixedAmount || 0, curr)} fixed`;
+    }
+
+    function updateLineItemTemplatesBadgeUI() {
+      const state = ensureWorkspaceState();
+      const count = Array.isArray(state.lineItemTemplates) ? state.lineItemTemplates.length : 0;
+      const badge = document.getElementById('line-item-templates-count-badge');
+      if (badge) {
+        badge.textContent = String(count);
+        badge.classList.toggle('hidden', count === 0);
+      }
+    }
+
+    function saveLineItemAsTemplate(itemId) {
+      const state = ensureWorkspaceState();
+      const inv = state.currentInvoice;
+      const item = (inv.items || []).find(it => it.id === itemId);
+      if (!item) return;
+
+      const title = getLineItemTemplateTitle(item.description);
+      const bType = item.billingType || 'MONTHLY';
+      const hasRate = bType === 'MONTHLY'
+        ? Number(item.monthlyRate) > 0
+        : (bType === 'HOURLY' ? Number(item.hourlyRate) > 0 : Number(item.fixedAmount) > 0);
+
+      if (title === 'Untitled Service' && !hasRate) {
+        showToast('Enter a service description or rate before saving as a template', 'info');
+        return;
+      }
+
+      if (!Array.isArray(state.lineItemTemplates)) {
+        state.lineItemTemplates = [];
+      }
+
+      const templateRecord = {
+        id: `tpl_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        title,
+        description: item.description || '',
+        billingType: bType,
+        currency: inv.currency || 'INR',
+        monthlyRate: Math.max(0, Number(item.monthlyRate) || 0),
+        hours: Math.max(0, Number(item.hours) || 0),
+        hourlyRate: Math.max(0, Number(item.hourlyRate) || 0),
+        fixedAmount: Math.max(0, Number(item.fixedAmount) || 0),
+        hsnSac: item.hsnSac || '',
+        updatedAt: new Date().toISOString()
+      };
+
+      const existingIdx = state.lineItemTemplates.findIndex(
+        t => (t.title || '').trim().toLowerCase() === title.toLowerCase() && (t.billingType || 'MONTHLY') === bType
+      );
+      if (existingIdx >= 0) {
+        templateRecord.id = state.lineItemTemplates[existingIdx].id;
+        state.lineItemTemplates[existingIdx] = templateRecord;
+        showToast(`Updated template "${title}" (${formatLineItemTemplateRateSummary(templateRecord)})`);
+      } else {
+        state.lineItemTemplates.unshift(templateRecord);
+        showToast(`Saved template "${title}" (${formatLineItemTemplateRateSummary(templateRecord)})`);
+      }
+
+      persistWorkspaceState({ immediateDriveSync: true });
+      updateLineItemTemplatesBadgeUI();
+      renderLineItemTemplatesMenu();
+    }
+
+    function insertLineItemFromTemplate(templateId) {
+      const state = ensureWorkspaceState();
+      const tpl = (state.lineItemTemplates || []).find(t => t.id === templateId);
+      if (!tpl) return;
+
+      const inv = state.currentInvoice;
+      const dt = parseLocalDate(inv.invoiceDate) || new Date();
+      const maxDays = getDaysInMonth(dt.getFullYear(), dt.getMonth() + 1);
+      const newId = `item_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      lastAddedItemId = newId;
+
+      const newItem = {
+        id: newId,
+        billingType: tpl.billingType || 'MONTHLY',
+        description: tpl.description || tpl.title || '',
+        hsnSac: tpl.hsnSac || '',
+        monthlyRate: Math.max(0, Number(tpl.monthlyRate) || 0),
+        totalDaysInMonth: maxDays,
+        billableDays: maxDays,
+        hours: Math.max(0, Number(tpl.hours) || 0),
+        hourlyRate: Math.max(0, Number(tpl.hourlyRate) || 0),
+        fixedAmount: Math.max(0, Number(tpl.fixedAmount) || 0)
+      };
+
+      syncAutoItemCalculationLine(newItem, inv);
+
+      // If the invoice only has a single untouched blank row, replace it cleanly; otherwise append
+      const isSingleBlankRow = inv.items.length === 1
+        && !(inv.items[0].description || '').trim()
+        && !Number(inv.items[0].monthlyRate)
+        && !Number(inv.items[0].hourlyRate)
+        && !Number(inv.items[0].fixedAmount);
+
+      if (isSingleBlankRow) {
+        inv.items = [newItem];
+      } else {
+        inv.items.push(newItem);
+      }
+
+      closeAllHeaderActionMenus();
+      persistWorkspaceState({ immediateDriveSync: true });
+      renderItemsEditor();
+      updateDiscountControlsUI();
+      renderA4Sheet();
+      showToast(`Inserted "${tpl.title}" (${formatLineItemTemplateRateSummary(tpl)})`);
+    }
+
+    function deleteLineItemTemplate(templateId) {
+      const state = ensureWorkspaceState();
+      const tpl = (state.lineItemTemplates || []).find(t => t.id === templateId);
+      if (!tpl) return;
+      state.lineItemTemplates = state.lineItemTemplates.filter(t => t.id !== templateId);
+      persistWorkspaceState({ immediateDriveSync: true });
+      updateLineItemTemplatesBadgeUI();
+      renderLineItemTemplatesMenu();
+      showToast(`Removed template "${tpl.title}"`, 'info');
+    }
+
+    function renderLineItemTemplatesMenu() {
+      const listEl = document.getElementById('line-item-templates-list');
+      if (!listEl) return;
+      const state = ensureWorkspaceState();
+      const templates = Array.isArray(state.lineItemTemplates) ? state.lineItemTemplates : [];
+
+      if (!templates.length) {
+        listEl.innerHTML = `
+          <div class="px-3 py-4 text-center space-y-1">
+            <div class="text-xs font-semibold text-neutral-700">No saved templates yet</div>
+            <p class="text-[11px] text-neutral-500 leading-relaxed">Click the <span class="font-semibold text-neutral-700">bookmark icon</span> on any line item card to save frequent services or retainers here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = templates.map(tpl => {
+        const rateSummary = formatLineItemTemplateRateSummary(tpl);
+        const typeBadge = tpl.billingType === 'HOURLY' ? 'Hourly' : (tpl.billingType === 'FIXED' ? 'Fixed' : 'Monthly');
+        return `
+          <div class="py-1 px-1 flex items-center justify-between gap-1.5 group">
+            <button type="button" role="menuitem" onclick="insertLineItemFromTemplate('${escapeHtml(tpl.id)}')"
+              class="flex-1 min-w-0 px-2 py-1.5 rounded-lg text-left hover:bg-neutral-100 transition">
+              <div class="text-xs font-bold text-neutral-800 truncate">${escapeHtml(tpl.title || 'Service')}</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-neutral-500 mt-0.5">
+                <span class="font-semibold text-neutral-700">${escapeHtml(rateSummary)}</span>
+                <span>·</span>
+                <span>${typeBadge}</span>
+                ${tpl.hsnSac ? `<span>· SAC ${escapeHtml(tpl.hsnSac)}</span>` : ''}
+              </div>
+            </button>
+            <button type="button" onclick="event.stopPropagation(); deleteLineItemTemplate('${escapeHtml(tpl.id)}')"
+              title="Delete saved template"
+              aria-label="Delete saved template"
+              class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
+              <iconify-icon icon="material-symbols-rounded:delete-outline" width="14" height="14"></iconify-icon>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLineItemTemplatesMenu(triggerBtn) {
+      renderLineItemTemplatesMenu();
+      toggleHeaderActionMenu('line-item-templates-menu', triggerBtn);
+    }
+
     function removeLineItem(itemId) {
       const state = ensureWorkspaceState();
       const inv = state.currentInvoice;
@@ -5102,6 +5239,12 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <span id="item-amount-${escapeHtml(item.id)}" class="h-7 inline-flex items-center text-xs font-bold px-2.5 rounded-lg bg-neutral-100 text-neutral-800">${formatMoney(lineAmt, inv.currency)}</span>
+                <button type="button" onclick="saveLineItemAsTemplate('${escapeHtml(item.id)}')"
+                  title="Save as Reusable Line Item Template"
+                  aria-label="Save as Reusable Line Item Template"
+                  class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition">
+                  <iconify-icon icon="material-symbols-rounded:bookmark-outline" width="15" height="15"></iconify-icon>
+                </button>
                 ${items.length > 1 ? `
                   <button type="button" onclick="removeLineItem('${escapeHtml(item.id)}')"
                     title="Remove line item"
@@ -8802,6 +8945,7 @@
         deletedClients: Array.isArray(stateObj.deletedClients) ? stateObj.deletedClients : [],
         savedInvoices: Array.isArray(stateObj.savedInvoices) ? stateObj.savedInvoices : [],
         deletedInvoices: Array.isArray(stateObj.deletedInvoices) ? stateObj.deletedInvoices : [],
+        lineItemTemplates: Array.isArray(stateObj.lineItemTemplates) ? stateObj.lineItemTemplates : [],
         currentInvoice: stateObj.currentInvoice || buildBlankInvoiceDraft(),
         monthlyClipboard: stateObj.monthlyClipboard || null
       };
@@ -8955,6 +9099,9 @@
         deletedClients: Array.from(clientBinMap.values()),
         savedInvoices: Array.from(invoiceMap.values()),
         deletedInvoices: Array.from(invBinMap.values()),
+        lineItemTemplates: Array.isArray(primary.lineItemTemplates) && primary.lineItemTemplates.length > 0
+          ? primary.lineItemTemplates
+          : (Array.isArray(secondary.lineItemTemplates) ? secondary.lineItemTemplates : []),
         currentInvoice: chosenCurrent,
         monthlyClipboard: primary.monthlyClipboard || secondary.monthlyClipboard || null
       };
@@ -9061,6 +9208,7 @@
         deletedClients: Array.isArray(remoteData.deletedClients) ? remoteData.deletedClients : [],
         savedInvoices: Array.isArray(remoteData.savedInvoices) ? remoteData.savedInvoices : [],
         deletedInvoices: Array.isArray(remoteData.deletedInvoices) ? remoteData.deletedInvoices : [],
+        lineItemTemplates: Array.isArray(remoteData.lineItemTemplates) ? remoteData.lineItemTemplates : [],
         currentInvoice: mergedCurrent,
         monthlyClipboard: remoteData.monthlyClipboard || null
       };
@@ -9074,6 +9222,7 @@
       syncLetterheadAndAlignmentUI();
       syncInvoiceFormFromState();
       renderA4Sheet();
+      updateLineItemTemplatesBadgeUI();
       if (window.workspaceState.activeTab === 'clients') renderClientsDirectory();
       if (window.workspaceState.activeTab === 'months') renderMonthsLedger();
     }
@@ -9899,6 +10048,7 @@
       syncInvoiceFormFromState();
       renderA4Sheet();
       updateBinCountersUI();
+      updateLineItemTemplatesBadgeUI();
       switchTab(state.activeTab || 'invoice');
       enhanceAndSyncAllThemedControls(document);
       initGlobalSearchScrollLock();
@@ -9942,6 +10092,7 @@
         'person-add-outline': '<circle cx="10" cy="7" r="3.5"/><path d="M16 17.5c0 2-2.686 3.5-6 3.5s-6-1.5-6-3.5S6.686 14 10 14s6 1.5 6 3.5Z"/><path d="M19 8v6m-3-3h6"/>',
         'restart-alt': '<path d="M19.729 10.929a8 8 0 1 1-2.072-4.586l.707.707"/><path d="M18.364 3.5v3.55h-3.55"/>',
         'add-circle-outline': '<circle cx="12" cy="12" r="9.5"/><path d="M12 8.5v7M8.5 12h7"/>',
+        'bookmark-outline': '<path d="M5 6.5C5 4.379 5 3.318 5.659 2.659S7.379 2 9.5 2h5c2.121 0 3.182 0 3.841.659S19 4.379 19 6.5v13.876c0 .938 0 1.407-.298 1.594c-.298.188-.71-.039-1.533-.492l-3.719-2.046c-.714-.393-1.071-.589-1.45-.589s-.736.196-1.45.589l-3.719 2.046c-.823.453-1.235.68-1.533.492C5 21.783 5 21.314 5 20.376z"/>',
         'delete-outline': '<path d="M20.5 6h-17"/><path d="M18.833 8.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9"/><path d="M9.5 11l.5 5m4.5-5l-.5 5"/><path d="M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6"/>',
         'upload': '<path d="M3 15c0 2.828 0 4.243.879 5.121C4.757 21 6.172 21 9 21h6c2.828 0 4.243 0 5.121-.879C21 19.243 21 17.828 21 15"/><path d="M12 15V3m0 0l4 4m-4-4l-4 4"/>',
         'cloud-done-outline': '<path d="M17.5 19H7a5 5 0 0 1-.828-9.93A6.5 6.5 0 0 1 18.88 10.1A4.5 4.5 0 0 1 17.5 19Z"/><path d="M9.5 13l1.75 1.75L15 11"/>',
