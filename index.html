@@ -1740,9 +1740,9 @@
         <!-- ============================================================== -->
         <!-- SECTION 1: INVOICE & ITEMS EDITOR                              -->
         <!-- ============================================================== -->
-        <section id="panel-invoice" class="space-y-6">
-          <!-- Client & Preset Section (Minimal Open Layout) -->
-          <div class="pb-6 border-b border-neutral-200 space-y-5">
+        <section id="panel-invoice" class="space-y-4">
+          <!-- Client & Preset Section (Outlined Card) -->
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <h2 id="form-title-cardTitle" contenteditable="true" oninput="syncFormTitle('cardTitle', this.innerText)" onblur="syncFormTitle('cardTitle', this.innerText)" title="Click to rename title" class="text-[15px] font-bold text-neutral-800 px-1 -mx-1 py-0.5">Client &amp; Invoice Details</h2>
@@ -1865,7 +1865,7 @@
             </div>
 
             <!-- Per-Client Bill From & Bank Field Show/Hide Bar -->
-            <div id="invoice-company-fields-visibility-box" class="pt-2 space-y-2.5">
+            <div id="invoice-company-fields-visibility-box" class="pt-3 border-t border-neutral-100 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-neutral-800">
                   <span id="form-title-bankFieldsTitle" contenteditable="true" oninput="syncFormTitle('bankFieldsTitle', this.innerText)" onblur="syncFormTitle('bankFieldsTitle', this.innerText)" title="Click to rename title" class="px-0.5 -ml-0.5">Show / Hide Bill From &amp; Bank Fields</span> <span class="font-normal text-neutral-400"> — saved per client</span>
@@ -1881,7 +1881,7 @@
           </div>
 
           <!-- Line Items & Calculation Options Section -->
-          <div class="pb-6 border-b border-neutral-200 space-y-4">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-[15px] font-bold text-neutral-800">Line Items &amp; Proration</h2>
@@ -1993,7 +1993,7 @@
           </div>
 
           <!-- LUT & Additional Notes Section -->
-          <div class="space-y-4">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-4">
             <h2 class="text-[15px] font-bold text-neutral-800">LUT / Export Declaration &amp; Notes</h2>
             <div>
               <label for="input-lut-note" class="block text-xs font-semibold text-neutral-800 mb-1">LUT / Export Note (Optional)</label>
@@ -2010,7 +2010,7 @@
         <!-- SECTION 2: CLIENTS DIRECTORY & 30-DAY CLIENT BIN               -->
         <!-- ============================================================== -->
         <section id="panel-clients" class="hidden space-y-4">
-          <div class="pb-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-[15px] font-bold text-neutral-800">Saved Clients &amp; Presets</h2>
               <p class="text-xs text-neutral-500 mt-0.5">Click any client to expand saved invoices, or load billing presets</p>
@@ -2036,7 +2036,7 @@
         <!-- SECTION 3: MONTH-WISE INVOICES LEDGER & 30-DAY INVOICE BIN     -->
         <!-- ============================================================== -->
         <section id="panel-months" class="hidden space-y-4">
-          <div class="pb-4 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-[15px] font-bold text-neutral-800">Month-wise Invoices Ledger</h2>
               <p class="text-xs text-neutral-500 mt-0.5">Click any month to expand its invoices, or 1-click Copy Month → Next</p>
@@ -2055,9 +2055,9 @@
         <!-- ============================================================== -->
         <!-- SECTION 4: LETTERHEAD, FONT RESIZER, ALIGNMENT & GOOGLE DRIVE  -->
         <!-- ============================================================== -->
-        <section id="panel-letterhead" class="space-y-6 hidden">
+        <section id="panel-letterhead" class="space-y-4 hidden">
           <!-- Website Logo, Name & Browser Tab Favicon Card -->
-          <div class="pb-6 border-b border-neutral-200 space-y-3.5">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-[15px] font-bold text-neutral-800">Website Name, Logo &amp; Browser Tab Icon</h2>
@@ -2105,7 +2105,7 @@
           </div>
 
           <!-- Header & Footer Letterhead Banner Upload Card -->
-          <div class="pb-6 border-b border-neutral-200 space-y-3.5">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3.5">
             <div>
               <h2 class="text-[15px] font-bold text-neutral-800">Header &amp; Footer Letterhead Banners</h2>
               <p class="text-xs text-neutral-500 mt-0.5">Upload PNG/JPG letterhead banners — synced across PDF, Print, Word (.docx) &amp; Google Drive</p>
@@ -2147,7 +2147,7 @@
           </div>
 
           <!-- Invoice Font Resizer Card -->
-          <div class="pb-6 border-b border-neutral-200 space-y-3.5">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-[15px] font-bold text-neutral-800">Invoice Font Resizer</h2>
@@ -2203,7 +2203,7 @@
           </div>
 
           <!-- 4-Direction Alignment & Negative Top Gap Controls -->
-          <div class="pb-6 border-b border-neutral-200 space-y-4">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="text-[15px] font-bold text-neutral-800">4-Direction Manual Alignment &amp; Spacing</h2>
@@ -2376,7 +2376,7 @@
           </div>
 
           <!-- Bill From & Bank Details Card -->
-          <div class="pb-6 border-b border-neutral-200 space-y-3.5">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-[15px] font-bold text-neutral-800">Bill From &amp; Bank Details (Right Metadata Column)</h2>
@@ -2401,7 +2401,7 @@
           </div>
 
           <!-- Google Drive Multi-Device Auto-Sync Card -->
-          <div class="pb-6 border-b border-neutral-200 space-y-3.5">
+          <div class="ui-interactive-card rounded-xl border border-neutral-200 bg-white p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-lg bg-[#f3f3f3] border border-neutral-200 text-neutral-800 flex items-center justify-center shrink-0">
